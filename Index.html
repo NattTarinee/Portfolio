@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>พอร์ตโฟลิโอ — แนท</title>
+<style>
+  :root {
+    --bg: #f7f7f5;
+    --surface: #ffffff;
+    --border: #e4e3db;
+    --border-strong: #c8c7bf;
+    --text: #0b0b0b;
+    --text-2: #52514e;
+    --text-3: #898781;
+    --accent: #2a78d6;
+    --green: #1baf7a;
+    --orange: #eb6834;
+    --yellow: #d4a000;
+    --red: #c83030;
+    --red-bg: #fdf0f0;
+    --green-bg: #f0faf5;
+    --yellow-bg: #fdf8ec;
+    --radius: 10px;
+    --shadow: 0 1px 3px rgba(0,0,0,.07), 0 0 0 0.5px rgba(0,0,0,.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141413;
+      --surface: #1e1e1c;
+      --border: #2c2c2a;
+      --border-strong: #3d3d3a;
+      --text: #f0f0ee;
+      --text-2: #b0afa8;
+      --text-3: #6b6a66;
+      --red-bg: #2a1a1a;
+      --green-bg: #0e2018;
+      --yellow-bg: #231d0a;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); font-size: 15px; line-height: 1.5; }
+  .app { max-width: 800px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+
+  /* Header */
+  .header { margin-bottom: 1.5rem; }
+  .header h1 { font-size: 22px; font-weight: 600; }
+  .header-sub { font-size: 13px; color: var(--text-3); margin-top: 2px; }
+
+  /* Tabs */
+  .tabs { display: flex; gap: 2px; overflow-x: auto; border-bottom: 1px solid var(--border); margin-bottom: 1.5rem; }
+  .tab { padding: 10px 16px; font-size: 14px; font-weight: 500; color: var(--text-3); background: none; border: none; border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap; font-family: inherit; }
+  .tab.active { color: var(--text); border-bottom-color: var(--text); }
+  .pane { display: none; }
+  .pane.active { display: block; }
+
+  /* Cards */
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; margin-bottom: 1rem; box-shadow: var(--shadow); }
+  .card-title { font-size: 12px; font-weight: 600; color: var(--text-3); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 1rem; }
+
+  /* KPI grid */
+  .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .75rem; margin-bottom: 1rem; }
+  @media (min-width: 480px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
+  .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; box-shadow: var(--shadow); }
+  .kpi-label { font-size: 11px; color: var(--text-3); font-weight: 500; margin-bottom: 4px; }
+  .kpi-val { font-size: 20px; font-weight: 600; }
+  .kpi-val.green { color: var(--green); }
+  .kpi-val.red { color: var(--red); }
+  .kpi-val.yellow { color: var(--yellow); }
+  .kpi-sub { font-size: 11px; color: var(--text-3); margin-top: 2px; }
+
+  /* Alloc bar */
+  .alloc-bar { height: 12px; border-radius: 6px; overflow: hidden; display: flex; margin: .75rem 0; background: var(--border); }
+  .alloc-seg { height: 100%; transition: width .4s; }
+
+  /* Tables */
+  .tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .tbl th { text-align: left; padding: 8px 10px; font-size: 11px; font-weight: 600; color: var(--text-3); letter-spacing: .05em; text-transform: uppercase; border-bottom: 1px solid var(--border); }
+  .tbl td { padding: 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  .tbl tr:last-child td { border-bottom: none; }
+  .tbl .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .tbl .badge { display: inline-block; padding: 2px 7px; border-radius: 5px; font-size: 11px; font-weight: 500; }
+  .badge-g { background: var(--green-bg); color: var(--green); }
+  .badge-r { background: var(--red-bg); color: var(--red); }
+  .badge-y { background: var(--yellow-bg); color: var(--yellow); }
+
+  /* Legend dots */
+  .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; flex-shrink: 0; }
+
+  /* Alloc legend grid */
+  .alloc-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: .5rem; }
+  .alloc-item { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--text-2); }
+
+  /* Progress */
+  .prog-bar { height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; margin: 6px 0 2px; }
+  .prog-fill { height: 100%; border-radius: 4px; background: var(--accent); transition: width .4s; }
+
+  /* Forms */
+  .form-row { display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap; margin-top: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 100px; }
+  .form-group label { font-size: 11px; font-weight: 600; color: var(--text-3); text-transform: uppercase; letter-spacing: .05em; }
+  input, select { padding: 8px 10px; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface); color: var(--text); font-size: 14px; font-family: inherit; width: 100%; }
+  input:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(42,120,214,.12); }
+  .inline-input { padding: 5px 8px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--text); font-size: 14px; font-family: inherit; width: 100%; text-align: right; }
+  .inline-input:focus { border-color: var(--accent); background: var(--surface); outline: none; }
+
+  /* Buttons */
+  .btn { padding: 8px 16px; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface); color: var(--text); font-size: 14px; font-family: inherit; cursor: pointer; font-weight: 500; white-space: nowrap; }
+  .btn:hover { background: var(--bg); }
+  .btn-primary { background: var(--text); color: var(--surface); border-color: var(--text); }
+  .btn-primary:hover { opacity: .85; }
+  .btn-danger { border-color: var(--red); color: var(--red); background: transparent; }
+  .btn-danger:hover { background: var(--red-bg); }
+  .btn-sm { padding: 5px 10px; font-size: 12px; }
+  .btn-icon { padding: 5px 8px; border: 1px solid var(--border); border-radius: 6px; background: transparent; color: var(--text-3); cursor: pointer; font-size: 13px; line-height: 1; }
+  .btn-icon:hover { color: var(--red); border-color: var(--red); background: var(--red-bg); }
+
+  /* Section divider */
+  .divider { border: none; border-top: 1px solid var(--border); margin: 1rem 0; }
+
+  /* Total row */
+  .total-row td { font-weight: 600; border-top: 2px solid var(--border-strong) !important; border-bottom: none !important; }
+
+  /* Retire chart */
+  .chart-wrap { position: relative; width: 100%; height: 240px; margin-top: 1rem; }
+
+  /* Assumption grid */
+  .assume-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  @media (max-width: 480px) { .assume-grid { grid-template-columns: 1fr; } }
+  .assume-row { display: flex; flex-direction: column; gap: 4px; }
+  .assume-row label { font-size: 11px; font-weight: 600; color: var(--text-3); text-transform: uppercase; letter-spacing: .05em; }
+
+  /* Sticky save bar */
+  .save-bar { position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface); border-top: 1px solid var(--border); padding: .875rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; z-index: 100; }
+  .save-bar input[type=date] { flex: 0 0 auto; width: 160px; font-size: 13px; padding: 6px 8px; }
+  .save-bar .btn { flex-shrink: 0; }
+
+  /* Empty state */
+  .empty { text-align: center; padding: 2rem; color: var(--text-3); font-size: 13px; }
+
+  /* Retire legend */
+  .chart-legend { display: flex; gap: 16px; font-size: 12px; color: var(--text-2); margin-top: .5rem; }
+  .chart-legend span { display: flex; align-items: center; gap: 5px; }
+
+  /* Print */
+  @media print {
+    .tabs, .save-bar, .form-row, .btn, .btn-icon, .btn-sm { display: none !important; }
+    .pane { display: block !important; }
+    body { background: white; color: black; }
+    .card { box-shadow: none; border: 1px solid #ddd; }
+  }
+
+  /* Inline select */
+  .type-select { padding: 4px 6px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); font-size: 12px; font-family: inherit; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="header">
+    <h1>พอร์ตโฟลิโอ — แนท</h1>
+    <div class="header-sub" id="lastUpdate">ยังไม่มีข้อมูล</div>
+  </div>
+
+  <div class="tabs" id="tabBar">
+    <button class="tab active" onclick="switchTab('dash',this)">ภาพรวม</button>
+    <button class="tab" onclick="switchTab('assets',this)">สินทรัพย์</button>
+    <button class="tab" onclick="switchTab('debt',this)">หนี้สิน</button>
+    <button class="tab" onclick="switchTab('retire',this)">แผนเกษียณ</button>
+    <button class="tab" onclick="switchTab('settings',this)">ตั้งค่า</button>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="pane active" id="pane-dash">
+    <div class="kpi-grid" id="kpiRow"></div>
+    <div class="card">
+      <div class="card-title">สัดส่วนพอร์ตลงทุน</div>
+      <div class="alloc-bar" id="allocBar"></div>
+      <div class="alloc-legend" id="allocLegend"></div>
+      <div style="margin-top:1rem" id="allocTable"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">เป้าหมายเกษียณ</div>
+      <div id="retireSummary"></div>
+    </div>
+  </div>
+
+  <!-- ASSETS -->
+  <div class="pane" id="pane-assets">
+    <div class="card">
+      <div class="card-title">เงินสด — บัญชีธนาคาร</div>
+      <table class="tbl" id="cashTable">
+        <thead><tr><th>บัญชี</th><th class="num">ยอด (บาท)</th><th style="width:40px"></th></tr></thead>
+        <tbody id="cashBody"></tbody>
+        <tfoot><tr class="total-row"><td>รวมเงินสด</td><td class="num" id="cashTotal">฿0</td><td></td></tr></tfoot>
+      </table>
+      <div class="form-row">
+        <div class="form-group"><label>ชื่อบัญชี</label><input type="text" id="newCashName" placeholder="เช่น ออมทรัพย์ KBANK"></div>
+        <div class="form-group" style="max-width:140px"><label>ยอด (บาท)</label><input type="number" id="newCashVal" placeholder="0"></div>
+        <button class="btn btn-primary" onclick="addCash()">+ เพิ่ม</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">สินทรัพย์ลงทุน</div>
+      <table class="tbl" id="investTable">
+        <thead><tr><th>ชื่อ/Symbol</th><th>ประเภท</th><th class="num">มูลค่า (บาท)</th><th style="width:40px"></th></tr></thead>
+        <tbody id="investBody"></tbody>
+        <tfoot><tr class="total-row"><td colspan="2">รวมลงทุน</td><td class="num" id="investTotal">฿0</td><td></td></tr></tfoot>
+      </table>
+      <div class="form-row">
+        <div class="form-group"><label>ชื่อ/Symbol</label><input type="text" id="newInvName" placeholder="เช่น SCHG"></div>
+        <div class="form-group" style="max-width:140px"><label>ประเภท</label>
+          <select id="newInvType">
+            <option value="Core Growth">Core Growth</option>
+            <option value="Satellite">Satellite</option>
+            <option value="Alternative">Alternative</option>
+          </select>
+        </div>
+        <div class="form-group" style="max-width:140px"><label>มูลค่า (บาท)</label><input type="number" id="newInvVal" placeholder="0"></div>
+        <button class="btn btn-primary" onclick="addInvest()">+ เพิ่ม</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEBT -->
+  <div class="pane" id="pane-debt">
+    <div class="card">
+      <div class="card-title">หนี้สิน</div>
+      <table class="tbl" id="debtTable">
+        <thead><tr><th>รายการ</th><th class="num">ยอดคงเหลือ (บาท)</th><th style="width:40px"></th></tr></thead>
+        <tbody id="debtBody"></tbody>
+        <tfoot><tr class="total-row"><td>รวมหนี้สิน</td><td class="num" id="debtTotal">฿0</td><td></td></tr></tfoot>
+      </table>
+      <div class="form-row">
+        <div class="form-group"><label>ชื่อหนี้สิน</label><input type="text" id="newDebtName" placeholder="เช่น สินเชื่อรถ"></div>
+        <div class="form-group" style="max-width:160px"><label>ยอดคงเหลือ (บาท)</label><input type="number" id="newDebtVal" placeholder="0"></div>
+        <button class="btn btn-primary" onclick="addDebt()">+ เพิ่ม</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RETIRE -->
+  <div class="pane" id="pane-retire">
+    <div class="card">
+      <div class="card-title">สมมติฐานการคำนวณ</div>
+      <div class="assume-grid">
+        <div class="assume-row"><label>ผลตอบแทนเฉลี่ย (%/ปี)</label><input type="number" id="retReturn" value="5" step="0.5" oninput="calcRetire()"></div>
+        <div class="assume-row"><label>รายจ่ายหลังเกษียณ (บาท/เดือน)</label><input type="number" id="retExpense" value="35000" oninput="calcRetire()"></div>
+        <div class="assume-row"><label>เงินเฟ้อ (%/ปี)</label><input type="number" id="retInflation" value="2" step="0.5" oninput="calcRetire()"></div>
+        <div class="assume-row"><label>คาดการณ์อายุสูงสุด (ปี)</label><input type="number" id="retDeath" value="90" oninput="calcRetire()"></div>
+      </div>
+    </div>
+    <div class="kpi-grid" id="retireKpi"></div>
+    <div class="card">
+      <div class="card-title">การเติบโตของพอร์ตตามเวลา</div>
+      <div class="chart-legend">
+        <span><span style="display:inline-block;width:24px;height:2px;background:#2a78d6;border-radius:1px"></span>พอร์ตสะสม</span>
+        <span><span style="display:inline-block;width:24px;height:2px;background:#eb6834;border-radius:1px;border-top:2px dashed #eb6834"></span>เป้า FIRE</span>
+      </div>
+      <div class="chart-wrap"><canvas id="retireChart" role="img" aria-label="กราฟการเติบโตของพอร์ตและเป้าหมายเกษียณ"></canvas></div>
+    </div>
+  </div>
+
+  <!-- SETTINGS -->
+  <div class="pane" id="pane-settings">
+    <div class="card">
+      <div class="card-title">ข้อมูลส่วนตัว</div>
+      <div class="assume-grid">
+        <div class="assume-row"><label>วันเกิด</label><input type="date" id="birthDate" value="1992-08-21" onchange="saveSettings()"></div>
+        <div class="assume-row"><label>DCA รายเดือน (บาท)</label><input type="number" id="monthlyDca" value="5000" onchange="saveSettings()"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">เป้าหมายสัดส่วนพอร์ต (%)</div>
+      <table class="tbl">
+        <thead><tr><th>กลุ่ม</th><th class="num">เป้า (%)</th></tr></thead>
+        <tbody id="targetBody"></tbody>
+      </table>
+    </div>
+    <div style="margin-top:1rem;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" onclick="printPDF()">🖨 Export / Print PDF</button>
+      <button class="btn btn-danger btn-sm" onclick="if(confirm('ล้างข้อมูลทั้งหมด?'))clearAll()">ล้างข้อมูลทั้งหมด</button>
+    </div>
+  </div>
+
+</div><!-- end .app -->
+
+<!-- Sticky Save Bar -->
+<div class="save-bar" id="saveBar">
+  <div style="font-size:13px;color:var(--text-3)">วันที่บันทึก:</div>
+  <input type="date" id="saveDate">
+  <button class="btn btn-primary" onclick="saveData()">บันทึก</button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const COLORS = { 'Core Growth':'#2a78d6','Satellite':'#1baf7a','Alternative':'#eb6834','Cash':'#eda100' };
+const TYPES = ['Core Growth','Satellite','Alternative'];
+
+let S = {
+  date: new Date().toISOString().slice(0,10),
+  cash: [
+    {name:'Salary (BBL)', val:0},
+    {name:'Emergency (TTB)', val:0},
+    {name:'Family/Free (GSB)', val:0}
+  ],
+  invest: [
+    {name:'VOO', type:'Core Growth', val:26334},
+    {name:'SCHG', type:'Core Growth', val:9987},
+    {name:'SCB', type:'Satellite', val:53800},
+    {name:'QQQI', type:'Satellite', val:25656},
+    {name:'KKP', type:'Satellite', val:17600},
+    {name:'SCBCHAA', type:'Satellite', val:18743},
+    {name:'JNJ', type:'Satellite', val:54},
+    {name:'BTC', type:'Alternative', val:23503},
+    {name:'Gold', type:'Alternative', val:10150}
+  ],
+  debt: [
+    {name:'Hi Condo (UOB)', val:607245},
+    {name:'Home (SCB)', val:484000}
+  ],
+  targets: {'Core Growth':50,'Satellite':25,'Alternative':15,'Cash':10},
+  settings: {birthDate:'1992-08-21', monthlyDca:5000}
+};
+
+let retireChart = null;
+
+// --- Storage ---
+function load() {
+  try { const d = localStorage.getItem('nat_v2'); if(d) S = JSON.parse(d); } catch(e){}
+}
+function save() {
+  try { localStorage.setItem('nat_v2', JSON.stringify(S)); } catch(e){}
+}
+
+// --- Helpers ---
+function fmt(n) { return '฿' + Math.round(n).toLocaleString('th-TH'); }
+function fmtM(n) { return (n/1e6).toFixed(2) + 'M'; }
+function currentAge() {
+  const b = new Date(S.settings.birthDate || '1992-08-21');
+  const now = new Date();
+  return now.getFullYear() - b.getFullYear() - (now < new Date(now.getFullYear(), b.getMonth(), b.getDate()) ? 1 : 0);
+}
+function totalCash() { return S.cash.reduce((a,c) => a + (+c.val||0), 0); }
+function totalInvest() { return S.invest.reduce((a,c) => a + (+c.val||0), 0); }
+function totalDebt() { return S.debt.reduce((a,c) => a + (+c.val||0), 0); }
+function totalAssets() { return totalCash() + totalInvest(); }
+function netWorth() { return totalAssets() - totalDebt(); }
+function groupByType() {
+  const g = {};
+  S.invest.forEach(i => { g[i.type] = (g[i.type]||0) + (+i.val||0); });
+  g['Cash'] = totalCash();
+  return g;
+}
+
+// --- Tabs ---
+function switchTab(id, el) {
+  document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('pane-'+id).classList.add('active');
+  el.classList.add('active');
+  document.getElementById('saveBar').style.display = (id === 'assets' || id === 'debt') ? 'flex' : 'none';
+  if(id === 'retire') calcRetire();
+  if(id === 'dash') renderDash();
+}
+
+// --- Dashboard ---
+function renderDash() {
+  document.getElementById('lastUpdate').textContent = S.date ? 'อัพเดทล่าสุด: ' + S.date : 'ยังไม่มีข้อมูล';
+  const nw = netWorth();
+  const ti = totalInvest();
+
+  document.getElementById('kpiRow').innerHTML = `
+    <div class="kpi"><div class="kpi-label">สินทรัพย์รวม</div><div class="kpi-val">${fmt(totalAssets())}</div></div>
+    <div class="kpi"><div class="kpi-label">หนี้สินรวม</div><div class="kpi-val red">${fmt(totalDebt())}</div></div>
+    <div class="kpi"><div class="kpi-label">ความมั่งคั่งสุทธิ</div><div class="kpi-val ${nw>=0?'green':'red'}">${fmt(nw)}</div></div>
+    <div class="kpi"><div class="kpi-label">พอร์ตลงทุน</div><div class="kpi-val">${fmt(ti)}</div></div>
+  `;
+
+  const g = groupByType();
+  const all = [...TYPES, 'Cash'];
+  const bar = all.map(t => {
+    const pct = ti > 0 ? ((g[t]||0)/ti*100) : 0;
+    return `<div class="alloc-seg" style="width:${pct.toFixed(1)}%;background:${COLORS[t]}"></div>`;
+  }).join('');
+  document.getElementById('allocBar').innerHTML = bar;
+
+  document.getElementById('allocLegend').innerHTML = all.map(t => {
+    const pct = ti > 0 ? ((g[t]||0)/ti*100) : 0;
+    return `<div class="alloc-item"><span class="dot" style="background:${COLORS[t]}"></span>${t} ${pct.toFixed(1)}%</div>`;
+  }).join('');
+
+  const rows = all.map(t => {
+    const v = g[t]||0;
+    const pct = ti > 0 ? (v/ti*100) : 0;
+    const tgt = S.targets[t]||0;
+    const diff = pct - tgt;
+    const cls = Math.abs(diff)<3?'badge-g':diff>0?'badge-y':'badge-r';
+    const sign = diff > 0 ? '+' : '';
+    return `<tr>
+      <td><span class="dot" style="background:${COLORS[t]};margin-right:6px"></span>${t}</td>
+      <td class="num">${fmt(v)}</td>
+      <td class="num">${pct.toFixed(1)}%</td>
+      <td class="num">${tgt}%</td>
+      <td class="num"><span class="badge ${cls}">${sign}${diff.toFixed(1)}%</span></td>
+    </tr>`;
+  }).join('');
+  document.getElementById('allocTable').innerHTML = `
+    <table class="tbl">
+      <thead><tr><th>กลุ่ม</th><th class="num">มูลค่า</th><th class="num">จริง</th><th class="num">เป้า</th><th class="num">ต่าง</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>`;
+
+  renderRetireSummary();
+}
+
+function renderRetireSummary() {
+  const res = calcRetireData();
+  const el = document.getElementById('retireSummary');
+  if (!res) { el.innerHTML = '<p class="empty">กรอกข้อมูลสินทรัพย์เพื่อดูผล</p>'; return; }
+  const prog = Math.min(100, totalAssets()/res.fireNumber*100);
+  const remaining = Math.max(0, res.fireNumber - totalAssets());
+  el.innerHTML = `
+    <div class="kpi-grid" style="margin-bottom:.75rem">
+      <div class="kpi"><div class="kpi-label">FIRE number</div><div class="kpi-val" style="font-size:17px">${fmt(res.fireNumber)}</div></div>
+      <div class="kpi"><div class="kpi-label">คาดเกษียณอายุ</div><div class="kpi-val ${res.retireAge<=55?'green':res.retireAge<=60?'yellow':'red'}">${res.retireAge} ปี</div><div class="kpi-sub">อีก ${res.retireAge - currentAge()} ปี</div></div>
+    </div>
+    <div style="font-size:13px;color:var(--text-2);display:flex;justify-content:space-between"><span>ความคืบหน้า</span><span>${prog.toFixed(1)}%</span></div>
+    <div class="prog-bar"><div class="prog-fill" style="width:${prog}%"></div></div>
+    <div style="font-size:12px;color:var(--text-3);margin-top:3px">ยังขาดอีก ${fmt(remaining)}</div>
+  `;
+}
+
+// --- Cash ---
+function renderCash() {
+  const body = S.cash.map((c,i) => `<tr>
+    <td>${c.name}</td>
+    <td class="num"><input class="inline-input" type="number" value="${c.val||0}" onchange="S.cash[${i}].val=+this.value;updateTotals()"></td>
+    <td><button class="btn-icon" onclick="removeCash(${i})" title="ลบ">✕</button></td>
+  </tr>`).join('');
+  document.getElementById('cashBody').innerHTML = body || '<tr><td colspan="3" class="empty">ยังไม่มีบัญชี</td></tr>';
+  updateTotals();
+}
+function addCash() {
+  const name = document.getElementById('newCashName').value.trim();
+  const val = +document.getElementById('newCashVal').value || 0;
+  if (!name) return;
+  S.cash.push({name, val});
+  document.getElementById('newCashName').value = '';
+  document.getElementById('newCashVal').value = '';
+  renderCash();
+}
+function removeCash(i) {
+  if (!confirm('ลบ "' + S.cash[i].name + '"?')) return;
+  S.cash.splice(i,1);
+  renderCash();
+}
+
+// --- Invest ---
+function renderInvest() {
+  const body = S.invest.map((inv,i) => `<tr>
+    <td style="font-weight:500">${inv.name}</td>
+    <td><select class="type-select" onchange="S.invest[${i}].type=this.value;updateTotals()">
+      ${TYPES.map(t=>`<option${inv.type===t?' selected':''}>${t}</option>`).join('')}
+    </select></td>
+    <td class="num"><input class="inline-input" type="number" value="${inv.val||0}" onchange="S.invest[${i}].val=+this.value;updateTotals()"></td>
+    <td><button class="btn-icon" onclick="removeInvest(${i})" title="ลบ">✕</button></td>
+  </tr>`).join('');
+  document.getElementById('investBody').innerHTML = body || '<tr><td colspan="4" class="empty">ยังไม่มีสินทรัพย์</td></tr>';
+  updateTotals();
+}
+function addInvest() {
+  const name = document.getElementById('newInvName').value.trim();
+  const type = document.getElementById('newInvType').value;
+  const val = +document.getElementById('newInvVal').value || 0;
+  if (!name) return;
+  S.invest.push({name, type, val});
+  document.getElementById('newInvName').value = '';
+  document.getElementById('newInvVal').value = '';
+  renderInvest();
+}
+function removeInvest(i) {
+  if (!confirm('ลบ "' + S.invest[i].name + '"?')) return;
+  S.invest.splice(i,1);
+  renderInvest();
+}
+
+// --- Debt ---
+function renderDebt() {
+  const body = S.debt.map((d,i) => `<tr>
+    <td>${d.name}</td>
+    <td class="num"><input class="inline-input" type="number" value="${d.val||0}" onchange="S.debt[${i}].val=+this.value;updateDebtTotal()"></td>
+    <td><button class="btn-icon" onclick="removeDebt(${i})" title="ลบ">✕</button></td>
+  </tr>`).join('');
+  document.getElementById('debtBody').innerHTML = body || '<tr><td colspan="3" class="empty">ยังไม่มีหนี้สิน</td></tr>';
+  updateDebtTotal();
+}
+function addDebt() {
+  const name = document.getElementById('newDebtName').value.trim();
+  const val = +document.getElementById('newDebtVal').value || 0;
+  if (!name) return;
+  S.debt.push({name, val});
+  document.getElementById('newDebtName').value = '';
+  document.getElementById('newDebtVal').value = '';
+  renderDebt();
+}
+function removeDebt(i) {
+  if (!confirm('ลบ "' + S.debt[i].name + '"?')) return;
+  S.debt.splice(i,1);
+  renderDebt();
+}
+
+// --- Totals ---
+function updateTotals() {
+  document.getElementById('cashTotal').textContent = fmt(totalCash());
+  document.getElementById('investTotal').textContent = fmt(totalInvest());
+}
+function updateDebtTotal() {
+  document.getElementById('debtTotal').textContent = fmt(totalDebt());
+}
+
+// --- Retire ---
+function calcRetireData() {
+  const r = (+document.getElementById('retReturn').value||5)/100;
+  const exp = +document.getElementById('retExpense').value||35000;
+  const inf = (+document.getElementById('retInflation').value||2)/100;
+  const death = +document.getElementById('retDeath').value||90;
+  const age = currentAge();
+  const dca = (S.settings.monthlyDca||5000)*12;
+  const portfolio = totalAssets();
+  const annualExp = exp*12;
+  const real = r-inf;
+  const years = death-age;
+  const fire = real>0 ? annualExp*(1-Math.pow(1+real,-years))/real : annualExp*years;
+  let p = portfolio, retireAge = null;
+  const pyears=[], pvals=[], tvals=[];
+  for(let y=0;y<=45;y++){
+    pyears.push(age+y);
+    pvals.push(Math.round(p));
+    tvals.push(Math.round(fire));
+    if(!retireAge && p>=fire) retireAge=age+y;
+    p=p*(1+r)+dca;
+  }
+  if(!retireAge) retireAge = age+45;
+  return {fire, retireAge, pyears, pvals, tvals};
+}
+
+function calcRetire() {
+  const res = calcRetireData();
+  if(!res) return;
+  document.getElementById('retireKpi').innerHTML = `
+    <div class="kpi"><div class="kpi-label">FIRE number</div><div class="kpi-val" style="font-size:16px">${fmt(res.fire)}</div><div class="kpi-sub">เงินต้องมีก่อนเกษียณ</div></div>
+    <div class="kpi"><div class="kpi-label">คาดเกษียณอายุ</div><div class="kpi-val ${res.retireAge<=55?'green':res.retireAge<=60?'yellow':'red'}">${res.retireAge} ปี</div><div class="kpi-sub">อีก ${res.retireAge-currentAge()} ปี</div></div>
+    <div class="kpi"><div class="kpi-label">พอร์ตปัจจุบัน</div><div class="kpi-val">${fmt(totalAssets())}</div><div class="kpi-sub">${(totalAssets()/res.fire*100).toFixed(1)}% ของเป้า</div></div>
+    <div class="kpi"><div class="kpi-label">DCA รายปี</div><div class="kpi-val" style="font-size:16px">${fmt((S.settings.monthlyDca||5000)*12)}</div></div>
+  `;
+  const isDark = matchMedia('(prefers-color-scheme:dark)').matches;
+  const textMuted = isDark?'#6b6a66':'#898781';
+  const gridColor = isDark?'rgba(255,255,255,.06)':'rgba(0,0,0,.06)';
+  if(retireChart) retireChart.destroy();
+  retireChart = new Chart(document.getElementById('retireChart'),{
+    type:'line',
+    data:{labels:res.pyears,datasets:[
+      {label:'พอร์ตสะสม',data:res.pvals,borderColor:'#2a78d6',borderWidth:2.5,pointRadius:0,fill:false,tension:.35},
+      {label:'เป้า FIRE',data:res.tvals,borderColor:'#eb6834',borderWidth:1.5,borderDash:[6,4],pointRadius:0,fill:false}
+    ]},
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataset.label+': '+fmt(c.raw)}}},
+      scales:{
+        x:{ticks:{color:textMuted,font:{size:11},maxTicksLimit:8},grid:{color:gridColor}},
+        y:{ticks:{color:textMuted,font:{size:11},callback:v=>fmtM(v)},grid:{color:gridColor}}
+      }
+    }
+  });
+}
+
+// --- Settings ---
+function renderTargets() {
+  document.getElementById('targetBody').innerHTML = Object.keys(COLORS).map(t=>`
+    <tr><td><span class="dot" style="background:${COLORS[t]};margin-right:6px"></span>${t}</td>
+    <td class="num"><input class="inline-input" type="number" value="${S.targets[t]||0}" onchange="S.targets['${t}']=+this.value;save()" style="max-width:80px"></td></tr>
+  `).join('');
+  document.getElementById('birthDate').value = S.settings.birthDate||'1992-08-21';
+  document.getElementById('monthlyDca').value = S.settings.monthlyDca||5000;
+}
+function saveSettings() {
+  S.settings.birthDate = document.getElementById('birthDate').value;
+  S.settings.monthlyDca = +document.getElementById('monthlyDca').value||5000;
+  save();
+}
+
+// --- Save / Export ---
+function saveData() {
+  S.date = document.getElementById('saveDate').value || new Date().toISOString().slice(0,10);
+  save();
+  renderDash();
+  const btn = event.target;
+  btn.textContent = 'บันทึกแล้ว ✓';
+  setTimeout(()=>btn.textContent='บันทึก', 1500);
+}
+function printPDF() { window.print(); }
+function clearAll() { localStorage.removeItem('nat_v2'); location.reload(); }
+
+// --- Init ---
+load();
+document.getElementById('saveDate').value = new Date().toISOString().slice(0,10);
+document.getElementById('saveBar').style.display = 'none';
+renderDash();
+renderCash();
+renderInvest();
+renderDebt();
+renderTargets();
+</script>
+</body>
+</html>
