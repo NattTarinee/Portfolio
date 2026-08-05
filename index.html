@@ -50,6 +50,8 @@ input,select{padding:8px 10px;border:1px solid var(--bs);border-radius:8px;backg
 input:focus,select:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px rgba(42,120,214,.12)}
 .ii{padding:5px 8px;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--t);font-size:13px;font-family:inherit;width:100%;text-align:right}
 .ii:focus{border-color:var(--ac);background:var(--s);outline:none}
+.ie{padding:5px 8px;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--t);font-size:13px;font-family:inherit;width:100%}
+.ie:focus{border-color:var(--ac);background:var(--s);outline:none}
 .btn{padding:8px 14px;border:1px solid var(--bs);border-radius:8px;background:var(--s);color:var(--t);font-size:13px;font-family:inherit;cursor:pointer;font-weight:500;white-space:nowrap}
 .btn:hover{background:var(--bg)}
 .bp{background:var(--t);color:var(--s);border-color:var(--t)}.bp:hover{opacity:.85}
@@ -71,13 +73,15 @@ input:focus,select:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3p
 .note{font-size:12px;color:var(--t3);margin-bottom:.75rem}
 .yt{display:inline-block;background:var(--bg);border:1px solid var(--b);border-radius:5px;padding:1px 7px;font-size:12px;font-weight:600;color:var(--t2)}
 .sx{display:block;overflow-x:auto}
+.sec-hd{font-size:13px;font-weight:600;color:var(--t2);margin:1.25rem 0 .5rem;display:flex;align-items:center;gap:8px}
+.sec-hd::after{content:'';flex:1;height:1px;background:var(--b)}
 @media print{.tabs,.sbar,.fr,.btn,.bi,.bs2,.hdr-act{display:none!important}.pane{display:block!important}body{background:#fff;color:#000}.card{box-shadow:none;border:1px solid #ddd}}
 </style>
 </head>
 <body>
 <div class="app">
 <div class="hdr">
-  <div><h1>พอร์ตโฟลิโอ — แนท</h1><div class="hdr-sub" id="lup">ยังไม่มีข้อมูล</div></div>
+  <div><h1 id="appTitle" ondblclick="editTitle()" title="ดับเบิลคลิกเพื่อแก้ชื่อ">พอร์ตโฟลิโอ — แนท</h1><div class="hdr-sub" id="lup">ยังไม่มีข้อมูล</div></div>
   <div class="hdr-act">
     <button class="btn bs2" onclick="expJSON()">📤 Export</button>
     <label class="btn bs2" style="cursor:pointer">📥 Import<input type="file" accept=".json" onchange="impJSON(event)" style="display:none"></label>
@@ -87,7 +91,7 @@ input:focus,select:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3p
 <div class="tabs">
   <button class="tab on" onclick="go('dash',this)">ภาพรวม</button>
   <button class="tab" onclick="go('assets',this)">สินทรัพย์</button>
-  <button class="tab" onclick="go('debt',this)">หนี้สิน</button>
+  <button class="tab" onclick="go('debt',this)">หนี้สิน / ลูกหนี้</button>
   <button class="tab" onclick="go('income',this)">รายรับ</button>
   <button class="tab" onclick="go('expense',this)">รายจ่าย</button>
   <button class="tab" onclick="go('retire',this)">เส้นทางเกษียณ</button>
@@ -107,7 +111,7 @@ input:focus,select:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3p
 <!-- ASSETS -->
 <div class="pane" id="pane-assets">
   <div class="card"><div class="ct">เงินสด — บัญชีธนาคาร</div>
-    <table class="tbl"><thead><tr><th>บัญชี</th><th class="nm">ยอด (บาท)</th><th style="width:36px"></th></tr></thead>
+    <table class="tbl"><thead><tr><th>บัญชี</th><th class="nm">ยอด (บาท)</th><th style="width:70px"></th></tr></thead>
     <tbody id="cBody"></tbody>
     <tfoot><tr><td>รวมเงินสด</td><td class="nm" id="cTot">฿0</td><td></td></tr></tfoot></table>
     <div class="fr">
@@ -117,7 +121,7 @@ input:focus,select:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3p
     </div>
   </div>
   <div class="card"><div class="ct">สินทรัพย์ลงทุน</div>
-    <table class="tbl sx"><thead><tr><th>ชื่อ/Symbol</th><th>ประเภท</th><th class="nm">มูลค่า (บาท)</th><th style="width:36px"></th></tr></thead>
+    <table class="tbl sx"><thead><tr><th>ชื่อ/Symbol</th><th>ประเภท</th><th class="nm">มูลค่า (บาท)</th><th style="width:70px"></th></tr></thead>
     <tbody id="iBody"></tbody>
     <tfoot><tr><td colspan="2">รวมลงทุน</td><td class="nm" id="iTot">฿0</td><td></td></tr></tfoot></table>
     <div class="fr">
@@ -132,8 +136,10 @@ input:focus,select:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3p
 
 <!-- DEBT -->
 <div class="pane" id="pane-debt">
-  <div class="card"><div class="ct">หนี้สิน</div>
-    <table class="tbl"><thead><tr><th>รายการ</th><th class="nm">ยอดคงเหลือ (บาท)</th><th style="width:36px"></th></tr></thead>
+  <!-- หนี้สิน -->
+  <div class="card">
+    <div class="ct">หนี้สิน (เราเป็นลูกหนี้)</div>
+    <table class="tbl"><thead><tr><th>รายการ</th><th class="nm">ยอดคงเหลือ (บาท)</th><th style="width:70px"></th></tr></thead>
     <tbody id="dBody"></tbody>
     <tfoot><tr><td>รวมหนี้สิน</td><td class="nm" id="dTot">฿0</td><td></td></tr></tfoot></table>
     <div class="fr">
@@ -142,12 +148,36 @@ input:focus,select:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3p
       <button class="btn bp" onclick="addD()">+ เพิ่ม</button>
     </div>
   </div>
+  <!-- ลูกหนี้ -->
+  <div class="card">
+    <div class="ct">ลูกหนี้ (เราเป็นเจ้าหนี้)</div>
+    <p class="note">เงินที่คนอื่นติดหนี้เรา — นับเป็นสินทรัพย์ แต่แยกไว้ให้ชัดเจน</p>
+    <table class="tbl"><thead><tr><th>ชื่อ / รายการ</th><th class="nm">ยอดที่ค้างชำระ (บาท)</th><th style="width:70px"></th></tr></thead>
+    <tbody id="crBody"></tbody>
+    <tfoot><tr><td>รวมที่ค้างชำระ</td><td class="nm" id="crTot">฿0</td><td></td></tr></tfoot></table>
+    <div class="fr">
+      <div class="fg"><label>ชื่อ / รายการ</label><input type="text" id="nCRN" placeholder="เช่น แม่ยืม"></div>
+      <div class="fg" style="max-width:160px"><label>ยอด (บาท)</label><input type="number" id="nCRV" placeholder="0"></div>
+      <button class="btn bp" onclick="addCR()">+ เพิ่ม</button>
+    </div>
+  </div>
+  <!-- สรุปสุทธิ -->
+  <div class="card">
+    <div class="ct">สรุปสุทธิ</div>
+    <table class="tbl">
+      <tbody>
+        <tr><td style="color:var(--r)">หนี้สินรวม</td><td class="nm rd" id="sumD">฿0</td></tr>
+        <tr><td style="color:var(--g)">ลูกหนี้รวม (รับได้)</td><td class="nm gn" id="sumCR">฿0</td></tr>
+        <tr style="border-top:2px solid var(--bs)"><td style="font-weight:600">หนี้สุทธิ</td><td class="nm" id="sumNet" style="font-weight:600">฿0</td></tr>
+      </tbody>
+    </table>
+  </div>
 </div>
 
 <!-- INCOME -->
 <div class="pane" id="pane-income">
   <div class="card"><div class="ct">รายรับรายปี</div>
-    <p class="note">1 แถว = ข้อมูลทั้งปี (ปี พ.ศ.) — แก้ซ้ำปีเดิมได้เลย</p>
+    <p class="note">1 แถว = ข้อมูลทั้งปี (ปี พ.ศ.) — ใส่ปีเดิมซ้ำเพื่ออัพเดท</p>
     <table class="tbl sx"><thead><tr><th>ปี</th><th class="nm">เงินเดือนรวม</th><th class="nm">โบนัส</th><th class="nm">รายรับอื่นๆ</th><th class="nm">รวม</th><th style="width:36px"></th></tr></thead>
     <tbody id="incBody"></tbody></table>
     <div class="fr" style="flex-wrap:wrap">
@@ -163,7 +193,7 @@ input:focus,select:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3p
 <!-- EXPENSE -->
 <div class="pane" id="pane-expense">
   <div class="card"><div class="ct">รายจ่ายรายปี</div>
-    <p class="note">1 แถว = ข้อมูลทั้งปี (ปี พ.ศ.) — แก้ซ้ำปีเดิมได้เลย</p>
+    <p class="note">1 แถว = ข้อมูลทั้งปี (ปี พ.ศ.) — ใส่ปีเดิมซ้ำเพื่ออัพเดท</p>
     <table class="tbl sx"><thead><tr><th>ปี</th><th class="nm">ค่าใช้จ่ายทั่วไป</th><th class="nm">ประกันรายปี</th><th class="nm">รายจ่ายพิเศษ</th><th class="nm">งบเที่ยว</th><th class="nm">อื่นๆ</th><th class="nm">รวม</th><th style="width:36px"></th></tr></thead>
     <tbody id="expBody"></tbody></table>
     <div class="fr" style="flex-wrap:wrap">
@@ -240,18 +270,22 @@ input:focus,select:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3p
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <script>
 const CLR={'Core Growth':'#2a78d6','Satellite':'#1baf7a','Alternative':'#eb6834','Cash':'#eda100'};
-const TYPES=['Core Growth','Satellite','Alternative','Cash'];
+const ITYPES=['Core Growth','Satellite','Alternative'];
 let RC=null,IEC=null;
 let S={
-  date:'',
-  cash:[{name:'Salary (BBL)',val:0},{name:'Emergency (TTB)',val:0},{name:'Family/Free (GSB)',val:0}],
-  inv:[{name:'VOO',type:'Core Growth',val:26334},{name:'SCHG',type:'Core Growth',val:9987},{name:'SCB',type:'Satellite',val:53800},{name:'QQQI',type:'Satellite',val:25656},{name:'KKP',type:'Satellite',val:17600},{name:'SCBCHAA',type:'Satellite',val:18743},{name:'JNJ',type:'Satellite',val:54},{name:'BTC',type:'Alternative',val:23503},{name:'Gold',type:'Alternative',val:10150}],
+  title:'พอร์ตโฟลิโอ — แนท',
+  date:'2026-08-04',
+  cash:[{name:'Salary (BBL)',val:7900},{name:'Emergency (TTB)',val:65},{name:'Family/Free (GSB)',val:10000}],
+  inv:[{name:'VOO',type:'Core Growth',val:31610},{name:'SCHG',type:'Core Growth',val:17368},{name:'SCB',type:'Satellite',val:61600},{name:'QQQI',type:'Satellite',val:25414},{name:'KKP',type:'Satellite',val:22600},{name:'JNJ',type:'Satellite',val:62},{name:'BTC',type:'Alternative',val:21333},{name:'Gold',type:'Alternative',val:10622},{name:'GOOG',type:'Satellite',val:611}],
   debt:[{name:'Hi Condo (UOB)',val:607245},{name:'Home (SCB)',val:484000}],
-  income:[],expense:[],snaps:[],
+  creditors:[],
+  income:[{year:2568,sal:589200,bon:185500,oth:23000}],
+  expense:[{year:2568,gen:468000,ins:72076,spc:0,trv:0,oth:0}],
+  snaps:[{year:2568,port:343665,inc:797700,exp:540076}],
   tgt:{'Core Growth':50,'Satellite':25,'Alternative':15,'Cash':10},
   cfg:{birth:'1992-08-21',dca:5000}
 };
-function ld(){try{const d=localStorage.getItem('nat_v3');if(d)S=JSON.parse(d);}catch(e){}}
+function ld(){try{const d=localStorage.getItem('nat_v3');if(d){const p=JSON.parse(d);S=Object.assign(S,p);if(!S.creditors)S.creditors=[];if(!S.title)S.title='พอร์ตโฟลิโอ — แนท';}}catch(e){}}
 function sv(){try{localStorage.setItem('nat_v3',JSON.stringify(S));}catch(e){}}
 const fm=n=>'฿'+Math.round(n).toLocaleString('th-TH');
 const fmM=n=>(n/1e6).toFixed(2)+'M';
@@ -259,8 +293,20 @@ function myAge(){const b=new Date(S.cfg.birth||'1992-08-21'),now=new Date();retu
 const tC=()=>S.cash.reduce((a,c)=>a+(+c.val||0),0);
 const tI=()=>S.inv.reduce((a,c)=>a+(+c.val||0),0);
 const tD=()=>S.debt.reduce((a,c)=>a+(+c.val||0),0);
+const tCR=()=>S.creditors.reduce((a,c)=>a+(+c.val||0),0);
 const tA=()=>tC()+tI();
 function grp(){const g={};S.inv.forEach(i=>{g[i.type]=(g[i.type]||0)+(+i.val||0);});g['Cash']=tC();return g;}
+
+// Title edit
+function editTitle(){
+  const t=document.getElementById('appTitle');
+  const cur=t.textContent;
+  const inp=document.createElement('input');
+  inp.value=cur;inp.style.cssText='font-size:20px;font-weight:600;border:none;border-bottom:2px solid var(--ac);outline:none;background:transparent;color:var(--t);width:280px;font-family:inherit';
+  t.replaceWith(inp);inp.focus();inp.select();
+  const done=()=>{S.title=inp.value||cur;sv();const el=document.createElement('h1');el.id='appTitle';el.title='ดับเบิลคลิกเพื่อแก้ชื่อ';el.ondblclick=editTitle;el.textContent=S.title;inp.replaceWith(el);};
+  inp.onblur=done;inp.onkeydown=e=>{if(e.key==='Enter')done();if(e.key==='Escape'){inp.value=cur;done();}};
+}
 
 function go(id,el){
   document.querySelectorAll('.pane').forEach(p=>p.classList.remove('on'));
@@ -269,14 +315,17 @@ function go(id,el){
   document.getElementById('sBar').style.display=['assets','debt'].includes(id)?'flex':'none';
   if(id==='retire')calcR();
   if(id==='dash')renderDash();
+  if(id==='debt')renderDebtPage();
 }
 
+// DASHBOARD
 function renderDash(){
+  document.getElementById('appTitle').textContent=S.title||'พอร์ตโฟลิโอ — แนท';
   document.getElementById('lup').textContent=S.date?'อัพเดทล่าสุด: '+S.date:'ยังไม่มีข้อมูล';
-  const nw=tA()-tD(),ti=tI();
+  const nw=tA()-tD()+tCR(),ti=tI();
   document.getElementById('kRow').innerHTML=`
     <div class="kpi"><div class="kl">สินทรัพย์รวม</div><div class="kv">${fm(tA())}</div></div>
-    <div class="kpi"><div class="kl">หนี้สินรวม</div><div class="kv rd">${fm(tD())}</div></div>
+    <div class="kpi"><div class="kl">หนี้สินสุทธิ</div><div class="kv rd">${fm(tD()-tCR())}</div></div>
     <div class="kpi"><div class="kl">ความมั่งคั่งสุทธิ</div><div class="kv ${nw>=0?'gn':'rd'}">${fm(nw)}</div></div>
     <div class="kpi"><div class="kl">พอร์ตลงทุน</div><div class="kv">${fm(ti)}</div></div>`;
   const g=grp(),all=['Core Growth','Satellite','Alternative','Cash'];
@@ -300,24 +349,58 @@ function renderRSum(){
 
 // CASH
 function renderC(){
-  document.getElementById('cBody').innerHTML=S.cash.map((c,i)=>`<tr><td>${c.name}</td><td class="nm"><input class="ii" type="number" value="${c.val||0}" onchange="S.cash[${i}].val=+this.value;document.getElementById('cTot').textContent=fm(tC())"></td><td><button class="bi" onclick="if(confirm('ลบ?')){S.cash.splice(${i},1);renderC()}">✕</button></td></tr>`).join('');
+  document.getElementById('cBody').innerHTML=S.cash.map((c,i)=>`<tr>
+    <td><input class="ie" value="${c.name}" onchange="S.cash[${i}].name=this.value"></td>
+    <td class="nm"><input class="ii" type="number" value="${c.val||0}" onchange="S.cash[${i}].val=+this.value;document.getElementById('cTot').textContent=fm(tC())"></td>
+    <td style="text-align:right"><button class="bi" onclick="if(confirm('ลบ?')){S.cash.splice(${i},1);renderC()}">✕</button></td>
+  </tr>`).join('');
   document.getElementById('cTot').textContent=fm(tC());
 }
 function addC(){const n=document.getElementById('nCN').value.trim(),v=+document.getElementById('nCV').value||0;if(!n)return;S.cash.push({name:n,val:v});document.getElementById('nCN').value='';document.getElementById('nCV').value='';renderC();}
 
 // INVEST
 function renderI(){
-  document.getElementById('iBody').innerHTML=S.inv.map((x,i)=>`<tr><td style="font-weight:500">${x.name}</td><td><select class="ts" onchange="S.inv[${i}].type=this.value">${TYPES.slice(0,3).map(t=>`<option${x.type===t?' selected':''}>${t}</option>`).join('')}</select></td><td class="nm"><input class="ii" type="number" value="${x.val||0}" onchange="S.inv[${i}].val=+this.value;document.getElementById('iTot').textContent=fm(tI())"></td><td><button class="bi" onclick="if(confirm('ลบ?')){S.inv.splice(${i},1);renderI()}">✕</button></td></tr>`).join('');
+  document.getElementById('iBody').innerHTML=S.inv.map((x,i)=>`<tr>
+    <td><input class="ie" value="${x.name}" onchange="S.inv[${i}].name=this.value" style="font-weight:500"></td>
+    <td><select class="ts" onchange="S.inv[${i}].type=this.value">${ITYPES.map(t=>`<option${x.type===t?' selected':''}>${t}</option>`).join('')}</select></td>
+    <td class="nm"><input class="ii" type="number" value="${x.val||0}" onchange="S.inv[${i}].val=+this.value;document.getElementById('iTot').textContent=fm(tI())"></td>
+    <td style="text-align:right"><button class="bi" onclick="if(confirm('ลบ?')){S.inv.splice(${i},1);renderI()}">✕</button></td>
+  </tr>`).join('');
   document.getElementById('iTot').textContent=fm(tI());
 }
 function addI(){const n=document.getElementById('nIN').value.trim(),t=document.getElementById('nIT').value,v=+document.getElementById('nIV').value||0;if(!n)return;S.inv.push({name:n,type:t,val:v});document.getElementById('nIN').value='';document.getElementById('nIV').value='';renderI();}
 
-// DEBT
+// DEBT PAGE
+function renderDebtPage(){renderD();renderCR();updateDebtSummary();}
+function updateDebtSummary(){
+  const d=tD(),cr=tCR(),net=d-cr;
+  document.getElementById('sumD').textContent=fm(d);
+  document.getElementById('sumCR').textContent=fm(cr);
+  document.getElementById('sumNet').textContent=fm(net);
+  document.getElementById('sumNet').className='nm '+(net<=0?'gn':'rd');
+}
+
+// DEBT (ลูกหนี้)
 function renderD(){
-  document.getElementById('dBody').innerHTML=S.debt.map((d,i)=>`<tr><td>${d.name}</td><td class="nm"><input class="ii" type="number" value="${d.val||0}" onchange="S.debt[${i}].val=+this.value;document.getElementById('dTot').textContent=fm(tD())"></td><td><button class="bi" onclick="if(confirm('ลบ?')){S.debt.splice(${i},1);renderD()}">✕</button></td></tr>`).join('');
+  document.getElementById('dBody').innerHTML=S.debt.map((d,i)=>`<tr>
+    <td><input class="ie" value="${d.name}" onchange="S.debt[${i}].name=this.value"></td>
+    <td class="nm"><input class="ii" type="number" value="${d.val||0}" onchange="S.debt[${i}].val=+this.value;document.getElementById('dTot').textContent=fm(tD());updateDebtSummary()"></td>
+    <td style="text-align:right"><button class="bi" onclick="if(confirm('ลบ?')){S.debt.splice(${i},1);renderD();updateDebtSummary()}">✕</button></td>
+  </tr>`).join('');
   document.getElementById('dTot').textContent=fm(tD());
 }
-function addD(){const n=document.getElementById('nDN').value.trim(),v=+document.getElementById('nDV').value||0;if(!n)return;S.debt.push({name:n,val:v});document.getElementById('nDN').value='';document.getElementById('nDV').value='';renderD();}
+function addD(){const n=document.getElementById('nDN').value.trim(),v=+document.getElementById('nDV').value||0;if(!n)return;S.debt.push({name:n,val:v});document.getElementById('nDN').value='';document.getElementById('nDV').value='';renderD();updateDebtSummary();}
+
+// CREDITORS (เจ้าหนี้)
+function renderCR(){
+  document.getElementById('crBody').innerHTML=S.creditors.length>0?S.creditors.map((c,i)=>`<tr>
+    <td><input class="ie" value="${c.name}" onchange="S.creditors[${i}].name=this.value"></td>
+    <td class="nm"><input class="ii" type="number" value="${c.val||0}" onchange="S.creditors[${i}].val=+this.value;document.getElementById('crTot').textContent=fm(tCR());updateDebtSummary()"></td>
+    <td style="text-align:right"><button class="bi" onclick="if(confirm('ลบ?')){S.creditors.splice(${i},1);renderCR();updateDebtSummary()}">✕</button></td>
+  </tr>`).join(''):'<tr><td colspan="3" style="text-align:center;padding:1.25rem;color:var(--t3);font-size:13px">ยังไม่มีรายการ</td></tr>';
+  document.getElementById('crTot').textContent=fm(tCR());
+}
+function addCR(){const n=document.getElementById('nCRN').value.trim(),v=+document.getElementById('nCRV').value||0;if(!n)return;S.creditors.push({name:n,val:v});document.getElementById('nCRN').value='';document.getElementById('nCRV').value='';renderCR();updateDebtSummary();}
 
 // INCOME
 function renderInc(){
@@ -386,13 +469,17 @@ function renderCfg(){
 }
 function saveCfg(){S.cfg.birth=document.getElementById('cfgB').value;S.cfg.dca=+document.getElementById('cfgD').value||5000;sv();}
 function doSave(){S.date=document.getElementById('sDate').value||new Date().toISOString().slice(0,10);sv();renderDash();const b=event.target;b.textContent='บันทึกแล้ว ✓';setTimeout(()=>b.textContent='บันทึก',1500);}
+
+// EXPORT / IMPORT
 function expJSON(){const bl=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='nat_portfolio_'+new Date().toISOString().slice(0,10)+'.json';a.click();}
-function impJSON(e){const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=ev=>{try{S=JSON.parse(ev.target.result);sv();renderDash();renderC();renderI();renderD();renderInc();renderExp();renderSnap();renderCfg();alert('นำเข้าสำเร็จค่ะ!');}catch(err){alert('ไฟล์ไม่ถูกต้องค่ะ');}};rd.readAsText(f);e.target.value='';}
+function impJSON(e){const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=ev=>{try{const d=JSON.parse(ev.target.result);S=Object.assign(S,d);if(!S.creditors)S.creditors=[];if(!S.title)S.title='พอร์ตโฟลิโอ — แนท';sv();initAll();alert('นำเข้าสำเร็จค่ะ!');}catch(err){alert('ไฟล์ไม่ถูกต้องค่ะ');}};rd.readAsText(f);e.target.value='';}
 function clearAll(){localStorage.removeItem('nat_v3');location.reload();}
+
+function initAll(){renderDash();renderC();renderI();renderD();renderCR();updateDebtSummary();renderInc();renderExp();renderSnap();renderCfg();}
 
 ld();
 document.getElementById('sDate').value=new Date().toISOString().slice(0,10);
-renderDash();renderC();renderI();renderD();renderInc();renderExp();renderSnap();renderCfg();
+initAll();
 </script>
 </body>
 </html>
