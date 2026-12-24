@@ -103,7 +103,7 @@ const sum=(a,f)=>a.reduce((s,x)=>s+(+(f?f(x):x)||0),0);
 function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 const clone=o=>JSON.parse(JSON.stringify(o));
 
-function def(){return{v:4,
+function def(){return{v:4,ts:0,
  accts:[{n:'BBL เงินเดือน',role:'เงินเดือนเข้า / รายจ่ายก้อนใหญ่',val:0,tgt:0,ret:0},{n:'TTB ฉุกเฉิน',role:'เงินสำรองฉุกเฉิน (เต็มที่ 150,000)',val:0,tgt:150000,ret:0},{n:'GSB ซ้อมเกษียณแม่',role:'เงินซ้อมแม่เกษียณ',val:0,tgt:0,ret:1},{n:'KBANK ยิบย่อย',role:'ค่าใช้จ่ายยิบย่อย',val:0,tgt:0,ret:0},{n:'TTB เที่ยว',role:'ตามใจตัวเอง ปีละ 30,000',val:0,tgt:30000,ret:0}],
  inv:[['VOO','Core Growth'],['SCHG','Core Growth'],['SCB','Core Growth'],['QQQI','Satellite'],['KKP','Satellite'],['JNJ','Satellite'],['GOOG','Satellite'],['BTC','Alternative'],['Gold','Alternative']].map(x=>({n:x[0],type:x[1],val:0})),
  debt:[{n:'คอนโด',val:0,pay:0},{n:'บ้าน',val:0,pay:0}],
@@ -124,7 +124,34 @@ function norm(o){const d=def();if(!o||o.v<4||!o.v)return migrate(o||{},d);
  d.cfg=Object.assign(d.cfg,o.cfg||{});d.cats=Object.assign(clone(DEFCATS),o.cats||{});return d}
 function load(){try{let s=localStorage.getItem(KEY);if(s)return norm(JSON.parse(s));s=localStorage.getItem('nat_v3');if(s)return norm(JSON.parse(s))}catch(e){}return def()}
 let data=load();
-function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
+function saveRaw(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
+function save(){data.ts=Date.now();saveRaw();schedPush()}
+/* ---------- Google Drive sync (Apps Script) ---------- */
+const SK='nat_sync';
+let sync=(()=>{try{return JSON.parse(localStorage.getItem(SK))||{}}catch(e){return{}}})();
+const SY={st:'off',at:'',dirty:false,busy:false,t:null};
+const syncOn=()=>!!(sync.url&&sync.token);
+function subText(){const m={off:'',ok:' · ☁ ซิงก์แล้ว '+SY.at,busy:' · ☁ กำลังซิงก์…',err:' · ☁ ซิงก์ไม่สำเร็จ (จะลองใหม่)'};return (syncOn()?'ซิงก์กับ Google Drive · ':'ข้อมูลเก็บในเครื่องนี้ (ใช้ออฟไลน์ได้) · ')+today()+(syncOn()?m[SY.st]:'')}
+function setSt(s){SY.st=s;SY.at=new Date().toTimeString().slice(0,5);const e=$('sub');if(e)e.textContent=subText();const f=$('sy-st');if(f)f.textContent=syncOn()?(({ok:'เชื่อมต่อแล้ว · ซิงก์ล่าสุด '+SY.at,busy:'กำลังซิงก์…',err:'ซิงก์ไม่สำเร็จ ตรวจอินเทอร์เน็ตหรือการตั้งค่า',off:'ยังไม่ได้ซิงก์'})[s]):'ยังไม่ได้เชื่อมต่อ'}
+async function api(op,payload){const r=await fetch(sync.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({t:sync.token,op:op,data:payload})});const j=await r.json();if(j.error)throw new Error(j.error);return j}
+function schedPush(){if(!syncOn())return;SY.dirty=true;clearTimeout(SY.t);SY.t=setTimeout(push,800)}
+async function push(){if(!syncOn()||SY.busy)return;SY.busy=true;setSt('busy');
+ try{const ts=data.ts;await api('put',data);if(data.ts===ts)SY.dirty=false;SY.busy=false;setSt('ok');if(SY.dirty)schedPush()}catch(e){SY.busy=false;setSt('err')}}
+function applyRemote(r){data=norm(r);saveRaw();SY.dirty=false;setSt('ok');render()}
+async function pull(first){if(!syncOn()||SY.busy)return;if(SY.dirty&&!first){push();return}
+ SY.busy=true;setSt('busy');
+ try{const j=await api('get');const r=j.data;SY.busy=false;
+  if(!r||!r.v){SY.dirty=true;await push();return}
+  const rt=r.ts||0;
+  if(first&&data.ts>0&&rt&&data.ts!==rt){if(confirm('พบข้อมูลใน Google Drive แล้ว\nตกลง = ใช้ข้อมูลจาก Drive\nยกเลิก = อัปโหลดข้อมูลเครื่องนี้ทับ Drive')){applyRemote(r)}else{SY.dirty=true;await push()}return}
+  if(rt>data.ts)applyRemote(r);else if(data.ts>rt){SY.dirty=true;await push()}else setSt('ok')
+ }catch(e){SY.busy=false;setSt('err')}}
+async function connectSync(){const u=$('sy-u').value.trim(),t=$('sy-t').value.trim();if(!u||!t){alert('กรอก URL และรหัสลับ');return}
+ sync={url:u,token:t};try{localStorage.setItem(SK,JSON.stringify(sync))}catch(e){}
+ try{await api('get')}catch(e){setSt('err');alert('เชื่อมต่อไม่สำเร็จ ตรวจ URL รหัสลับ และการ Deploy ('+e.message+')');return}
+ await pull(true);render()}
+function disconnectSync(){if(!confirm('ยกเลิกการเชื่อมต่อ Drive บนเครื่องนี้? (ข้อมูลใน Drive ไม่หาย)'))return;sync={};try{localStorage.removeItem(SK)}catch(e){}SY.st='off';render()}
+function autoPull(){if(document.hidden||!syncOn())return;const a=document.activeElement;if(a&&['INPUT','SELECT','TEXTAREA'].includes(a.tagName))return;pull(false)}
 const S={tab:'dash',month:today().slice(0,7),lt:'all',lq:'',big:false,detail:false,ltype:'expense'};
 
 /* ---------- plan engine ---------- */
@@ -160,7 +187,7 @@ function showTab(t){S.tab=t;render()}
 function render(){
  $('tabs').innerHTML=TABS.map(t=>`<button class="tab ${S.tab===t[0]?'on':''}" onclick="showTab('${t[0]}')">${t[1]}</button>`).join('');
  TABS.forEach(t=>$('p-'+t[0]).classList.toggle('on',S.tab===t[0]));
- $('sub').textContent='ข้อมูลเก็บในเครื่องนี้ (ใช้ออฟไลน์ได้) · '+today();
+ $('sub').textContent=subText();
  const le=data.cfg.lastExport;const days=le?Math.floor((Date.now()-new Date(le).getTime())/864e5):null;
  $('bk').innerHTML=(days===null||days>30)?`<div class="warn">${days===null?'ยังไม่เคย':'ผ่านมา '+days+' วันแล้วตั้งแต่'} Export สำรองข้อมูล · กด Export แล้วส่งไฟล์เข้าอีเมลของตัวเอง</div>`:'';
  ({dash:rDash,led:rLed,plan:rPlan,ast:rAst,ret:rRet,set:rSet})[S.tab]()}
@@ -314,13 +341,20 @@ function rSet(){const c=C();
  let h=`<div class="card"><div class="ct">ข้อมูลส่วนตัว</div><div class="fr"><div class="fg"><label>วันเกิด</label><input type="date" value="${c.birth}" onchange="cfgSet('birth',this.value,0)"></div><div class="fg"><label>ปีปัจจุบันของ "เงินวันนี้"</label><input type="number" value="${c.nowYear}" onchange="cfgSet('nowYear',this.value,1)"></div></div></div>`;
  h+=`<div class="card"><div class="ct">หมวดหมู่ (คั่นด้วยจุลภาค)</div>${['income','expense','saving','loan'].map(t=>`<div class="fg" style="margin-bottom:8px"><label>${TL[t]}</label><input value="${esc(data.cats[t].join(', '))}" onchange="setCats('${t}',this.value)"></div>`).join('')}<div class="note">หมวด "รับคืน" ในกลุ่มให้ยืม/รับคืน ใช้คำนวณเงินเข้า BBL อย่าเปลี่ยนชื่อ</div></div>`;
  h+=`<div class="card"><div class="ct">สัดส่วนพอร์ตเป้าหมาย %</div><div class="fr">${Object.keys(data.tgt).map(k=>`<div class="fg"><label>${esc(k)}</label><input type="number" value="${data.tgt[k]}" onchange="setTgt('${esc(k)}',this.value)"></div>`).join('')}</div><div class="note">รวม ${sum(Object.keys(data.tgt),k=>data.tgt[k])}% (ควรเท่ากับ 100)</div></div>`;
- h+=`<div class="card"><div class="ct">สำรองข้อมูล</div><div class="act"><button class="btn bp" onclick="doExport()">Export (ตั้งชื่อไฟล์ตามวันที่)</button><button class="btn" onclick="document.getElementById('imp').click()">Import</button></div>
+ h+=`<div class="card"><div class="ct">ซิงก์กับ Google Drive</div>
+ <div class="fg" style="margin-bottom:8px"><label>URL ของ Apps Script (Web app)</label><input id="sy-u" value="${esc(sync.url||'')}" placeholder="https://script.google.com/macros/s/.../exec"></div>
+ <div class="fg" style="margin-bottom:8px"><label>รหัสลับ</label><input id="sy-t" type="password" value="${esc(sync.token||'')}"></div>
+ <div class="act"><button class="btn bp" onclick="connectSync()">เชื่อมต่อ / ทดสอบ</button><button class="btn" onclick="pull(false)">ดึงข้อมูลล่าสุดตอนนี้</button><button class="btn bd" onclick="disconnectSync()">ยกเลิกเชื่อมต่อ</button></div>
+ <div class="note" id="sy-st">${syncOn()?'เชื่อมต่อแล้ว':'ยังไม่ได้เชื่อมต่อ'}</div>
+ <div class="note">URL และรหัสลับเก็บในเครื่องนี้เท่านั้น ไม่อยู่ในไฟล์ Export · ทุกครั้งที่แก้ข้อมูลจะอัปโหลดทับไฟล์ใน Drive อัตโนมัติ และดึงข้อมูลล่าสุดทุกครั้งที่เปิด/กลับมาที่หน้านี้</div></div>
+ <div class="card"><div class="ct">สำรองข้อมูล</div><div class="act"><button class="btn bp" onclick="doExport()">Export (ตั้งชื่อไฟล์ตามวันที่)</button><button class="btn" onclick="document.getElementById('imp').click()">Import</button></div>
  <div class="note">Export ล่าสุด: ${c.lastExport||'ยังไม่เคย'} · ทำเสร็จแล้วส่งไฟล์เข้าอีเมลตัวเอง · ข้อมูลอยู่ในเบราว์เซอร์เครื่องนี้เท่านั้น เปลี่ยนเครื่องต้อง Import</div>
  <div class="note" style="margin-top:.8rem">ใช้ออฟไลน์: เปิดหน้านี้ครั้งแรกตอนมีเน็ต แล้วเพิ่มไปยังหน้าจอโฮม (Share → Add to Home Screen) เปิดครั้งต่อไปไม่ต้องมีเน็ต</div>
  <button class="btn bd" style="margin-top:.8rem" onclick="if(confirm('ล้างข้อมูลทั้งหมดในเครื่องนี้?')){data=def();save();render()}">ล้างข้อมูลทั้งหมด</button></div>`;
  $('p-set').innerHTML=h}
 
 render();
+if(syncOn())pull(false);setInterval(autoPull,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)autoPull()});window.addEventListener('online',()=>{if(!syncOn())return;SY.dirty?push():autoPull()});
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 </script>
 </body>
