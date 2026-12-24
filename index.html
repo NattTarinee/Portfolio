@@ -7,88 +7,76 @@
 <link rel="manifest" href="manifest.webmanifest">
 <title>พอร์ตโฟลิโอ — แนท</title>
 <style>
-:root{--bg:#f7f7f5;--s:#fff;--b:#e4e3db;--bs:#c8c7bf;--t:#0b0b0b;--t2:#52514e;--t3:#898781;--ac:#2a78d6;--g:#1baf7a;--o:#eb6834;--y:#d4a000;--r:#c83030;--rb:#fdf0f0;--gb:#f0faf5;--yb:#fdf8ec;--rad:10px}
+:root{--bg:#f6f6f3;--s:#fff;--b:#e4e3db;--bs:#c8c7bf;--t:#0b0b0b;--t2:#52514e;--t3:#7d7c77;--ac:#2a78d6;--g:#1baf7a;--o:#eb6834;--y:#d4a000;--r:#c83030;--rb:#fdf0f0;--gb:#f0faf5;--yb:#fdf8ec;--rad:12px}
 @media(prefers-color-scheme:dark){:root{--bg:#141413;--s:#1e1e1c;--b:#2c2c2a;--bs:#3d3d3a;--t:#f0f0ee;--t2:#b0afa8;--t3:#8a8984;--rb:#2a1a1a;--gb:#0e2018;--yb:#231d0a}}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--t);font-size:15px;line-height:1.5}
-.app{max-width:980px;margin:0 auto;padding:1.25rem 1rem 5rem}
-.hdr{margin-bottom:1rem;display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:.75rem}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--t);font-size:16px;line-height:1.5}
+.app{max-width:760px;margin:0 auto;padding:1rem .9rem 5rem}
+.hdr{margin-bottom:.8rem;display:flex;align-items:flex-start;justify-content:space-between;gap:.6rem}
 .hdr h1{font-size:20px;font-weight:600}
 .sub{font-size:13px;color:var(--t3);margin-top:2px}
-.act{display:flex;gap:6px;flex-wrap:wrap}
-.tabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--b);margin-bottom:1.25rem;scrollbar-width:none}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin-bottom:1rem;scrollbar-width:none;position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:5}
 .tabs::-webkit-scrollbar{display:none}
-.tab{padding:10px 14px;font-size:14px;font-weight:500;color:var(--t3);background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;font-family:inherit}
-.tab.on{color:var(--t);border-bottom-color:var(--t)}
+.tab{padding:9px 14px;font-size:15px;font-weight:500;color:var(--t2);background:var(--s);border:1px solid var(--b);border-radius:999px;cursor:pointer;white-space:nowrap;font-family:inherit}
+.tab.on{background:var(--t);color:var(--s);border-color:var(--t)}
 .pane{display:none}.pane.on{display:block}
-.card{background:var(--s);border:1px solid var(--b);border-radius:var(--rad);padding:1.1rem;margin-bottom:1rem}
-.ct{font-size:11px;font-weight:600;color:var(--t3);letter-spacing:.06em;text-transform:uppercase;margin-bottom:.8rem}
-.kg{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem;margin-bottom:1rem}
-@media(min-width:560px){.kg{grid-template-columns:repeat(4,1fr)}}
-.kpi{background:var(--s);border:1px solid var(--b);border-radius:var(--rad);padding:.9rem}
-.kl{font-size:11px;color:var(--t3);font-weight:500;margin-bottom:3px}
-.kv{font-size:19px;font-weight:600;font-variant-numeric:tabular-nums}
-.kv.gn{color:var(--g)}.kv.rd{color:var(--r)}.kv.yw{color:var(--y)}
-.ks{font-size:11px;color:var(--t3);margin-top:2px}
+.card{background:var(--s);border:1px solid var(--b);border-radius:var(--rad);padding:1.1rem;margin-bottom:.9rem}
+.ct{font-size:13px;font-weight:600;color:var(--t2);margin-bottom:.7rem}
+.kg{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem;margin-bottom:.9rem}
+.kpi{background:var(--s);border:1px solid var(--b);border-radius:var(--rad);padding:.85rem}
+.kl{font-size:12px;color:var(--t3);margin-bottom:2px}
+.kv{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.2}
+.ks{font-size:12px;color:var(--t3);margin-top:2px}
+.pos{color:var(--g)}.neg{color:var(--r)}.yw{color:var(--y)}
 .sc{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.tbl{width:100%;border-collapse:collapse;font-size:13px}
-.tbl th{text-align:left;padding:7px 8px;font-size:11px;font-weight:600;color:var(--t3);border-bottom:1px solid var(--b);white-space:nowrap}
-.tbl td{padding:6px 8px;border-bottom:1px solid var(--b);vertical-align:middle}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;padding:6px 6px;font-size:12px;font-weight:600;color:var(--t3);border-bottom:1px solid var(--b);white-space:nowrap}
+.tbl td{padding:8px 6px;border-bottom:1px solid var(--b)}
 .tbl tr:last-child td{border-bottom:none}
 .nm{text-align:right!important;font-variant-numeric:tabular-nums;white-space:nowrap}
-.tbl tfoot td,.tbl tr.tot td{font-weight:600;border-top:2px solid var(--bs);background:var(--bg)}
-.badge{display:inline-block;padding:2px 7px;border-radius:5px;font-size:11px;font-weight:500;white-space:nowrap}
+.tbl tr.tot td{font-weight:600;border-top:2px solid var(--bs)}
+.badge{display:inline-block;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:500;white-space:nowrap}
 .b-income{background:var(--gb);color:var(--g)}.b-expense{background:var(--rb);color:var(--r)}.b-saving{background:#eaf2fc;color:var(--ac)}.b-loan{background:var(--yb);color:var(--y)}
-.pos{color:var(--g)}.neg{color:var(--r)}
 .pb{height:8px;background:var(--b);border-radius:4px;overflow:hidden;margin:5px 0 2px}
 .pf{height:100%;border-radius:4px;background:var(--ac)}
-input,select,textarea{padding:7px 9px;border:1px solid var(--bs);border-radius:8px;background:var(--s);color:var(--t);font-size:14px;font-family:inherit;width:100%}
-textarea{min-height:70px}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px rgba(42,120,214,.13)}
-.ii,.ie,.is{padding:5px 7px;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--t);font-size:13px;font-family:inherit;width:100%;min-width:64px}
-.ii{text-align:right;min-width:92px}
-.ii:focus,.ie:focus,.is:focus{border-color:var(--ac);background:var(--s);outline:none}
-.ie{min-width:150px}.is{min-width:96px}
-.btn{padding:8px 13px;border:1px solid var(--bs);border-radius:8px;background:var(--s);color:var(--t);font-size:13px;font-family:inherit;cursor:pointer;font-weight:500;white-space:nowrap}
-.btn:hover{background:var(--bg)}
-.bp{background:var(--t);color:var(--s);border-color:var(--t)}.bp:hover{opacity:.85;background:var(--t)}
+input,select,textarea{padding:9px 10px;border:1px solid var(--bs);border-radius:9px;background:var(--s);color:var(--t);font-size:16px;font-family:inherit;width:100%;min-width:0}
+input:focus,select:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px rgba(42,120,214,.13)}
+input[type=checkbox]{width:auto}
+input[type=range]{padding:0}
+.btn{padding:10px 15px;border:1px solid var(--bs);border-radius:10px;background:var(--s);color:var(--t);font-size:15px;font-family:inherit;cursor:pointer;font-weight:500;white-space:nowrap}
+.bp{background:var(--t);color:var(--s);border-color:var(--t)}
 .bd{border-color:var(--r);color:var(--r);background:transparent}
-.bx{padding:3px 8px;border:1px solid var(--b);border-radius:6px;background:transparent;color:var(--t3);cursor:pointer;font-size:12px}
-.bx:hover{color:var(--r);border-color:var(--r)}
+.bx{padding:6px 10px;border:1px solid var(--b);border-radius:8px;background:transparent;color:var(--t3);cursor:pointer;font-size:13px;font-family:inherit}
 .fr{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}
-.fg{display:flex;flex-direction:column;gap:3px;flex:1;min-width:110px}
-.fg label{font-size:11px;font-weight:600;color:var(--t3)}
-.note{font-size:12px;color:var(--t3);margin-top:.5rem}
-.warn{background:var(--yb);border:1px solid var(--y);color:var(--t);border-radius:var(--rad);padding:.7rem 1rem;margin-bottom:1rem;font-size:13px}
-.row{display:flex;justify-content:space-between;gap:1rem;padding:6px 0;border-bottom:1px solid var(--b);font-size:14px}
+.fg{display:flex;flex-direction:column;gap:3px;flex:1;min-width:96px}
+.fg label{font-size:12px;font-weight:600;color:var(--t3)}
+.note{font-size:13px;color:var(--t3);margin-top:.5rem}
+.warn{background:var(--yb);border:1px solid var(--y);border-radius:var(--rad);padding:.7rem .9rem;margin-bottom:.9rem;font-size:14px}
+.row{display:flex;justify-content:space-between;gap:1rem;padding:7px 0;border-bottom:1px solid var(--b);font-size:15px}
 .row:last-child{border-bottom:none}
-.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--t2);margin-top:6px}
+.lg{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--t2);margin-top:6px}
 .lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
-canvas{width:100%;height:240px;display:block}
-.chk{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--t2)}
-.chk input{width:auto}
-.hint{background:var(--bg);border:1px dashed var(--bs);border-radius:8px;padding:.6rem .8rem;font-size:12.5px;color:var(--t2);margin-bottom:.8rem}
+canvas{width:100%;height:230px;display:block}
+.it{border-top:1px solid var(--b);padding:.8rem 0}
+.it:first-of-type{border-top:none}
+details summary{cursor:pointer;font-size:13px;color:var(--t2);margin-top:8px}
+.hint{background:var(--bg);border:1px dashed var(--bs);border-radius:9px;padding:.6rem .8rem;font-size:13.5px;color:var(--t2);margin-bottom:.8rem}
+.bar{height:10px;background:var(--b);border-radius:5px;overflow:hidden}
+.bar>div{height:100%;border-radius:5px}
+h2{font-size:17px;margin:.2rem 0 .6rem}
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="hdr">
-    <div><h1>พอร์ตโฟลิโอ — แนท</h1><div class="sub" id="sub"></div></div>
-    <div class="act">
-      <button class="btn" onclick="doExport()">Export</button>
-      <button class="btn" onclick="document.getElementById('imp').click()">Import</button>
-      <input type="file" id="imp" accept=".json" style="display:none" onchange="doImport(this)">
-    </div>
-  </div>
+  <div class="hdr"><div><h1>พอร์ตโฟลิโอ — แนท</h1><div class="sub" id="sub"></div></div></div>
   <div id="bk"></div>
   <div class="tabs" id="tabs"></div>
-  <div class="pane" id="p-dash"></div>
-  <div class="pane" id="p-led"></div>
+  <div class="pane" id="p-home"></div>
   <div class="pane" id="p-plan"></div>
-  <div class="pane" id="p-goal"></div>
-  <div class="pane" id="p-ast"></div>
+  <div class="pane" id="p-qtr"></div>
   <div class="pane" id="p-ret"></div>
   <div class="pane" id="p-set"></div>
+  <input type="file" id="imp" accept=".json" style="display:none" onchange="doImport(this)">
 </div>
 <script>
 'use strict';
@@ -97,29 +85,29 @@ const TL={income:'รายรับ',expense:'รายจ่าย',saving:'�
 const DEFCATS={income:['เงินเดือน','โบนัส','คืนภาษี','ปันผล/ดอกเบี้ย','อื่นๆ'],expense:['บ้าน/คอนโด','บัตรเครดิต','ค่ากิน','ประกัน','Subscription','เที่ยว/ตามใจ','ก้อนพิเศษ','อื่นๆ'],saving:['เงินฉุกเฉิน','ซ้อมเกษียณแม่ (GSB)','ลงทุน DCA','กองทุนเที่ยว','อื่นๆ'],loan:['ให้ยืม','รับคืน']};
 const MN=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
 const INVT=['Core Growth','Satellite','Alternative'];
+const PAL=['#2a78d6','#1baf7a','#d4a000','#eb6834','#8a5fd0'];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>(Math.round(+n||0)).toLocaleString('en-US');
 const sum=(a,f)=>a.reduce((s,x)=>s+(+(f?f(x):x)||0),0);
 function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 const clone=o=>JSON.parse(JSON.stringify(o));
+const CY=new Date().getFullYear();
 
 function def(){return{v:4,ts:0,
- accts:[{n:'BBL เงินเดือน',role:'เงินเดือนเข้า / รายจ่ายก้อนใหญ่',val:0,tgt:0,ret:0},{n:'TTB ฉุกเฉิน',role:'เงินสำรองฉุกเฉิน (เต็มที่ 150,000)',val:0,tgt:150000,ret:0},{n:'GSB ซ้อมเกษียณแม่',role:'เงินซ้อมแม่เกษียณ',val:0,tgt:0,ret:1},{n:'KBANK ยิบย่อย',role:'ค่าใช้จ่ายยิบย่อย',val:0,tgt:0,ret:0},{n:'TTB เที่ยว',role:'ตามใจตัวเอง ปีละ 30,000',val:0,tgt:30000,ret:0}],
+ accts:[{n:'BBL เงินเดือน',role:'เงินเดือนเข้า / รายจ่ายก้อนใหญ่',val:0,tgt:0,ret:0},{n:'TTB ฉุกเฉิน',role:'สำรองฉุกเฉิน เต็มที่ 150,000',val:0,tgt:150000,ret:0},{n:'GSB ซ้อมเกษียณแม่',role:'เงินซ้อมช่วยแม่เกษียณ',val:0,tgt:0,ret:0},{n:'KBANK ยิบย่อย',role:'ค่าใช้จ่ายยิบย่อย',val:0,tgt:0,ret:0},{n:'TTB เที่ยว',role:'ตามใจตัวเอง ปีละ 30,000',val:0,tgt:30000,ret:0}],
  inv:[['VOO','Core Growth'],['SCHG','Core Growth'],['SCB','Core Growth'],['QQQI','Satellite'],['KKP','Satellite'],['JNJ','Satellite'],['GOOG','Satellite'],['BTC','Alternative'],['Gold','Alternative']].map(x=>({n:x[0],type:x[1],val:0})),
  debt:[{n:'คอนโด',val:0,pay:0},{n:'บ้าน',val:0,pay:0}],
  recv:[{n:'ลูกหนี้ (เช่น แม่ยืม)',val:0,note:''}],
  ledger:[],plan:[],snaps:[],goals:[],cats:clone(DEFCATS),
  tgt:{'Core Growth':35,'Satellite':25,'Alternative':10,'Cash':30},
- cfg:{birth:'1992-08-21',nowYear:new Date().getFullYear(),baseYear:new Date().getFullYear()+1,years:8,raise:4,infl:2,ret:5,retExp:35000,death:90,lastExport:''}}}
+ cfg:{birth:'1992-08-21',nowYear:CY,baseYear:CY+1,years:8,raise:4,infl:2,ret:5,retExp:29000,death:90,alloc:0,pvdBal:0,pvdYr:67200,penAmt:5000,penAge:55,lastExport:''}}}
 function migrate(o,d){
  if(o.cash)d.accts=o.cash.map(x=>({n:x.name,role:'',val:+x.val||0,tgt:0,ret:0}));
  if(o.inv)d.inv=o.inv.map(x=>({n:x.name,type:x.type||'Satellite',val:+x.val||0}));
  if(o.debt)d.debt=o.debt.map(x=>({n:x.name,val:+x.val||0,pay:0}));
  if(o.creditors)d.recv=o.creditors.map(x=>({n:x.name,val:+x.val||0,note:''}));
- if(o.tgt)d.tgt=o.tgt;
- if(o.cfg&&o.cfg.birth)d.cfg.birth=o.cfg.birth;
- return d}
+ if(o.tgt)d.tgt=o.tgt;if(o.cfg&&o.cfg.birth)d.cfg.birth=o.cfg.birth;return d}
 function norm(o){const d=def();if(!o||o.v<4||!o.v)return migrate(o||{},d);
  for(const k of Object.keys(d)){if(o[k]!==undefined&&k!=='cfg'&&k!=='cats')d[k]=o[k]}
  d.cfg=Object.assign(d.cfg,o.cfg||{});d.cats=Object.assign(clone(DEFCATS),o.cats||{});return d}
@@ -153,186 +141,205 @@ async function connectSync(){const u=$('sy-u').value.trim(),t=$('sy-t').value.tr
  await pull(true);render()}
 function disconnectSync(){if(!confirm('ยกเลิกการเชื่อมต่อ Drive บนเครื่องนี้? (ข้อมูลใน Drive ไม่หาย)'))return;sync={};try{localStorage.removeItem(SK)}catch(e){}SY.st='off';render()}
 function autoPull(){if(document.hidden||!syncOn())return;const a=document.activeElement;if(a&&['INPUT','SELECT','TEXTAREA'].includes(a.tagName))return;pull(false)}
-const S={tab:'dash',month:today().slice(0,7),lt:'all',lq:'',big:false,detail:false,ltype:'expense'};
 
-/* ---------- plan engine ---------- */
+
 const C=()=>data.cfg;
+const S={tab:'home',year:CY,ly:CY,lq:'',lt:'all'};
+
+/* ---------- engine ---------- */
 function y0(l){return +l.y0||+C().baseYear}
 function active(l,y){const s=y0(l);if(l.freq==='once')return y===s;if(y<s)return false;if(l.end&&y>+l.end)return false;return true}
 function gOf(l){if(l.g!==''&&l.g!=null&&!isNaN(+l.g))return +l.g;return l.type==='income'?+C().raise:l.type==='expense'?+C().infl:0}
 function lineMonths(l,y){const o=new Array(12).fill(0);if(!active(l,y))return o;
  const a=(+l.amt||0)*(l.freq==='once'?1:Math.pow(1+gOf(l)/100,y-y0(l)));
  if(l.freq==='m'){for(let i=0;i<12;i++)o[i]=a}else{o[Math.min(11,Math.max(0,(+l.mon||1)-1))]=a}return o}
-function planYear(y){const r={income:new Array(12).fill(0),expense:new Array(12).fill(0),saving:new Array(12).fill(0)};
- data.plan.forEach(l=>{const m=lineMonths(l,y);if(r[l.type])m.forEach((v,i)=>r[l.type][i]+=v)});return r}
-function planCat(y,m){const r={income:{},expense:{},saving:{}};
- data.plan.forEach(l=>{const v=lineMonths(l,y)[m];if(v&&r[l.type])r[l.type][l.cat]=(r[l.type][l.cat]||0)+v});return r}
-function actCat(month){const r={income:{},expense:{},saving:{},loan:{}};
- data.ledger.forEach(e=>{if(String(e.d).slice(0,7)!==month||!r[e.type])return;r[e.type][e.cat]=(r[e.type][e.cat]||0)+(+e.amt||0)});return r}
-const tot=o=>sum(Object.keys(o).map(k=>o[k]));
-function leftBBL(a){const out=sum(Object.keys(a.loan).filter(k=>k!=='รับคืน').map(k=>a.loan[k]));const back=a.loan['รับคืน']||0;return tot(a.income)-tot(a.expense)-tot(a.saving)-out+back}
+const mg=(a,b)=>{const r=Object.assign({},a);Object.keys(b).forEach(k=>r[k]=(r[k]||0)+b[k]);return r};
+function P(y,mm){const r={inc:0,fix:0,var:0,sav:0,savRet:0,cat:{}};
+ data.plan.forEach(l=>{const m=lineMonths(l,y);let v=0;for(let i=0;i<mm;i++)v+=m[i];if(!v)return;
+  if(l.type==='income')r.inc+=v;
+  else if(l.type==='expense'){if(l.kind==='var')r.var+=v;else r.fix+=v;r.cat[l.cat]=(r.cat[l.cat]||0)+v}
+  else if(l.type==='saving'){r.sav+=v;if(l.ret)r.savRet+=v}});return r}
+function L(y,until){const r={inc:0,exp:0,sav:0,loanOut:0,loanBack:0,cat:{}};
+ data.ledger.forEach(e=>{const d=String(e.d);if(d.slice(0,4)!==String(y)||(until&&d>until))return;const a=+e.amt||0;
+  if(e.type==='income')r.inc+=a;else if(e.type==='expense'){r.exp+=a;r.cat[e.cat]=(r.cat[e.cat]||0)+a}
+  else if(e.type==='saving')r.sav+=a;else if(e.type==='loan'){if(e.cat==='รับคืน')r.loanBack+=a;else r.loanOut+=a}});return r}
+function Y(y){const p=P(y,12),l=L(y);return{inc:p.inc+l.inc,exp:p.fix+p.var+l.exp,sav:p.sav+l.sav,fix:p.fix,var:p.var,exc:l.exp,cat:mg(p.cat,l.cat),p,l}}
+function YTD(y){const mm=y<CY?12:y>CY?0:new Date().getMonth()+1;const p=P(y,mm),l=L(y,today());return{inc:p.inc+l.inc,exp:p.fix+p.var+l.exp,sav:p.sav+l.sav}}
+function flowsBetween(d1,d2){let inc=0,exp=0,inv=0,lo=0,lb=0;
+ const s=new Date(d1.slice(0,7)+'-01');s.setMonth(s.getMonth()+1);
+ for(let dt=new Date(s);dt.getFullYear()<2100;dt.setMonth(dt.getMonth()+1)){
+  const ds=dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-01';if(ds>d2)break;
+  data.plan.forEach(l=>{const v=lineMonths(l,dt.getFullYear())[dt.getMonth()];if(!v)return;
+   if(l.type==='income')inc+=v;else if(l.type==='expense')exp+=v;else if(l.type==='saving'&&l.cat==='ลงทุน DCA')inv+=v})}
+ data.ledger.forEach(e=>{if(e.d>d1&&e.d<=d2){const a=+e.amt||0;
+  if(e.type==='income')inc+=a;else if(e.type==='expense')exp+=a;else if(e.type==='saving'&&e.cat==='ลงทุน DCA')inv+=a;
+  else if(e.type==='loan'){if(e.cat==='รับคืน')lb+=a;else lo+=a}}});
+ return{inc,exp,inv,lo,lb,net:inc-exp-inv-lo+lb}}
+const totals=()=>({cash:sum(data.accts,x=>x.val),inv:sum(data.inv,x=>x.val),debt:sum(data.debt,x=>x.val),recv:sum(data.recv,x=>x.val)});
 
 /* ---------- retirement ---------- */
-function retCalc(){const c=C(),by=new Date(c.birth).getFullYear(),r=c.ret/100,i=c.infl/100,rr=(1+r)/(1+i)-1;
- let P=sum(data.inv,x=>x.val)+sum(data.accts.filter(a=>a.ret),a=>a.val);const rows=[];
+function retCalc(o){o=o||{};const c=C(),by=new Date(c.birth).getFullYear(),r=(+c.ret+(o.dr||0))/100,i=c.infl/100,rs=+c.raise/100;
+ let Pf=sum(data.inv,x=>x.val)+sum(data.accts.filter(a=>a.ret),a=>a.val),Pv=+c.pvdBal||0;const rows=[];
  for(let y=+c.baseYear;y<=by+(+c.death);y++){
-  const S2=sum(data.plan.filter(l=>l.type==='saving'&&l.ret),l=>sum(lineMonths(l,y)));
-  P=P*(1+r)+S2;const age=y-by,n=c.death-age,E=c.retExp*12*Math.pow(1+i,y-c.nowYear);
-  const fire=n<=0?0:(Math.abs(rr)<1e-9?E*n:E*(1-Math.pow(1+rr,-n))/rr);
-  rows.push({y,age,P,fire,S:S2})}
- const first=rows.find(x=>x.P>=x.fire);return{rows,first}}
+  const yr=Y(y),surplus=Math.max(0,yr.inc-yr.exp-yr.sav);
+  const S2=yr.p.savRet+(+c.alloc||0)/100*surplus+(o.extra||0)*12;
+  Pf=Pf*(1+r)+S2;Pv=Pv*(1+r)+(+c.pvdYr||0)*Math.pow(1+rs,y-c.baseYear);
+  const age=y-by,n=c.death-age,E0=c.retExp*12*Math.pow(1+i,y-c.nowYear);let fire=0;
+  for(let k=0;k<n;k++){const pen=(age+k>=c.penAge)?(+c.penAmt||0)*12:0;fire+=Math.max(0,E0*Math.pow(1+i,k)-pen)/Math.pow(1+r,k)}
+  rows.push({y,age,P:Pf+Pv,Pf,Pv,fire,S:S2})}
+ return{rows,first:rows.find(x=>x.P>=x.fire)}}
 
-/* ---------- render ---------- */
-const TABS=[['dash','ภาพรวม'],['led','บันทึกรายการ'],['plan','แผน & Forecast'],['goal','เป้าหมาย'],['ast','สินทรัพย์ & หนี้'],['ret','เกษียณ'],['set','ตั้งค่า']];
-function showTab(t){S.tab=t;render()}
+/* ---------- helpers ---------- */
+const TABS=[['home','ภาพรวม'],['plan','แผน & บันทึก'],['qtr','อัปเดตไตรมาส'],['ret','เกษียณ'],['set','ตั้งค่า']];
+function showTab(t){S.tab=t;render();window.scrollTo(0,0)}
 function render(){
  $('tabs').innerHTML=TABS.map(t=>`<button class="tab ${S.tab===t[0]?'on':''}" onclick="showTab('${t[0]}')">${t[1]}</button>`).join('');
  TABS.forEach(t=>$('p-'+t[0]).classList.toggle('on',S.tab===t[0]));
  $('sub').textContent=subText();
- const le=data.cfg.lastExport;const days=le?Math.floor((Date.now()-new Date(le).getTime())/864e5):null;
- $('bk').innerHTML=(days===null||days>30)?`<div class="warn">${days===null?'ยังไม่เคย':'ผ่านมา '+days+' วันแล้วตั้งแต่'} Export สำรองข้อมูล · กด Export แล้วส่งไฟล์เข้าอีเมลของตัวเอง</div>`:'';
- ({dash:rDash,led:rLed,plan:rPlan,goal:rGoal,ast:rAst,ret:rRet,set:rSet})[S.tab]()}
-
-const sel=(opts,cur,on,cls,lab)=>`<select class="${cls||'is'}" onchange="${on}">${opts.map((o,i)=>{const v=Array.isArray(o)?o[0]:o,l=Array.isArray(o)?o[1]:o;return `<option value="${esc(v)}" ${String(v)===String(cur)?'selected':''}>${esc(l)}</option>`}).join('')}</select>`;
+ const le=data.cfg.lastExport,days=le?Math.floor((Date.now()-new Date(le).getTime())/864e5):null;
+ $('bk').innerHTML=(!syncOn()&&(days===null||days>30))?`<div class="warn">${days===null?'ยังไม่เคย':'ผ่านมา '+days+' วันแล้วตั้งแต่'} Export สำรองข้อมูล (แท็บตั้งค่า)</div>`:'';
+ ({home:rHome,plan:rPlan,qtr:rQtr,ret:rRet,set:rSet})[S.tab]()}
+const sel=(opts,cur,on,cls)=>`<select ${cls?`class="${cls}"`:''} onchange="${on}">${opts.map(o=>{const v=Array.isArray(o)?o[0]:o,l=Array.isArray(o)?o[1]:o;return `<option value="${esc(v)}" ${String(v)===String(cur)?'selected':''}>${esc(l)}</option>`}).join('')}</select>`;
+const F=(lab,inner,fl)=>`<div class="fg"${fl?` style="flex:${fl}"`:''}><label>${lab}</label>${inner}</div>`;
+const tinp=(arr,i,k)=>`<input value="${esc(data[arr][i][k])}" onchange="setv('${arr}',${i},'${k}',this.value,0)">`;
+const ninp=(arr,i,k,mode,ph)=>`<input type="number" inputmode="decimal" step="any" placeholder="${esc(ph||'')}" value="${esc(data[arr][i][k])}" onchange="setv('${arr}',${i},'${k}',this.value,${mode||1})">`;
 function setv(arr,i,k,v,mode){data[arr][i][k]=mode===0?v:(v===''?(mode===2?'':0):parseFloat(v));save();render()}
-const tin=(arr,i,k)=>`<input class="ie" value="${esc(data[arr][i][k])}" onchange="setv('${arr}',${i},'${k}',this.value,0)">`;
-const nin=(arr,i,k,mode,ph)=>`<input class="ii" type="number" inputmode="decimal" step="any" placeholder="${esc(ph||'')}" value="${esc(data[arr][i][k])}" onchange="setv('${arr}',${i},'${k}',this.value,${mode||1})">`;
-const del=(arr,i)=>`<button class="bx" onclick="if(confirm('ลบรายการนี้?')){data['${arr}'].splice(${i},1);save();render()}">✕</button>`;
-const diff=(a,p)=>{const d=a-p;return `<span class="${d>0?'pos':d<0?'neg':''}">${d>0?'+':''}${fmt(d)}</span>`};
-
-const PAL=['#2a78d6','#1baf7a','#d4a000','#eb6834','#8a5fd0'];
-function takeSnap(){const cash=sum(data.accts,x=>x.val),inv=sum(data.inv,x=>x.val),debt=sum(data.debt,x=>x.val),recv=sum(data.recv,x=>x.val),d=today();
- const o={d,cash,inv,debt,recv,nw:cash+inv+recv-debt},i=data.snaps.findIndex(x=>x.d===d);if(i>=0)data.snaps[i]=o;else data.snaps.push(o);
- data.snaps.sort((a,b)=>a.d<b.d?-1:1);save();render()}
-function delSnap(i){if(confirm('ลบยอดที่บันทึกวันนี้?')){data.snaps.splice(i,1);save();render()}}
-function goalCur(g){const a=g.acct;return a!==''&&a!=null&&data.accts[+a]?(+data.accts[+a].val||0):(+g.cur||0)}
-function goalMonths(g){const t=+g.target||0,c=goalCur(g),m=+g.mon||0,r=(+g.ret||0)/1200;if(c>=t)return 0;if(m<=0&&r<=0)return Infinity;if(r<=0)return(t-c)/m;const nu=t*r+m,de=c*r+m;if(de<=0||nu<=0)return Infinity;return Math.log(nu/de)/Math.log(1+r)}
-function goalText(g){const n=goalMonths(g);if(n===0)return'ถึงเป้าแล้ว';if(!isFinite(n)||n>1200)return'ยังไม่ถึงเป้า — ตั้งเงินออมต่อเดือน';const t=Math.ceil(n),y=Math.floor(t/12),m=t%12,d=new Date();d.setMonth(d.getMonth()+t);
- return'อีก '+[y?y+' ปี':'',m?m+' เดือน':''].filter(Boolean).join(' ')+' · ราว '+MN[d.getMonth()]+' '+d.getFullYear()}
-function rDash(){
- const a=actCat(S.month),[y,m]=S.month.split('-').map(Number),p=planCat(y,m-1);
- const cash=sum(data.accts,x=>x.val),inv=sum(data.inv,x=>x.val),recv=sum(data.recv,x=>x.val),debt=sum(data.debt,x=>x.val);
- const inc=tot(a.income),exp=tot(a.expense),sav=tot(a.saving),left=leftBBL(a);
- let h=`<div class="kg"><div class="kpi"><div class="kl">ความมั่งคั่งสุทธิ</div><div class="kv ${cash+inv+recv-debt<0?'rd':'gn'}">${fmt(cash+inv+recv-debt)}</div><div class="ks">เงินสด+ลงทุน+ลูกหนี้−หนี้ (ไม่รวมมูลค่าบ้าน/คอนโด)</div></div>
- <div class="kpi"><div class="kl">เงินสดทุกบัญชี</div><div class="kv">${fmt(cash)}</div></div>
- <div class="kpi"><div class="kl">เงินลงทุน</div><div class="kv">${fmt(inv)}</div></div>
- <div class="kpi"><div class="kl">ลูกหนี้</div><div class="kv yw">${fmt(recv)}</div></div></div>`;
- const gl=data.goals.filter(g=>+g.target>0);
- if(gl.length)h+=`<div class="card"><div class="ct">ความคืบหน้าเป้าหมาย</div>${gl.map(g=>{const pc=Math.min(100,goalCur(g)/g.target*100);return `<div class="row" style="display:block"><div style="display:flex;justify-content:space-between;gap:8px"><span>${esc(g.n)}</span><span class="nm">${fmt(goalCur(g))} / ${fmt(g.target)}</span></div><div class="pb"><div class="pf" style="width:${pc}%"></div></div><div class="ks">${Math.round(pc)}% · ${goalText(g)}</div></div>`}).join('')}</div>`;
- h+=`<div class="card"><div class="ct">การเติบโตของสินทรัพย์</div>${data.snaps.length?'<canvas id="c-nw"></canvas><div class="lg"><span><i style="background:#2a78d6"></i>เงินสด+ลงทุน</span><span><i style="background:#1baf7a"></i>เงินลงทุน</span><span><i style="background:#c83030"></i>หนี้</span><span><i style="background:#8a5fd0"></i>ความมั่งคั่งสุทธิ</span></div>':'<div class="note">ยังไม่มีประวัติ กดปุ่มด้านล่างเพื่อบันทึกยอดวันนี้ ควรบันทึกเดือนละครั้ง (เช่น สิ้นเดือน) เพื่อให้เห็นกราฟการเติบโต</div>'}
- <div class="fr" style="margin-top:.7rem"><button class="btn bp" onclick="takeSnap()">บันทึกยอดวันนี้</button>${data.snaps.length?`<span class="note">ล่าสุด ${data.snaps[data.snaps.length-1].d} · ${data.snaps.length} จุด</span><button class="bx" onclick="delSnap(${data.snaps.length-1})">ลบจุดล่าสุด</button>`:''}</div></div>
- <div class="card"><div class="ct">สัดส่วนสินทรัพย์ vs เป้า</div><div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:180px"><canvas id="c-al" style="height:200px"></canvas></div><div id="al-lg" style="flex:1;min-width:180px"></div></div></div>
- <div class="card"><div class="ct">รายรับ รายจ่าย เงินออม รายเดือน ปี ${S.month.slice(0,4)}</div><canvas id="c-mo"></canvas><div class="lg"><span><i style="background:#1baf7a"></i>รายรับ</span><span><i style="background:#eb6834"></i>รายจ่าย</span><span><i style="background:#2a78d6"></i>เงินออม/ลงทุน</span></div><div class="note" id="mo-n"></div></div>
- `+`<div class="card"><div class="fr" style="margin-bottom:.8rem"><div class="fg" style="max-width:190px"><label>เดือนที่ดู</label><input type="month" value="${S.month}" onchange="S.month=this.value||S.month;render()"></div></div>
- <div class="kg"><div class="kpi"><div class="kl">รายรับ</div><div class="kv pos">${fmt(inc)}</div></div><div class="kpi"><div class="kl">รายจ่าย</div><div class="kv neg">${fmt(exp)}</div></div>
- <div class="kpi"><div class="kl">เงินออม/ลงทุน</div><div class="kv" style="color:var(--ac)">${fmt(sav)}</div><div class="ks">อัตราออม ${inc?Math.round(sav/inc*100):0}% ของรายรับ</div></div>
- <div class="kpi"><div class="kl">เหลือใน BBL</div><div class="kv ${left<0?'rd':'gn'}">${fmt(left)}</div><div class="ks">รับ−จ่าย−ออม−ให้ยืม+รับคืน</div></div></div>`;
- ['income','expense','saving'].forEach(t=>{
-  const cats=[...new Set([...data.cats[t],...Object.keys(p[t]),...Object.keys(a[t])])];
-  const rows=cats.filter(c=>(p[t][c]||0)||(a[t][c]||0));
-  if(!rows.length)return;
-  h+=`<div class="ct" style="margin-top:.5rem">${TL[t]} · แผน vs จริง</div><div class="sc"><table class="tbl"><thead><tr><th>หมวด</th><th class="nm">แผน</th><th class="nm">จริง</th><th class="nm">ต่าง</th></tr></thead><tbody>${rows.map(c=>`<tr><td>${esc(c)}</td><td class="nm">${fmt(p[t][c]||0)}</td><td class="nm">${fmt(a[t][c]||0)}</td><td class="nm">${t==='expense'?diff(p[t][c]||0,a[t][c]||0):diff(a[t][c]||0,p[t][c]||0)}</td></tr>`).join('')}</tbody><tfoot><tr><td>รวม</td><td class="nm">${fmt(tot(p[t]))}</td><td class="nm">${fmt(tot(a[t]))}</td><td class="nm">${t==='expense'?diff(tot(p[t]),tot(a[t])):diff(tot(a[t]),tot(p[t]))}</td></tr></tfoot></table></div>`});
- if(!tot(p.income)&&!tot(p.expense)&&!tot(a.income)&&!tot(a.expense))h+=`<div class="note">ยังไม่มีรายการเดือนนี้ — ไปแท็บ "บันทึกรายการ" เพื่อเพิ่ม หรือ "แผน & Forecast" เพื่อตั้งแผน</div>`;
- h+=`<div class="note">ต่างสีเขียว = ดีกว่าแผน (รายจ่ายน้อยกว่าแผน / รายรับและเงินออมมากกว่าแผน)</div></div>`;
- $('p-dash').innerHTML=h;
- if(data.snaps.length){const xs=data.snaps.map(x=>x.d.slice(2,7));chart($('c-nw'),xs,[{c:'#2a78d6',d:data.snaps.map(x=>x.cash+x.inv)},{c:'#1baf7a',d:data.snaps.map(x=>x.inv)},{c:'#c83030',d:data.snaps.map(x=>x.debt)},{c:'#8a5fd0',d:data.snaps.map(x=>x.nw)}])}
- const cashT=sum(data.accts,x=>x.val),al=INVT.map(t=>[t,sum(data.inv.filter(x=>x.type===t),x=>x.val)]).concat([['Cash',cashT]]),tt=sum(al,x=>x[1]);
- donut($('c-al'),al.map((x,i)=>({v:x[1],c:PAL[i]})));
- $('al-lg').innerHTML=al.map((x,i)=>`<div class="row"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${PAL[i]};margin-right:6px"></i>${x[0]}</span><span class="nm">${tt?(x[1]/tt*100).toFixed(1):0}% <span style="color:var(--t3)">/ เป้า ${+data.tgt[x[0]]||0}%</span></span></div>`).join('');
- const yr=S.month.slice(0,4),I=[],E=[],V=[];for(let k=1;k<=12;k++){const q=actCat(yr+'-'+String(k).padStart(2,'0'));I.push(tot(q.income));E.push(tot(q.expense));V.push(tot(q.saving))}
- if(sum(I)+sum(E)+sum(V)>0)bars($('c-mo'),MN,[{c:'#1baf7a',d:I},{c:'#eb6834',d:E},{c:'#2a78d6',d:V}]);else{$('c-mo').style.display='none';$('mo-n').textContent='ยังไม่มีรายการบันทึกในปีนี้'}}
-
-/* ---------- ledger ---------- */
-function catOpts(t){return data.cats[t]||[]}
-function setLedgerCats(){const t=$('lf-t').value;S.ltype=t;$('lf-c').innerHTML=catOpts(t).map(c=>`<option>${esc(c)}</option>`).join('')}
-function addEntry(){const d=$('lf-d').value||today(),t=$('lf-t').value,c=$('lf-c').value,a=parseFloat($('lf-a').value),n=$('lf-n').value.trim();
- if(!(a>0)){alert('กรอกจำนวนเงิน');return}
- data.ledger.push({id:Date.now()+Math.random(),d,type:t,cat:c,amt:a,note:n});S.month=d.slice(0,7);save();render()}
-function ledSet(id,k,v){const e=data.ledger.find(x=>x.id===id);if(!e)return;e[k]=k==='amt'?(parseFloat(v)||0):v;save();render()}
-function ledDel(id){if(!confirm('ลบรายการนี้?'))return;data.ledger=data.ledger.filter(x=>x.id!==id);save();render()}
-function rLed(){
- let h=`<div class="card"><div class="ct">เพิ่มรายการ</div>
- <div class="hint">จดทุกก้อนใหญ่พร้อมโน้ต เช่น "ค่าผ่าตัดญาติ (แม่ยืม)" · ย้ายเงินระหว่างบัญชีตัวเองไม่ต้องจด · จ่ายบัตรเครดิต จดตอนจ่ายบิลจาก BBL</div>
- <div class="fr"><div class="fg"><label>วันที่</label><input type="date" id="lf-d" value="${today()}"></div>
- <div class="fg"><label>ประเภท</label><select id="lf-t" onchange="setLedgerCats()">${Object.keys(TL).map(k=>`<option value="${k}" ${k===S.ltype?'selected':''}>${TL[k]}</option>`).join('')}</select></div>
- <div class="fg"><label>หมวด</label><select id="lf-c">${catOpts(S.ltype).map(c=>`<option>${esc(c)}</option>`).join('')}</select></div>
- <div class="fg"><label>จำนวน (บาท)</label><input type="number" inputmode="decimal" id="lf-a" placeholder="0"></div></div>
- <div class="fr" style="margin-top:8px"><div class="fg" style="flex:3"><label>โน้ต (เป็นค่าอะไร)</label><input id="lf-n" placeholder="เช่น ค่าผ่าตัดญาติ แม่ยืมก่อน"></div><button class="btn bp" onclick="addEntry()">บันทึก</button></div></div>`;
- const list=data.ledger.filter(e=>String(e.d).slice(0,7)===S.month&&(S.lt==='all'||e.type===S.lt)&&(!S.big||e.amt>=10000)&&(!S.lq||(e.note||'').toLowerCase().includes(S.lq.toLowerCase())||(e.cat||'').includes(S.lq))).sort((a,b)=>a.d<b.d?1:-1);
- h+=`<div class="card"><div class="ct">รายการของเดือน</div><div class="fr" style="margin-bottom:.7rem">
- <div class="fg" style="max-width:170px"><label>เดือน</label><input type="month" value="${S.month}" onchange="S.month=this.value||S.month;render()"></div>
- <div class="fg" style="max-width:170px"><label>ประเภท</label>${sel([['all','ทั้งหมด']].concat(Object.keys(TL).map(k=>[k,TL[k]])),S.lt,"S.lt=this.value;render()",'')}</div>
- <div class="fg"><label>ค้นหาโน้ต/หมวด</label><input value="${esc(S.lq)}" onchange="S.lq=this.value;render()"></div>
- <label class="chk"><input type="checkbox" ${S.big?'checked':''} onchange="S.big=this.checked;render()">เฉพาะก้อนใหญ่ ≥ 10,000</label></div>`;
- h+=list.length?`<div class="sc"><table class="tbl"><thead><tr><th>วันที่</th><th>ประเภท</th><th>หมวด</th><th class="nm">จำนวน</th><th>โน้ต</th><th></th></tr></thead><tbody>${list.map(e=>`<tr><td><input class="is" type="date" value="${esc(e.d)}" onchange="ledSet(${e.id},'d',this.value)"></td><td><span class="badge b-${e.type}">${TL[e.type]||e.type}</span></td><td>${sel(catOpts(e.type).includes(e.cat)?catOpts(e.type):catOpts(e.type).concat([e.cat]),e.cat,`ledSet(${e.id},'cat',this.value)`)}</td><td><input class="ii" type="number" step="any" value="${esc(e.amt)}" onchange="ledSet(${e.id},'amt',this.value)"></td><td><input class="ie" style="min-width:180px" value="${esc(e.note)}" onchange="ledSet(${e.id},'note',this.value)"></td><td><button class="bx" onclick="ledDel(${e.id})">✕</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="note">ไม่มีรายการ</div>';
- h+=`</div>`;
- const yr=S.month.slice(0,4);let rows='';const T={income:0,expense:0,saving:0,left:0};
- for(let m=1;m<=12;m++){const a=actCat(yr+'-'+String(m).padStart(2,'0')),i=tot(a.income),e=tot(a.expense),s=tot(a.saving),l=leftBBL(a);
-  if(!(i||e||s||l))continue;T.income+=i;T.expense+=e;T.saving+=s;T.left+=l;
-  rows+=`<tr><td>${MN[m-1]}</td><td class="nm">${fmt(i)}</td><td class="nm">${fmt(e)}</td><td class="nm">${fmt(s)}</td><td class="nm ${l<0?'neg':''}">${fmt(l)}</td></tr>`}
- h+=`<div class="card"><div class="ct">สรุปรายเดือน ปี ${yr}</div>${rows?`<div class="sc"><table class="tbl"><thead><tr><th>เดือน</th><th class="nm">รายรับ</th><th class="nm">รายจ่าย</th><th class="nm">ออม/ลงทุน</th><th class="nm">เหลือใน BBL</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td>รวมปี</td><td class="nm">${fmt(T.income)}</td><td class="nm">${fmt(T.expense)}</td><td class="nm">${fmt(T.saving)}</td><td class="nm">${fmt(T.left)}</td></tr></tfoot></table></div><div class="note">อัตราออมทั้งปี ${T.income?Math.round(T.saving/T.income*100):0}% · รายจ่ายนับเฉพาะรายจ่ายจริง ไม่รวมเงินออมและเงินให้ยืม</div>`:'<div class="note">ยังไม่มีข้อมูลปีนี้</div>'}</div>`;
- $('p-led').innerHTML=h}
-
-/* ---------- plan ---------- */
-function newLine(t){data.plan.push({id:Date.now()+Math.random(),name:'',type:t,cat:catOpts(t)[0]||'',amt:0,freq:'m',mon:1,y0:+C().baseYear,end:'',g:'',ret:0});save();render()}
-function setType(i,t){const l=data.plan[i];l.type=t;l.cat=catOpts(t)[0]||'';if(t!=='saving')l.ret=0;save();render()}
 function cfgSet(k,v,num){C()[k]=num?(parseFloat(v)||0):v;save();render()}
-function rPlan(){
- const c=C(),ys=[];for(let i=0;i<c.years;i++)ys.push(+c.baseYear+i);
- let h=`<div class="card"><div class="ct">สมมติฐาน</div><div class="fr">
- <div class="fg"><label>ปีเริ่มแผน</label><input type="number" value="${c.baseYear}" onchange="cfgSet('baseYear',this.value,1)"></div>
- <div class="fg"><label>จำนวนปี</label><input type="number" value="${c.years}" onchange="cfgSet('years',Math.min(30,Math.max(1,parseInt(this.value)||1)),1)"></div>
- <div class="fg"><label>รายรับโตต่อปี %</label><input type="number" step="any" value="${c.raise}" onchange="cfgSet('raise',this.value,1)"></div>
- <div class="fg"><label>เงินเฟ้อรายจ่าย %</label><input type="number" step="any" value="${c.infl}" onchange="cfgSet('infl',this.value,1)"></div></div>
- <div class="note">แก้ตัวเลขแล้ว Forecast ด้านล่างคำนวณใหม่ทันที · ทุกตัวเลขในแผนใส่เป็นเงินของ "ปีเริ่ม" ของบรรทัดนั้น</div></div>`;
- h+=`<div class="card"><div class="ct">รายการแผน (แก้ที่นี่ที่เดียว)</div><div class="hint">ความถี่: ต่อเดือน / ต่อปี (ระบุเดือนที่จ่าย) / ครั้งเดียว (ระบุปีและเดือน) · ช่อง "%โต" ว่างไว้ = ใช้ค่ากลางด้านบน (รายจ่ายหักผ่อนบ้านใส่ 0) · เงินออมที่ติ๊ก "เกษียณ" จะถูกนับเข้าพอร์ตเกษียณ</div>
- <div class="sc"><table class="tbl"><thead><tr><th>ชื่อ</th><th>ประเภท</th><th>หมวด</th><th class="nm">จำนวน</th><th>ความถี่</th><th class="nm">เดือน</th><th class="nm">ปีเริ่ม/ปี</th><th class="nm">ถึงปี</th><th class="nm">%โต</th><th>เกษียณ</th><th></th></tr></thead><tbody>${data.plan.map((l,i)=>`<tr><td>${tin('plan',i,'name')}</td><td>${sel([['income','รายรับ'],['expense','รายจ่าย'],['saving','เงินออม']],l.type,`setType(${i},this.value)`)}</td><td>${sel(catOpts(l.type).includes(l.cat)?catOpts(l.type):catOpts(l.type).concat([l.cat]),l.cat,`setv('plan',${i},'cat',this.value,0)`)}</td><td>${nin('plan',i,'amt')}</td><td>${sel([['m','ต่อเดือน'],['y','ต่อปี'],['once','ครั้งเดียว']],l.freq,`setv('plan',${i},'freq',this.value,0)`)}</td><td>${l.freq==='m'?'<span class="note">—</span>':nin('plan',i,'mon')}</td><td>${nin('plan',i,'y0')}</td><td>${l.freq==='once'?'<span class="note">—</span>':nin('plan',i,'end',2)}</td><td>${l.freq==='once'?'<span class="note">—</span>':nin('plan',i,'g',2,gOf(l))}</td><td>${l.type==='saving'?`<input type="checkbox" ${l.ret?'checked':''} onchange="setv('plan',${i},'ret',this.checked?1:0,1)">`:''}</td><td>${del('plan',i)}</td></tr>`).join('')||'<tr><td colspan="11" class="note">ยังไม่มีรายการ กดปุ่มด้านล่างเพื่อเพิ่ม</td></tr>'}</tbody></table></div>
- <div class="fr" style="margin-top:.8rem"><button class="btn" onclick="newLine('income')">+ รายรับ</button><button class="btn" onclick="newLine('expense')">+ รายจ่าย</button><button class="btn" onclick="newLine('saving')">+ เงินออม/ลงทุน</button></div></div>`;
- const age=y=>y-new Date(c.birth).getFullYear();
- const yr=ys.map(y=>{const p=planYear(y);return{y,inc:sum(p.income),exp:sum(p.expense),sav:sum(p.saving)}});
- h+=`<div class="card"><div class="ct">Forecast รายปี</div><div class="sc"><table class="tbl"><thead><tr><th></th>${yr.map(r=>`<th class="nm">${r.y}<br><span style="font-weight:400">อายุ ${age(r.y)}</span></th>`).join('')}</tr></thead><tbody>
- <tr><td>รายรับ</td>${yr.map(r=>`<td class="nm">${fmt(r.inc)}</td>`).join('')}</tr>
- <tr><td>รายจ่าย</td>${yr.map(r=>`<td class="nm">${fmt(r.exp)}</td>`).join('')}</tr>
- <tr><td>เงินออม/ลงทุน</td>${yr.map(r=>`<td class="nm">${fmt(r.sav)}</td>`).join('')}</tr>
- <tr class="tot"><td>เหลือสุทธิ</td>${yr.map(r=>{const n=r.inc-r.exp-r.sav;return `<td class="nm ${n<0?'neg':''}">${fmt(n)}</td>`}).join('')}</tr>
- <tr><td>เหลือ/เดือน</td>${yr.map(r=>{const n=(r.inc-r.exp-r.sav)/12;return `<td class="nm ${n<0?'neg':''}">${fmt(n)}</td>`}).join('')}</tr>
- <tr><td>อัตราออม</td>${yr.map(r=>`<td class="nm">${r.inc?Math.round(r.sav/r.inc*100):0}%</td>`).join('')}</tr></tbody></table></div>
- <div class="note">"เหลือสุทธิ" = รายรับ − รายจ่าย − เงินออม/ลงทุน (เงินที่ยังไม่ได้จัดสรร)</div>
- <label class="chk" style="margin-top:.6rem"><input type="checkbox" ${S.detail?'checked':''} onchange="S.detail=this.checked;render()">แสดงรายละเอียดรายบรรทัด</label>
- ${S.detail?`<div class="sc" style="margin-top:.6rem"><table class="tbl"><thead><tr><th>รายการ</th>${ys.map(y=>`<th class="nm">${y}</th>`).join('')}</tr></thead><tbody>${data.plan.map(l=>`<tr><td><span class="badge b-${l.type}">${TL[l.type]}</span> ${esc(l.name||l.cat)}</td>${ys.map(y=>`<td class="nm">${fmt(sum(lineMonths(l,y)))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:''}</div>`;
- const py=planYear(+c.baseYear);
- h+=`<div class="card"><div class="ct">Forecast รายเดือน ปี ${c.baseYear}</div><div class="sc"><table class="tbl"><thead><tr><th></th>${MN.map(m=>`<th class="nm">${m}</th>`).join('')}</tr></thead><tbody>
- <tr><td>รายรับ</td>${py.income.map(v=>`<td class="nm">${fmt(v)}</td>`).join('')}</tr>
- <tr><td>รายจ่าย</td>${py.expense.map(v=>`<td class="nm">${fmt(v)}</td>`).join('')}</tr>
- <tr><td>เงินออม</td>${py.saving.map(v=>`<td class="nm">${fmt(v)}</td>`).join('')}</tr>
- <tr class="tot"><td>เหลือ</td>${py.income.map((v,i)=>{const n=v-py.expense[i]-py.saving[i];return `<td class="nm ${n<0?'neg':''}">${fmt(n)}</td>`}).join('')}</tr></tbody></table></div></div>`;
+function addRow(arr,o){data[arr].push(o);save();render()}
+function delRow(arr,i){if(confirm('ลบรายการนี้?')){data[arr].splice(i,1);save();render()}}
+const catOpts=t=>data.cats[t]||[];
+const diff=(a,p,good)=>{const d=a-p,g=good==='low'?-d:d;return `<span class="${g>0?'pos':g<0?'neg':''}">${d>0?'+':''}${fmt(d)}</span>`};
+function chk(c){return c?'checked':''}
+
+/* ---------- HOME ---------- */
+function rHome(){
+ const y=+S.year,yr=Y(y),yt=YTD(y),p=P(y,12),T=totals(),nw=T.cash+T.inv+T.recv-T.debt,last=data.snaps[data.snaps.length-1],rc=retCalc();
+ const net=yr.inc-yr.exp-yr.sav,rate=yr.inc?yr.sav/yr.inc:0;
+ let h=`<div class="kg">
+ <div class="kpi"><div class="kl">ความมั่งคั่งสุทธิ</div><div class="kv ${nw<0?'neg':''}">${fmt(nw)}</div><div class="ks">${last?'ไตรมาสก่อน '+(nw-last.nw>=0?'+':'')+fmt(nw-last.nw):'ไม่รวมมูลค่าบ้าน/คอนโด'}</div></div>
+ <div class="kpi"><div class="kl">เกษียณได้เร็วสุด</div><div class="kv pos">${rc.first?'อายุ '+rc.first.age:'ยังไม่ถึง'}</div><div class="ks">${rc.first?'ปี '+rc.first.y:'ดูแท็บเกษียณ'}</div></div>
+ <div class="kpi"><div class="kl">ปี ${y} คาดสิ้นปี เหลือ</div><div class="kv ${net<0?'neg':'pos'}">${net>=0?'+':''}${fmt(net)}</div><div class="ks">หลังหักเงินออมแล้ว</div></div>
+ <div class="kpi"><div class="kl">อัตราออม ปี ${y}</div><div class="kv">${Math.round(rate*100)}%</div><div class="ks">ออม ${fmt(yr.sav)}</div></div></div>`;
+ h+=`<div class="card"><div class="fr" style="margin-bottom:.6rem"><div class="ct" style="margin:0;flex:1">แผน vs จริง รายปี</div><div style="width:110px">${sel(yearList(),y,'S.year=+this.value;render()')}</div></div>
+ <div class="sc"><table class="tbl"><thead><tr><th></th><th class="nm">แผนทั้งปี</th><th class="nm">จริงถึงตอนนี้</th><th class="nm">คาดสิ้นปี</th></tr></thead><tbody>
+ <tr><td>รายรับ</td><td class="nm">${fmt(p.inc)}</td><td class="nm">${fmt(yt.inc)}</td><td class="nm">${fmt(yr.inc)}</td></tr>
+ <tr><td>รายจ่าย Fix</td><td class="nm">${fmt(p.fix)}</td><td class="nm" colspan="2" style="color:var(--t3)">ตามแผน ${fmt(yr.fix)}</td></tr>
+ <tr><td>รายจ่าย Variable</td><td class="nm">${fmt(p.var)}</td><td class="nm" colspan="2" style="color:var(--t3)">ตามแผน ${fmt(yr.var)}</td></tr>
+ <tr><td>รายจ่ายนอกแผน</td><td class="nm">0</td><td class="nm">${fmt(yr.exc)}</td><td class="nm">${fmt(yr.exc)}</td></tr>
+ <tr><td>รายจ่ายรวม</td><td class="nm">${fmt(p.fix+p.var)}</td><td class="nm">${fmt(yt.exp)}</td><td class="nm">${fmt(yr.exp)}</td></tr>
+ <tr><td>เงินออม/ลงทุน</td><td class="nm">${fmt(p.sav)}</td><td class="nm">${fmt(yt.sav)}</td><td class="nm">${fmt(yr.sav)}</td></tr>
+ <tr class="tot"><td>เหลือสุทธิ</td><td class="nm">${fmt(p.inc-p.fix-p.var-p.sav)}</td><td class="nm">${fmt(yt.inc-yt.exp-yt.sav)}</td><td class="nm ${net<0?'neg':'pos'}">${fmt(net)}</td></tr></tbody></table></div>
+ <div class="note">"จริงถึงตอนนี้" = แผนที่ผ่านมาแล้ว + รายการนอกแผนที่จดไว้ · "คาดสิ้นปี" = แผนทั้งปี + รายการนอกแผน · เหลือสุทธิ = รายรับ − รายจ่าย − เงินออม (ยังไม่ได้จัดสรร)</div></div>`;
+ const cats=Object.keys(yr.cat).map(k=>[k,yr.cat[k]]).sort((a,b)=>b[1]-a[1]),tt=yr.exp||1;
+ h+=`<div class="card"><div class="ct">รายจ่ายหลักๆ ปี ${y}</div>${cats.map((c,i)=>`<div style="margin-bottom:9px"><div style="display:flex;justify-content:space-between;font-size:15px"><span>${esc(c[0])}</span><span class="nm">${fmt(c[1])} · ${Math.round(c[1]/tt*100)}%</span></div><div class="bar"><div style="width:${c[1]/tt*100}%;background:${PAL[i%5]}"></div></div></div>`).join('')||'<div class="note">ยังไม่มีข้อมูล</div>'}</div>`;
+ h+=`<div class="card"><div class="ct">แนวโน้มรายปี (รายรับ รายจ่าย เงินออม)</div><canvas id="c-yr"></canvas><div class="lg"><span><i style="background:#1baf7a"></i>รายรับ</span><span><i style="background:#eb6834"></i>รายจ่าย</span><span><i style="background:#2a78d6"></i>เงินออม</span></div></div>`;
+ h+=`<div class="card"><div class="ct">สัดส่วนสินทรัพย์ vs เป้า</div><div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:170px"><canvas id="c-al" style="height:190px"></canvas></div><div id="al-lg" style="flex:1;min-width:190px"></div></div></div>`;
+ h+=`<div class="card"><div class="ct">การเติบโตของสินทรัพย์ (อัปเดตรายไตรมาส)</div>${data.snaps.length?'<canvas id="c-nw"></canvas><div class="lg"><span><i style="background:#2a78d6"></i>เงินสด+ลงทุน</span><span><i style="background:#1baf7a"></i>เงินลงทุน</span><span><i style="background:#c83030"></i>หนี้</span><span><i style="background:#8a5fd0"></i>ความมั่งคั่งสุทธิ</span></div>':'<div class="note">ยังไม่มีประวัติ ไปแท็บ "อัปเดตไตรมาส" แล้วกดบันทึก</div>'}</div>`;
+ const g=data.accts.filter(a=>a.tgt>0);
+ if(g.length)h+=`<div class="card"><div class="ct">เป้าหมายบัญชี</div>${g.map(a=>{const pc=Math.min(100,a.val/a.tgt*100);return `<div style="margin-bottom:8px"><div style="display:flex;justify-content:space-between"><span>${esc(a.n)}</span><span class="nm">${fmt(a.val)} / ${fmt(a.tgt)}</span></div><div class="pb"><div class="pf" style="width:${pc}%"></div></div></div>`}).join('')}</div>`;
+ $('p-home').innerHTML=h;
+ const ys=yearList().map(Number).filter(v=>v<=+C().baseYear+(+C().years)-1),yy=ys.map(Y);
+ bars($('c-yr'),ys.map(v=>String(v).slice(2)),[{c:'#1baf7a',d:yy.map(v=>v.inc)},{c:'#eb6834',d:yy.map(v=>v.exp)},{c:'#2a78d6',d:yy.map(v=>v.sav)}]);
+ const al=INVT.map(t=>[t,sum(data.inv.filter(x=>x.type===t),x=>x.val)]).concat([['Cash',T.cash]]),at=sum(al,x=>x[1]);
+ donut($('c-al'),al.map((x,i)=>({v:x[1],c:PAL[i]})));
+ $('al-lg').innerHTML=al.map((x,i)=>`<div class="row"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${PAL[i]};margin-right:6px"></i>${x[0]}</span><span class="nm">${at?(x[1]/at*100).toFixed(1):0}% <span style="color:var(--t3)">/ ${+data.tgt[x[0]]||0}%</span></span></div>`).join('');
+ if(data.snaps.length)chart($('c-nw'),data.snaps.map(x=>x.d.slice(2,7)),[{c:'#2a78d6',d:data.snaps.map(x=>x.cash+x.inv)},{c:'#1baf7a',d:data.snaps.map(x=>x.inv)},{c:'#c83030',d:data.snaps.map(x=>x.debt)},{c:'#8a5fd0',d:data.snaps.map(x=>x.nw)}])}
+function yearList(){let a=+C().baseYear,b=a+(+C().years)-1;data.ledger.forEach(e=>{const y=+String(e.d).slice(0,4);if(y&&y<a)a=y});const r=[];for(let y=a;y<=Math.max(b,CY);y++)r.push(y);return r}
+
+/* ---------- PLAN & LEDGER ---------- */
+function kindOf(l){return l.type==='expense'?(l.kind==='var'?'var':'fix'):l.type}
+function setKind(i,v){const l=data.plan[i];if(v==='fix'||v==='var'){l.type='expense';l.kind=v}else{l.type=v;l.kind=''}l.cat=catOpts(l.type)[0]||'';if(l.type!=='saving')l.ret=0;save();render()}
+function newLine(k){const type=(k==='fix'||k==='var')?'expense':k;data.plan.push({id:Date.now()+Math.random(),name:'',type,kind:type==='expense'?k:'',cat:catOpts(type)[0]||'',amt:0,freq:'m',mon:1,y0:+C().baseYear,end:'',g:'',ret:0});save();render()}
+function lineCard(l,i){const t=kindOf(l);
+ return `<div class="it"><div class="fr">${F('ชื่อ',tinp('plan',i,'name'),3)}<button class="bx" onclick="delRow('plan',${i})">ลบ</button></div>
+ <div class="fr" style="margin-top:6px">${F('ประเภท',sel([['income','รายรับ'],['fix','รายจ่าย Fix'],['var','รายจ่าย Variable'],['saving','เงินออม/ลงทุน']],t,`setKind(${i},this.value)`))}${F('หมวด',sel(catOpts(l.type).includes(l.cat)?catOpts(l.type):catOpts(l.type).concat([l.cat]),l.cat,`setv('plan',${i},'cat',this.value,0)`))}${F('จำนวน (บาท)',ninp('plan',i,'amt'))}</div>
+ <div class="fr" style="margin-top:6px">${F('ความถี่',sel([['m','ต่อเดือน'],['y','ต่อปี'],['once','ครั้งเดียว']],l.freq,`setv('plan',${i},'freq',this.value,0)`))}${l.freq==='m'?'':F('เดือนที่ (1-12)',ninp('plan',i,'mon'))}${F(l.freq==='once'?'ปี':'ตั้งแต่ปี',ninp('plan',i,'y0'))}${l.freq==='once'?'':F('ถึงปี (ว่าง=ตลอด)',ninp('plan',i,'end',2))}</div>
+ <details><summary>ขั้นสูง</summary><div class="fr" style="margin-top:6px">${l.freq==='once'?'':F('โตต่อปี % (ว่าง = ใช้ค่ากลาง '+gOf({type:l.type})+'%)',ninp('plan',i,'g',2,gOf(l)))}${l.type==='saving'?`<label style="display:flex;gap:6px;align-items:center;font-size:14px"><input type="checkbox" ${chk(l.ret)} onchange="setv('plan',${i},'ret',this.checked?1:0,1)">นับเป็นเงินออมเพื่อเกษียณ</label>`:''}</div></details></div>`}
+function exAdd(){const d=$('xd').value||today(),t=$('xt').value,c=$('xc').value,a=parseFloat($('xa').value),n=$('xn').value.trim();
+ if(!(a>0)){alert('กรอกจำนวนเงิน');return}
+ data.ledger.push({id:Date.now()+Math.random(),d,type:t,cat:c,amt:a,note:n});S.ly=+d.slice(0,4);save();render()}
+function xType(){const t=$('xt').value;$('xc').innerHTML=catOpts(t).map(c=>`<option>${esc(c)}</option>`).join('')}
+function lSet(id,k,v){const e=data.ledger.find(x=>x.id===id);if(!e)return;e[k]=k==='amt'?(parseFloat(v)||0):v;save();render()}
+function lDel(id){if(!confirm('ลบรายการนี้?'))return;data.ledger=data.ledger.filter(x=>x.id!==id);save();render()}
+function rPlan(){const c=C();
+ const p=P(+c.baseYear,12);
+ let h=`<div class="card"><h2>แผนรายเดือน (Fix / Variable)</h2><div class="hint">กรอกแผนครั้งเดียว ระบบถือว่าเป็นไปตามแผนทุกเดือน ไม่ต้องจดซ้ำ · Fix = จ่ายคงที่ (ผ่อนบ้าน ประกัน) · Variable = ตั้งงบให้ (ใช้ส่วนตัว เที่ยว) · โบนัสและก้อนพิเศษให้จดในรายการนอกแผนด้านล่าง</div>
+ <div class="kg" style="margin-bottom:.4rem"><div class="kpi"><div class="kl">Fix / เดือน (ปี ${c.baseYear})</div><div class="kv">${fmt(p.fix/12)}</div></div><div class="kpi"><div class="kl">Variable / เดือน</div><div class="kv">${fmt(p.var/12)}</div></div><div class="kpi"><div class="kl">เงินออม / เดือน</div><div class="kv" style="color:var(--ac)">${fmt(p.sav/12)}</div></div><div class="kpi"><div class="kl">เหลือ / เดือน</div><div class="kv ${p.inc-p.fix-p.var-p.sav<0?'neg':'pos'}">${fmt((p.inc-p.fix-p.var-p.sav)/12)}</div></div></div>
+ ${data.plan.map((l,i)=>lineCard(l,i)).join('')||'<div class="note">ยังไม่มีรายการแผน</div>'}
+ <div class="fr" style="margin-top:.8rem"><button class="btn" onclick="newLine('income')">+ รายรับ</button><button class="btn" onclick="newLine('fix')">+ Fix</button><button class="btn" onclick="newLine('var')">+ Variable</button><button class="btn" onclick="newLine('saving')">+ ออม</button></div>
+ <div class="fr" style="margin-top:.8rem">${F('ปีเริ่มแผน',`<input type="number" value="${c.baseYear}" onchange="cfgSet('baseYear',this.value,1)">`)}${F('รายรับโตต่อปี %',`<input type="number" step="any" value="${c.raise}" onchange="cfgSet('raise',this.value,1)">`)}${F('เงินเฟ้อรายจ่าย %',`<input type="number" step="any" value="${c.infl}" onchange="cfgSet('infl',this.value,1)">`)}</div></div>`;
+ const ys=[];for(let i=0;i<Math.min(+c.years,10);i++)ys.push(+c.baseYear+i);const yy=ys.map(Y);
+ h+=`<div class="card"><div class="ct">คาดการณ์รายปี (แผน + รายการนอกแผน)</div><div class="sc"><table class="tbl"><thead><tr><th></th>${ys.map(y=>`<th class="nm">${y}</th>`).join('')}</tr></thead><tbody>
+ <tr><td>รายรับ</td>${yy.map(v=>`<td class="nm">${fmt(v.inc)}</td>`).join('')}</tr><tr><td>รายจ่าย</td>${yy.map(v=>`<td class="nm">${fmt(v.exp)}</td>`).join('')}</tr><tr><td>เงินออม</td>${yy.map(v=>`<td class="nm">${fmt(v.sav)}</td>`).join('')}</tr>
+ <tr class="tot"><td>เหลือ</td>${yy.map(v=>{const n=v.inc-v.exp-v.sav;return `<td class="nm ${n<0?'neg':''}">${fmt(n)}</td>`}).join('')}</tr></tbody></table></div></div>`;
+ const yl=yearList(),list=data.ledger.filter(e=>String(e.d).slice(0,4)===String(S.ly)&&(S.lt==='all'||e.type===S.lt)&&(!S.lq||(e.note||'').toLowerCase().includes(S.lq.toLowerCase()))).sort((a,b)=>a.d<b.d?1:-1);
+ h+=`<div class="card"><h2>รายการนอกแผน</h2><div class="hint">จดเฉพาะที่ไม่อยู่ในแผน เช่น โบนัส เที่ยว ก้อนพิเศษ รายรับพิเศษ · เงินที่ให้แม่ยืม/รับคืนเลือกประเภท "ให้ยืม/รับคืน" (ไม่นับเป็นรายรับรายจ่าย)</div>
+ <div class="fr">${F('วันที่',`<input type="date" id="xd" value="${today()}">`)}${F('ประเภท',`<select id="xt" onchange="xType()">${Object.keys(TL).map(k=>`<option value="${k}" ${k==='expense'?'selected':''}>${TL[k]}</option>`).join('')}</select>`)}${F('หมวด',`<select id="xc">${catOpts('expense').map(c=>`<option>${esc(c)}</option>`).join('')}</select>`)}</div>
+ <div class="fr" style="margin-top:6px">${F('จำนวน (บาท)','<input type="number" inputmode="decimal" id="xa" placeholder="0">')}${F('โน้ต (เป็นค่าอะไร)','<input id="xn" placeholder="เช่น โบนัส / ค่าเที่ยวญี่ปุ่น">',2)}<button class="btn bp" onclick="exAdd()">บันทึก</button></div>
+ <div class="fr" style="margin-top:1rem">${F('ดูปี',sel(yl,S.ly,'S.ly=+this.value;render()'))}${F('ประเภท',sel([['all','ทั้งหมด']].concat(Object.keys(TL).map(k=>[k,TL[k]])),S.lt,'S.lt=this.value;render()'))}${F('ค้นหาโน้ต',`<input value="${esc(S.lq)}" onchange="S.lq=this.value;render()">`)}</div>
+ ${list.map(e=>`<div class="it"><div class="fr"><span class="badge b-${e.type}">${TL[e.type]||e.type}</span><div class="fg" style="min-width:140px"><input type="date" value="${esc(e.d)}" onchange="lSet(${e.id},'d',this.value)"></div><div class="fg">${sel(catOpts(e.type).includes(e.cat)?catOpts(e.type):catOpts(e.type).concat([e.cat]),e.cat,`lSet(${e.id},'cat',this.value)`)}</div><div class="fg"><input type="number" step="any" value="${esc(e.amt)}" onchange="lSet(${e.id},'amt',this.value)"></div></div><div class="fr" style="margin-top:6px"><div class="fg" style="flex:4"><input value="${esc(e.note)}" placeholder="โน้ต" onchange="lSet(${e.id},'note',this.value)"></div><button class="bx" onclick="lDel(${e.id})">ลบ</button></div></div>`).join('')||'<div class="note" style="margin-top:.6rem">ไม่มีรายการ</div>'}</div>`;
  $('p-plan').innerHTML=h}
 
-/* ---------- goals ---------- */
-function rGoal(){
- let h=`<div class="card"><div class="ct">เป้าหมายการเก็บเงิน</div><div class="hint">ใส่ยอดเป้า เงินที่มีตอนนี้ (หรือผูกกับบัญชี) เงินออมต่อเดือน และผลตอบแทนต่อปี ระบบคำนวณว่าอีกกี่เดือน/ปีจะถึงเป้า</div>`;
- h+=data.goals.map((g,i)=>{const pc=Math.min(100,(+g.target?goalCur(g)/g.target*100:0));return `<div style="border-top:1px solid var(--b);padding:.8rem 0">
- <div class="fr"><div class="fg" style="flex:2"><label>ชื่อเป้าหมาย</label>${tin('goals',i,'n')}</div><div class="fg"><label>ยอดเป้า (บาท)</label>${nin('goals',i,'target')}</div>
- <div class="fg"><label>เงินที่มีตอนนี้</label>${g.acct!==''&&g.acct!=null&&data.accts[+g.acct]?'<div class="ks" style="padding:8px">ดึงจากบัญชี: '+fmt(goalCur(g))+'</div>':nin('goals',i,'cur')}</div>
- <div class="fg"><label>ผูกกับบัญชี</label>${sel([['','กรอกเอง']].concat(data.accts.map((a,k)=>[k,a.n])),g.acct==null?'':g.acct,`setv('goals',${i},'acct',this.value,0)`,'')}</div></div>
- <div class="fr" style="margin-top:6px"><div class="fg"><label>ออมเพิ่ม/เดือน</label>${nin('goals',i,'mon')}</div><div class="fg"><label>ผลตอบแทน %/ปี</label>${nin('goals',i,'ret')}</div>${del('goals',i)}</div>
- <div class="pb" style="margin-top:8px"><div class="pf" style="width:${pc}%"></div></div><div class="ks">${Math.round(pc)}% · <b>${goalText(g)}</b></div></div>`}).join('')||'<div class="note">ยังไม่มีเป้าหมาย</div>';
- h+=`<button class="btn" style="margin-top:.7rem" onclick="addRow('goals',{n:'',target:0,cur:0,acct:'',mon:0,ret:0})">+ เป้าหมาย</button></div>
- <div class="note">เป้าหมายเกษียณดูที่แท็บ "เกษียณ" (คำนวณจากเงินที่ต้องมีและแผนออม)</div>`;
- $('p-goal').innerHTML=h}
-/* ---------- assets ---------- */
-function addRow(arr,o){data[arr].push(o);save();render()}
-function rAst(){
- const cash=sum(data.accts,x=>x.val),inv=sum(data.inv,x=>x.val);
- let h=`<div class="card"><div class="ct">บัญชีเงินสด</div><div class="sc"><table class="tbl"><thead><tr><th>บัญชี</th><th>หน้าที่</th><th class="nm">ยอดคงเหลือ</th><th class="nm">เป้าหมาย</th><th>นับเป็นเงินเกษียณ</th><th></th></tr></thead><tbody>${data.accts.map((x,i)=>`<tr><td>${tin('accts',i,'n')}</td><td>${tin('accts',i,'role')}</td><td>${nin('accts',i,'val')}</td><td>${nin('accts',i,'tgt')}</td><td><input type="checkbox" ${x.ret?'checked':''} onchange="setv('accts',${i},'ret',this.checked?1:0,1)"></td><td>${del('accts',i)}</td></tr>`).join('')}</tbody><tfoot><tr><td colspan="2">รวม</td><td class="nm">${fmt(cash)}</td><td colspan="3"></td></tr></tfoot></table></div><button class="btn" style="margin-top:.7rem" onclick="addRow('accts',{n:'',role:'',val:0,tgt:0,ret:0})">+ บัญชี</button></div>`;
- h+=`<div class="card"><div class="ct">เงินลงทุน</div><div class="sc"><table class="tbl"><thead><tr><th>ชื่อ</th><th>กลุ่ม</th><th class="nm">มูลค่า</th><th></th></tr></thead><tbody>${data.inv.map((x,i)=>`<tr><td>${tin('inv',i,'n')}</td><td>${sel(INVT,x.type,`setv('inv',${i},'type',this.value,0)`)}</td><td>${nin('inv',i,'val')}</td><td>${del('inv',i)}</td></tr>`).join('')}</tbody><tfoot><tr><td colspan="2">รวม</td><td class="nm">${fmt(inv)}</td><td></td></tr></tfoot></table></div><button class="btn" style="margin-top:.7rem" onclick="addRow('inv',{n:'',type:'Core Growth',val:0})">+ สินทรัพย์</button></div>`;
- const tt=cash+inv||1;const al=INVT.map(t=>[t,sum(data.inv.filter(x=>x.type===t),x=>x.val)]).concat([['Cash',cash]]);
- h+=`<div class="card"><div class="ct">สัดส่วนพอร์ต vs เป้า</div><table class="tbl"><thead><tr><th>กลุ่ม</th><th class="nm">มูลค่า</th><th class="nm">จริง %</th><th class="nm">เป้า %</th><th class="nm">ต่าง</th></tr></thead><tbody>${al.map(a=>{const p=a[1]/tt*100,t=+data.tgt[a[0]]||0;return `<tr><td>${a[0]}</td><td class="nm">${fmt(a[1])}</td><td class="nm">${p.toFixed(1)}</td><td class="nm">${t}</td><td class="nm">${(p-t>0?'+':'')+(p-t).toFixed(1)}</td></tr>`}).join('')}</tbody></table></div>`;
- h+=`<div class="card"><div class="ct">หนี้สิน</div><div class="sc"><table class="tbl"><thead><tr><th>รายการ</th><th class="nm">คงค้าง</th><th class="nm">ผ่อน/เดือน</th><th></th></tr></thead><tbody>${data.debt.map((x,i)=>`<tr><td>${tin('debt',i,'n')}</td><td>${nin('debt',i,'val')}</td><td>${nin('debt',i,'pay')}</td><td>${del('debt',i)}</td></tr>`).join('')}</tbody><tfoot><tr><td>รวม</td><td class="nm">${fmt(sum(data.debt,x=>x.val))}</td><td class="nm">${fmt(sum(data.debt,x=>x.pay))}</td><td></td></tr></tfoot></table></div><button class="btn" style="margin-top:.7rem" onclick="addRow('debt',{n:'',val:0,pay:0})">+ หนี้</button></div>`;
- h+=`<div class="card"><div class="ct">ลูกหนี้ (คนอื่นยืมเรา)</div><div class="sc"><table class="tbl"><thead><tr><th>รายการ</th><th class="nm">คงค้าง</th><th>โน้ต</th><th></th></tr></thead><tbody>${data.recv.map((x,i)=>`<tr><td>${tin('recv',i,'n')}</td><td>${nin('recv',i,'val')}</td><td>${tin('recv',i,'note')}</td><td>${del('recv',i)}</td></tr>`).join('')}</tbody><tfoot><tr><td>รวม</td><td class="nm">${fmt(sum(data.recv,x=>x.val))}</td><td colspan="2"></td></tr></tfoot></table></div><div class="note">แก้ยอดคงค้างเองทุกครั้งที่มีคืน/ให้ยืมเพิ่ม และจดรายการในแท็บ "บันทึกรายการ" ประเภท ให้ยืม/รับคืน เพื่อดูประวัติ · ลูกหนี้ไม่ถูกนับเป็นเงินสำรองฉุกเฉิน</div><button class="btn" style="margin-top:.7rem" onclick="addRow('recv',{n:'',val:0,note:''})">+ ลูกหนี้</button></div>`;
- $('p-ast').innerHTML=h}
+/* ---------- QUARTERLY UPDATE ---------- */
+function takeSnap(){const T=totals(),d=today(),o={d,cash:T.cash,inv:T.inv,debt:T.debt,recv:T.recv,nw:T.cash+T.inv+T.recv-T.debt},i=data.snaps.findIndex(x=>x.d===d);
+ if(i>=0)data.snaps[i]=o;else data.snaps.push(o);data.snaps.sort((a,b)=>a.d<b.d?-1:1);save();alert('บันทึกยอดวันนี้แล้ว');render()}
+function delSnap(){if(data.snaps.length&&confirm('ลบยอดที่บันทึกล่าสุด?')){data.snaps.pop();save();render()}}
+function rQtr(){const T=totals(),last=data.snaps[data.snaps.length-1];
+ let h=`<div class="card"><h2>อัปเดตยอด (ไตรมาสละครั้ง)</h2><div class="hint">แก้เฉพาะตัวเลขให้เป็นยอดจริงตอนนี้ แล้วกด "บันทึกยอดวันนี้" ด้านล่าง</div>
+ <div class="ct">บัญชีเงินสด</div>${data.accts.map((a,i)=>`<div class="it"><div class="fr">${F(esc(a.role||'บัญชี'),tinp('accts',i,'n'),2)}${F('ยอดคงเหลือ',ninp('accts',i,'val'))}</div><details><summary>ขั้นสูง</summary><div class="fr" style="margin-top:6px">${F('เป้าหมายยอด',ninp('accts',i,'tgt'))}<label style="display:flex;gap:6px;align-items:center;font-size:14px"><input type="checkbox" ${chk(a.ret)} onchange="setv('accts',${i},'ret',this.checked?1:0,1)">นับเป็นเงินเกษียณ</label><button class="bx" onclick="delRow('accts',${i})">ลบบัญชี</button></div></details></div>`).join('')}
+ <button class="btn" style="margin-top:.6rem" onclick="addRow('accts',{n:'',role:'',val:0,tgt:0,ret:0})">+ บัญชี</button>
+ <div class="ct" style="margin-top:1.2rem">เงินลงทุน</div>${data.inv.map((x,i)=>`<div class="it"><div class="fr">${F('ชื่อ',tinp('inv',i,'n'))}${F('กลุ่ม',sel(INVT,x.type,`setv('inv',${i},'type',this.value,0)`))}${F('มูลค่า',ninp('inv',i,'val'))}<button class="bx" onclick="delRow('inv',${i})">ลบ</button></div></div>`).join('')}
+ <button class="btn" style="margin-top:.6rem" onclick="addRow('inv',{n:'',type:'Core Growth',val:0})">+ สินทรัพย์</button>
+ <div class="ct" style="margin-top:1.2rem">หนี้สิน</div>${data.debt.map((x,i)=>`<div class="it"><div class="fr">${F('รายการ',tinp('debt',i,'n'))}${F('คงค้าง',ninp('debt',i,'val'))}${F('ผ่อน/เดือน',ninp('debt',i,'pay'))}<button class="bx" onclick="delRow('debt',${i})">ลบ</button></div></div>`).join('')}
+ <button class="btn" style="margin-top:.6rem" onclick="addRow('debt',{n:'',val:0,pay:0})">+ หนี้</button>
+ <div class="ct" style="margin-top:1.2rem">ลูกหนี้ (เช่น แม่ยืม)</div>${data.recv.map((x,i)=>`<div class="it"><div class="fr">${F('รายการ',tinp('recv',i,'n'))}${F('คงค้าง',ninp('recv',i,'val'))}<button class="bx" onclick="delRow('recv',${i})">ลบ</button></div><div class="fr" style="margin-top:6px">${F('โน้ต',tinp('recv',i,'note'))}</div></div>`).join('')}
+ <button class="btn" style="margin-top:.6rem" onclick="addRow('recv',{n:'',val:0,note:''})">+ ลูกหนี้</button></div>`;
+ h+=`<div class="card"><div class="ct">ผลรวมตอนนี้</div><div class="row"><span>เงินสดทุกบัญชี</span><span class="nm">${fmt(T.cash)}</span></div><div class="row"><span>เงินลงทุน</span><span class="nm">${fmt(T.inv)}</span></div><div class="row"><span>ลูกหนี้</span><span class="nm">${fmt(T.recv)}</span></div><div class="row"><span>หนี้สิน</span><span class="nm">−${fmt(T.debt)}</span></div><div class="row"><b>ความมั่งคั่งสุทธิ</b><b class="nm">${fmt(T.cash+T.inv+T.recv-T.debt)}</b></div></div>`;
+ if(last){const f=flowsBetween(last.d,today()),dc=T.cash-last.cash,df=dc-f.net;
+  h+=`<div class="card"><div class="ct">ตรวจสอบกับยอดครั้งก่อน (${last.d})</div><div class="row"><span>เงินสดเปลี่ยนจริง</span><span class="nm">${dc>=0?'+':''}${fmt(dc)}</span></div><div class="row"><span>คาดว่าควรเปลี่ยน (แผน + รายการนอกแผน)</span><span class="nm">${f.net>=0?'+':''}${fmt(f.net)}</span></div><div class="row"><b>ส่วนต่าง</b><b class="nm ${df<0?'neg':'pos'}">${df>=0?'+':''}${fmt(df)}</b></div>
+  <div class="note">${Math.abs(df)<1000?'ใกล้เคียงแผน ถือว่าจดครบ':df<0?'เงินสดหายไปมากกว่าที่คาด อาจมีรายจ่ายนอกแผนที่ยังไม่ได้จด':'เงินสดมากกว่าที่คาด อาจมีรายรับที่ยังไม่ได้จด หรือรายจ่ายตามแผนที่ไม่เกิดขึ้นจริง'} · เงินลงทุนเปลี่ยน ${fmt(T.inv-last.inv)} (เงิน DCA ตามแผน ${fmt(f.inv)} ที่เหลือคือกำไร/ขาดทุนตลาด)</div></div>`}
+ const total=T.inv+T.cash,rows=INVT.map(t=>[t,sum(data.inv.filter(x=>x.type===t),x=>x.val)]).concat([['Cash',T.cash]]);
+ h+=`<div class="card"><div class="ct">สัดส่วนจริง vs เป้า</div><div class="sc"><table class="tbl"><thead><tr><th>กลุ่ม</th><th class="nm">จริง %</th><th class="nm">เป้า %</th><th class="nm">ปรับ</th></tr></thead><tbody>${rows.map(r=>{const tg=+data.tgt[r[0]]||0,d=total*tg/100-r[1];return `<tr><td>${r[0]}</td><td class="nm">${total?(r[1]/total*100).toFixed(1):0}</td><td class="nm">${tg}</td><td class="nm ${d>0?'pos':'neg'}">${d>=0?'ซื้อ +':'ขาย '}${fmt(d)}</td></tr>`}).join('')}</tbody></table></div><div class="note">"ปรับ" = ยอดที่ต้องซื้อ(+)หรือขาย(−) เพื่อให้ได้ตามสัดส่วนเป้า แก้เป้าได้ที่แท็บตั้งค่า</div></div>
+ <div class="card"><button class="btn bp" style="width:100%" onclick="takeSnap()">บันทึกยอดวันนี้ (เก็บประวัติกราฟ)</button>${last?`<div class="note">ล่าสุด ${last.d} · ${data.snaps.length} ครั้ง · <a href="#" onclick="delSnap();return false">ลบครั้งล่าสุด</a></div>`:''}</div>`;
+ $('p-qtr').innerHTML=h}
 
-/* ---------- retirement ---------- */
+/* ---------- RETIREMENT ---------- */
+function rRet(){const c=C(),rc=retCalc(),ex=+S.extra||0,dr=+S.dr||0,rw=retCalc({extra:ex,dr}),nowAge=c.nowYear-new Date(c.birth).getFullYear();
+ const P0=sum(data.inv,x=>x.val)+sum(data.accts.filter(a=>a.ret),a=>a.val);
+ let h=`<div class="card"><h2>สมมติฐานเกษียณ (หยุดทำงาน อยู่ได้ด้วยพอร์ต)</h2><div class="fr">${F('ผลตอบแทน %/ปี',`<input type="number" step="any" value="${c.ret}" onchange="cfgSet('ret',this.value,1)">`)}${F('ใช้จ่าย/เดือน (เงินวันนี้)',`<input type="number" value="${c.retExp}" onchange="cfgSet('retExp',this.value,1)">`)}${F('คาดว่าอยู่ถึงอายุ',`<input type="number" value="${c.death}" onchange="cfgSet('death',this.value,1)">`)}</div>
+ <div class="note">รายจ่ายหลังเกษียณตั้งไว้ 29,000 = ใช้เอง 25,000 + ดูแลแม่ 4,000 (ไม่มีหนี้) ปรับได้ · เงินเฟ้อ ${c.infl}% (แก้ที่แท็บแผน)</div>
+ <div class="ct" style="margin-top:1rem">เงินที่จะได้รับตอนเกษียณ (ยังไม่นับในความมั่งคั่งตอนนี้)</div><div class="fr">${F('ยอดสะสมกองทุนสำรองเลี้ยงชีพ (ส่วนพนักงาน+บริษัท) ตอนนี้',`<input type="number" value="${c.pvdBal}" onchange="cfgSet('pvdBal',this.value,1)">`,2)}${F('สมทบรวม/ปี (ปัจจุบัน)',`<input type="number" value="${c.pvdYr}" onchange="cfgSet('pvdYr',this.value,1)">`)}</div>
+ <div class="fr" style="margin-top:6px">${F('บำนาญประกันสังคม/เดือน (ประมาณ)',`<input type="number" value="${c.penAmt}" onchange="cfgSet('penAmt',this.value,1)">`,2)}${F('เริ่มรับที่อายุ',`<input type="number" value="${c.penAge}" onchange="cfgSet('penAge',this.value,1)">`)}${F('เงินเหลือสุทธิที่ลงทุนเพิ่ม %',`<input type="number" value="${c.alloc}" onchange="cfgSet('alloc',this.value,1)">`)}</div>
+ <div class="note">ยอด PVD ใส่เป็น 0 อยู่ ถ้ามีข้อมูลยอดสะสม ใส่แล้วผลจะดีขึ้น · "เงินเหลือสุทธิที่ลงทุนเพิ่ม" = สัดส่วนของเงินเหลือสุทธิรายปีที่จะเอาไปลงทุนเพิ่ม (ตั้งไว้ 0)</div></div>`;
+ h+=`<div class="kg"><div class="kpi"><div class="kl">เกษียณเร็วสุด (ตามแผน)</div><div class="kv pos">${rc.first?'อายุ '+rc.first.age:'ยังไม่ถึง'}</div><div class="ks">${rc.first?'ปี '+rc.first.y:''}</div></div><div class="kpi"><div class="kl">อายุตอนนี้</div><div class="kv">${nowAge}</div><div class="ks">พอร์ตเกษียณ ${fmt(P0)}</div></div></div>
+ <div class="card"><div class="ct">ลองปรับ (What-if)</div><div class="fr">${F('ออมเพิ่มต่อเดือน: '+fmt(ex),`<input type="range" min="0" max="30000" step="1000" value="${ex}" oninput="S.extra=+this.value;rRet()">`)}${F('ผลตอบแทนปรับ: '+(dr>=0?'+':'')+dr+'%',`<input type="range" min="-3" max="3" step="0.5" value="${dr}" oninput="S.dr=+this.value;rRet()">`)}</div>
+ <div class="row" style="margin-top:.6rem"><span>เกษียณได้เร็วสุด (ตามที่ปรับ)</span><b class="${rw.first?'pos':''}">${rw.first?'อายุ '+rw.first.age+' (ปี '+rw.first.y+')':'ยังไม่ถึง'}</b></div>
+ ${rc.first&&rw.first?`<div class="note">${rw.first.age<rc.first.age?'เร็วขึ้น '+(rc.first.age-rw.first.age)+' ปี':rw.first.age>rc.first.age?'ช้าลง '+(rw.first.age-rc.first.age)+' ปี':'เท่าเดิม'}</div>`:''}</div>`;
+ const pick=[45,50,55,60,65].map(a=>rw.rows.find(r=>r.age===a)).filter(Boolean);
+ h+=`<div class="card"><div class="ct">ถ้าเกษียณที่อายุ…</div><div class="sc"><table class="tbl"><thead><tr><th>อายุ</th><th class="nm">พอร์ต+PVD</th><th class="nm">ต้องมี</th><th class="nm">ส่วนต่าง</th></tr></thead><tbody>${pick.map(r=>`<tr><td>${r.age} <span style="color:var(--t3)">(${r.y})</span></td><td class="nm">${fmt(r.P)}</td><td class="nm">${fmt(r.fire)}</td><td class="nm ${r.P>=r.fire?'pos':'neg'}">${r.P>=r.fire?'+':''}${fmt(r.P-r.fire)}</td></tr>`).join('')}</tbody></table></div><div class="note">ต้องมี = เงินก้อนที่ใช้ถอนจนถึงอายุที่คาดไว้ หลังหักบำนาญประกันสังคม</div></div>
+ <div class="card"><div class="ct">พอร์ต vs เงินที่ต้องมี</div><canvas id="cv"></canvas><div class="lg"><span><i style="background:var(--ac)"></i>พอร์ต+PVD</span><span><i style="background:var(--o)"></i>เงินที่ต้องมีเมื่อเกษียณปีนั้น</span></div></div>`;
+ const keep=[S.extra,S.dr];$('p-ret').innerHTML=h;
+ const rr=rw.rows.filter(r=>r.age<=65);if(rr.length)chart($('cv'),rr.map(r=>'อายุ '+r.age),[{c:'#2a78d6',d:rr.map(r=>r.P)},{c:'#eb6834',d:rr.map(r=>r.fire)}])}
+
+/* ---------- SETTINGS ---------- */
+function setCats(t,v){data.cats[t]=v.split(',').map(s=>s.trim()).filter(Boolean);save();render()}
+function setTgt(k,v){data.tgt[k]=parseFloat(v)||0;save();render()}
+function doExport(){const d=today();data.cfg.lastExport=d;save();
+ const b=new Blob([JSON.stringify(Object.assign({title:'พอร์ตโฟลิโอ — แนท',date:d},data),null,1)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='nat_portfolio_'+d+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);render()}
+function doImport(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!confirm('นำเข้าข้อมูลจากไฟล์นี้? ข้อมูลในเครื่องจะถูกแทนที่'))return;data=norm(o);save();render()}catch(e){alert('ไฟล์ไม่ถูกต้อง')}inp.value=''};r.readAsText(f)}
+function rSet(){const c=C();
+ let h=`<div class="card"><div class="ct">ซิงก์กับ Google Drive</div>
+ ${F('URL ของ Apps Script (Web app)',`<input id="sy-u" value="${esc(sync.url||'')}" placeholder="https://script.google.com/macros/s/.../exec">`)}<div style="height:8px"></div>${F('รหัสลับ',`<input id="sy-t" type="password" value="${esc(sync.token||'')}">`)}
+ <div class="fr" style="margin-top:10px"><button class="btn bp" onclick="connectSync()">เชื่อมต่อ / ทดสอบ</button><button class="btn" onclick="pull(false)">ดึงข้อมูลล่าสุด</button><button class="btn bd" onclick="disconnectSync()">ยกเลิก</button></div>
+ <div class="note" id="sy-st">${syncOn()?'เชื่อมต่อแล้ว':'ยังไม่ได้เชื่อมต่อ'}</div><div class="note">แก้ข้อมูลแล้วอัปโหลดอัตโนมัติ และดึงข้อมูลล่าสุดทุกครั้งที่เปิด</div></div>
+ <div class="card"><div class="ct">สำรองข้อมูล</div><div class="fr"><button class="btn bp" onclick="doExport()">Export</button><button class="btn" onclick="document.getElementById('imp').click()">Import</button></div><div class="note">Export ล่าสุด: ${c.lastExport||'ยังไม่เคย'} · ควร Export เก็บไว้ในอีเมลเป็นระยะ</div></div>
+ <div class="card"><div class="ct">สัดส่วนพอร์ตเป้าหมาย %</div><div class="fr">${Object.keys(data.tgt).map(k=>F(esc(k),`<input type="number" value="${data.tgt[k]}" onchange="setTgt('${esc(k)}',this.value)">`)).join('')}</div><div class="note">รวม ${sum(Object.keys(data.tgt),k=>data.tgt[k])}% (ควรเท่ากับ 100)</div></div>
+ <div class="card"><div class="ct">ข้อมูลส่วนตัว</div><div class="fr">${F('วันเกิด',`<input type="date" value="${c.birth}" onchange="cfgSet('birth',this.value,0)">`)}${F('ปีปัจจุบันของ "เงินวันนี้"',`<input type="number" value="${c.nowYear}" onchange="cfgSet('nowYear',this.value,1)">`)}${F('คาดการณ์กี่ปี',`<input type="number" value="${c.years}" onchange="cfgSet('years',Math.min(30,Math.max(1,parseInt(this.value)||1)),1)">`)}</div></div>
+ <div class="card"><div class="ct">หมวดหมู่ (คั่นด้วยจุลภาค)</div>${['income','expense','saving','loan'].map(t=>F(TL[t],`<input value="${esc(data.cats[t].join(', '))}" onchange="setCats('${t}',this.value)">`)+'<div style="height:8px"></div>').join('')}<div class="note">หมวด "ลงทุน DCA" ในเงินออม และ "รับคืน" ในให้ยืม/รับคืน ใช้คำนวณ อย่าเปลี่ยนชื่อ</div></div>
+ <div class="card"><button class="btn bd" onclick="if(confirm('ล้างข้อมูลทั้งหมดในเครื่องนี้? (ข้อมูลใน Drive ไม่หายถ้าซิงก์ไว้)')){data=def();save();render()}">ล้างข้อมูลในเครื่องนี้</button></div>`;
+ $('p-set').innerHTML=h}
+
 function cvSetup(cv){const c=cv.getContext&&cv.getContext('2d');if(!c)return null;const dpr=window.devicePixelRatio||1,w=cv.clientWidth||600,h=cv.clientHeight||240;cv.width=w*dpr;cv.height=h*dpr;c.scale(dpr,dpr);const cs=getComputedStyle(document.body);return{c,w,h,tc:cs.getPropertyValue('--t3').trim()||'#888',gc:cs.getPropertyValue('--b').trim()||'#ddd'}}
 const kfmt=v=>{const a=Math.abs(v),sg=v<0?'-':'';return sg+(a>=1e6?(a/1e6).toFixed(1)+'M':Math.round(a/1e3)+'k')};
 function chart(cv,xs,series){const o=cvSetup(cv);if(!o)return;const{c,w,h,tc,gc}=o;
@@ -349,48 +356,6 @@ function bars(cv,labels,series){const o=cvSetup(cv);if(!o)return;const{c,w,h,tc,
 function donut(cv,items){const o=cvSetup(cv);if(!o)return;const{c,w,h,gc}=o;const cx=w/2,cy=h/2,r=Math.min(w,h)/2-8,tt=sum(items,x=>x.v);let a=-Math.PI/2;
  if(!tt){c.strokeStyle=gc;c.lineWidth=26;c.beginPath();c.arc(cx,cy,r-13,0,7);c.stroke();return}
  items.forEach(x=>{const d=x.v/tt*Math.PI*2;c.strokeStyle=x.c;c.lineWidth=26;c.beginPath();c.arc(cx,cy,r-13,a,a+d);c.stroke();a+=d})}
-function rRet(){
- const c=C(),rc=retCalc(),by=new Date(c.birth).getFullYear(),nowAge=c.nowYear-by;
- const P0=sum(data.inv,x=>x.val)+sum(data.accts.filter(a=>a.ret),a=>a.val);
- let h=`<div class="card"><div class="ct">สมมติฐานเกษียณ</div><div class="fr">
- <div class="fg"><label>ผลตอบแทนพอร์ต %/ปี</label><input type="number" step="any" value="${c.ret}" onchange="cfgSet('ret',this.value,1)"></div>
- <div class="fg"><label>ใช้จ่ายหลังเกษียณ/เดือน (เงินวันนี้)</label><input type="number" value="${c.retExp}" onchange="cfgSet('retExp',this.value,1)"></div>
- <div class="fg"><label>เงินเฟ้อ %</label><input type="number" step="any" value="${c.infl}" onchange="cfgSet('infl',this.value,1)"></div>
- <div class="fg"><label>คาดว่าอยู่ถึงอายุ</label><input type="number" value="${c.death}" onchange="cfgSet('death',this.value,1)"></div></div>
- <div class="note">เงินตั้งต้นของพอร์ตเกษียณ = เงินลงทุนทั้งหมด + บัญชีที่ติ๊ก "นับเป็นเงินเกษียณ" = ${fmt(P0)} · เงินออมรายปีมาจากบรรทัดเงินออมที่ติ๊ก "เกษียณ" ในแผน</div></div>`;
- h+=`<div class="kg"><div class="kpi"><div class="kl">เกษียณได้เร็วสุด (ตามแผนนี้)</div><div class="kv gn">${rc.first?'อายุ '+rc.first.age:'ยังไม่ถึง'}</div><div class="ks">${rc.first?'ปี '+rc.first.y:'ปรับแผนออมหรือผลตอบแทน'}</div></div>
- <div class="kpi"><div class="kl">อายุตอนนี้</div><div class="kv">${nowAge}</div></div>
- <div class="kpi"><div class="kl">พอร์ตเกษียณตอนนี้</div><div class="kv">${fmt(P0)}</div></div>
- <div class="kpi"><div class="kl">ใช้หลังเกษียณ</div><div class="kv">${fmt(c.retExp)}</div><div class="ks">ต่อเดือน (เงินวันนี้)</div></div></div>`;
- const pick=[45,50,55,60,65].map(a=>rc.rows.find(r=>r.age===a)).filter(Boolean);
- h+=`<div class="card"><div class="ct">ถ้าเกษียณที่อายุ…</div><div class="sc"><table class="tbl"><thead><tr><th>อายุ</th><th class="nm">ปี</th><th class="nm">พอร์ตคาดการณ์</th><th class="nm">เงินที่ต้องมี</th><th class="nm">ส่วนต่าง</th></tr></thead><tbody>${pick.map(r=>`<tr><td>${r.age}</td><td class="nm">${r.y}</td><td class="nm">${fmt(r.P)}</td><td class="nm">${fmt(r.fire)}</td><td class="nm ${r.P>=r.fire?'pos':'neg'}">${r.P>=r.fire?'+':''}${fmt(r.P-r.fire)}</td></tr>`).join('')||'<tr><td colspan="5" class="note">ไม่มีข้อมูล</td></tr>'}</tbody></table></div>
- <div class="note">เงินที่ต้องมี = เงินก้อนที่ถอนปีละ (ใช้จ่าย×12 ปรับเงินเฟ้อ) ได้ถึงอายุที่คาดไว้ โดยพอร์ตยังได้ผลตอบแทนจริงหลังหักเงินเฟ้อ</div></div>
- <div class="card"><div class="ct">พอร์ต vs เงินที่ต้องมี</div><canvas id="cv"></canvas><div class="lg"><span><i style="background:var(--ac)"></i>พอร์ตคาดการณ์</span><span><i style="background:var(--o)"></i>เงินที่ต้องมีเมื่อเกษียณปีนั้น</span></div></div>`;
- $('p-ret').innerHTML=h;
- const rr=rc.rows.filter(r=>r.age<=65);if(rr.length)chart($('cv'),rr.map(r=>'อายุ '+r.age),[{c:'#2a78d6',d:rr.map(r=>r.P)},{c:'#eb6834',d:rr.map(r=>r.fire)}])}
-
-/* ---------- settings ---------- */
-function setCats(t,v){data.cats[t]=v.split(',').map(s=>s.trim()).filter(Boolean);save();render()}
-function setTgt(k,v){data.tgt[k]=parseFloat(v)||0;save();render()}
-function doExport(){const d=today();data.cfg.lastExport=d;save();
- const b=new Blob([JSON.stringify(Object.assign({title:'พอร์ตโฟลิโอ — แนท',date:d},data),null,1)],{type:'application/json'});
- const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='nat_portfolio_'+d+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);render()}
-function doImport(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!confirm('นำเข้าข้อมูลจากไฟล์นี้? ข้อมูลในเครื่องจะถูกแทนที่'))return;data=norm(o);save();render()}catch(e){alert('ไฟล์ไม่ถูกต้อง')}inp.value=''};r.readAsText(f)}
-function rSet(){const c=C();
- let h=`<div class="card"><div class="ct">ข้อมูลส่วนตัว</div><div class="fr"><div class="fg"><label>วันเกิด</label><input type="date" value="${c.birth}" onchange="cfgSet('birth',this.value,0)"></div><div class="fg"><label>ปีปัจจุบันของ "เงินวันนี้"</label><input type="number" value="${c.nowYear}" onchange="cfgSet('nowYear',this.value,1)"></div></div></div>`;
- h+=`<div class="card"><div class="ct">หมวดหมู่ (คั่นด้วยจุลภาค)</div>${['income','expense','saving','loan'].map(t=>`<div class="fg" style="margin-bottom:8px"><label>${TL[t]}</label><input value="${esc(data.cats[t].join(', '))}" onchange="setCats('${t}',this.value)"></div>`).join('')}<div class="note">หมวด "รับคืน" ในกลุ่มให้ยืม/รับคืน ใช้คำนวณเงินเข้า BBL อย่าเปลี่ยนชื่อ</div></div>`;
- h+=`<div class="card"><div class="ct">สัดส่วนพอร์ตเป้าหมาย %</div><div class="fr">${Object.keys(data.tgt).map(k=>`<div class="fg"><label>${esc(k)}</label><input type="number" value="${data.tgt[k]}" onchange="setTgt('${esc(k)}',this.value)"></div>`).join('')}</div><div class="note">รวม ${sum(Object.keys(data.tgt),k=>data.tgt[k])}% (ควรเท่ากับ 100)</div></div>`;
- h+=`<div class="card"><div class="ct">ซิงก์กับ Google Drive</div>
- <div class="fg" style="margin-bottom:8px"><label>URL ของ Apps Script (Web app)</label><input id="sy-u" value="${esc(sync.url||'')}" placeholder="https://script.google.com/macros/s/.../exec"></div>
- <div class="fg" style="margin-bottom:8px"><label>รหัสลับ</label><input id="sy-t" type="password" value="${esc(sync.token||'')}"></div>
- <div class="act"><button class="btn bp" onclick="connectSync()">เชื่อมต่อ / ทดสอบ</button><button class="btn" onclick="pull(false)">ดึงข้อมูลล่าสุดตอนนี้</button><button class="btn bd" onclick="disconnectSync()">ยกเลิกเชื่อมต่อ</button></div>
- <div class="note" id="sy-st">${syncOn()?'เชื่อมต่อแล้ว':'ยังไม่ได้เชื่อมต่อ'}</div>
- <div class="note">URL และรหัสลับเก็บในเครื่องนี้เท่านั้น ไม่อยู่ในไฟล์ Export · ทุกครั้งที่แก้ข้อมูลจะอัปโหลดทับไฟล์ใน Drive อัตโนมัติ และดึงข้อมูลล่าสุดทุกครั้งที่เปิด/กลับมาที่หน้านี้</div></div>
- <div class="card"><div class="ct">สำรองข้อมูล</div><div class="act"><button class="btn bp" onclick="doExport()">Export (ตั้งชื่อไฟล์ตามวันที่)</button><button class="btn" onclick="document.getElementById('imp').click()">Import</button></div>
- <div class="note">Export ล่าสุด: ${c.lastExport||'ยังไม่เคย'} · ทำเสร็จแล้วส่งไฟล์เข้าอีเมลตัวเอง · ข้อมูลอยู่ในเบราว์เซอร์เครื่องนี้เท่านั้น เปลี่ยนเครื่องต้อง Import</div>
- <div class="note" style="margin-top:.8rem">ใช้ออฟไลน์: เปิดหน้านี้ครั้งแรกตอนมีเน็ต แล้วเพิ่มไปยังหน้าจอโฮม (Share → Add to Home Screen) เปิดครั้งต่อไปไม่ต้องมีเน็ต</div>
- <button class="btn bd" style="margin-top:.8rem" onclick="if(confirm('ล้างข้อมูลทั้งหมดในเครื่องนี้?')){data=def();save();render()}">ล้างข้อมูลทั้งหมด</button></div>`;
- $('p-set').innerHTML=h}
 
 render();
 if(syncOn())pull(false);setInterval(autoPull,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)autoPull()});window.addEventListener('online',()=>{if(!syncOn())return;SY.dirty?push():autoPull()});
