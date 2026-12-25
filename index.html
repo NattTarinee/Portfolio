@@ -64,6 +64,11 @@ details summary{cursor:pointer;font-size:13px;color:var(--t2);margin-top:8px}
 .bar{height:10px;background:var(--b);border-radius:5px;overflow:hidden}
 .bar>div{height:100%;border-radius:5px}
 h2{font-size:17px;margin:.2rem 0 .6rem}
+.sec{border-radius:10px;padding:.7rem .9rem;margin-bottom:.9rem;font-size:14px}
+.sec b{display:block;font-size:17px;margin-bottom:2px}
+.s1{background:#eaf2fc;border-left:6px solid var(--ac)}.s1 b{color:var(--ac)}
+.s2{background:var(--yb);border-left:6px solid var(--o)}.s2 b{color:var(--o)}
+.card.c1{border-top:4px solid var(--ac)}.card.c2{border-top:4px solid var(--o)}
 </style>
 </head>
 <body>
@@ -263,7 +268,7 @@ function lSet(id,k,v){const e=data.ledger.find(x=>x.id===id);if(!e)return;e[k]=k
 function lDel(id){if(!confirm('ลบรายการนี้?'))return;data.ledger=data.ledger.filter(x=>x.id!==id);save();render()}
 function rPlan(){const c=C();
  const p=P(+c.baseYear,12);
- let h=`<div class="card"><h2>แผนรายเดือน (Fix / Variable)</h2><div class="hint">กรอกแผนครั้งเดียว ระบบถือว่าเป็นไปตามแผนทุกเดือน ไม่ต้องจดซ้ำ · Fix = จ่ายคงที่ (ผ่อนบ้าน ประกัน) · Variable = ตั้งงบให้ (ใช้ส่วนตัว เที่ยว) · โบนัสและก้อนพิเศษให้จดในรายการนอกแผนด้านล่าง</div>
+ let h=`<div class="sec s1"><b>① แผน (เกิดซ้ำอัตโนมัติ)</b>ตั้งครั้งเดียว ระบบถือว่าเกิดขึ้นจริงทุกเดือน ไม่ต้องจดซ้ำ เช่น เงินเดือน ผ่อนบ้าน ประกัน DCA</div><div class="card c1"><div class="hint">Fix = จ่ายคงที่ (ผ่อนบ้าน ประกัน) · Variable = ตั้งงบให้ (ใช้ส่วนตัว เที่ยว)</div>
  <div class="kg" style="margin-bottom:.4rem"><div class="kpi"><div class="kl">Fix / เดือน (ปี ${c.baseYear})</div><div class="kv">${fmt(p.fix/12)}</div></div><div class="kpi"><div class="kl">Variable / เดือน</div><div class="kv">${fmt(p.var/12)}</div></div><div class="kpi"><div class="kl">เงินออม / เดือน</div><div class="kv" style="color:var(--ac)">${fmt(p.sav/12)}</div></div><div class="kpi"><div class="kl">เหลือ / เดือน</div><div class="kv ${p.inc-p.fix-p.var-p.sav<0?'neg':'pos'}">${fmt((p.inc-p.fix-p.var-p.sav)/12)}</div></div></div>
  ${data.plan.map((l,i)=>lineCard(l,i)).join('')||'<div class="note">ยังไม่มีรายการแผน</div>'}
  <div class="fr" style="margin-top:.8rem"><button class="btn" onclick="newLine('income')">+ รายรับ</button><button class="btn" onclick="newLine('fix')">+ Fix</button><button class="btn" onclick="newLine('var')">+ Variable</button><button class="btn" onclick="newLine('saving')">+ ออม</button></div>
@@ -273,10 +278,10 @@ function rPlan(){const c=C();
  <tr><td>รายรับ</td>${yy.map(v=>`<td class="nm">${fmt(v.inc)}</td>`).join('')}</tr><tr><td>รายจ่าย</td>${yy.map(v=>`<td class="nm">${fmt(v.exp)}</td>`).join('')}</tr><tr><td>เงินออม</td>${yy.map(v=>`<td class="nm">${fmt(v.sav)}</td>`).join('')}</tr>
  <tr class="tot"><td>เหลือ</td>${yy.map(v=>{const n=v.inc-v.exp-v.sav;return `<td class="nm ${n<0?'neg':''}">${fmt(n)}</td>`}).join('')}</tr></tbody></table></div></div>`;
  const yl=yearList(),list=data.ledger.filter(e=>String(e.d).slice(0,4)===String(S.ly)&&(S.lt==='all'||e.type===S.lt)&&(!S.lq||(e.note||'').toLowerCase().includes(S.lq.toLowerCase()))).sort((a,b)=>a.d<b.d?1:-1);
- h+=`<div class="card"><h2>รายการนอกแผน</h2><div class="hint">จดเฉพาะที่ไม่อยู่ในแผน เช่น โบนัส เที่ยว ก้อนพิเศษ รายรับพิเศษ · เงินที่ให้แม่ยืม/รับคืนเลือกประเภท "ให้ยืม/รับคืน" (ไม่นับเป็นรายรับรายจ่าย)</div>
+ h+=`<div class="sec s2"><b>② นอกแผน (จดเองเมื่อเกิดขึ้นจริง)</b>ของที่ไม่ได้วางแผนไว้ หรือเกิดครั้งเดียว เช่น โบนัส ค่าเที่ยวพิเศษ ซ่อมรถ · ยืม/รับคืนจากแม่เลือกประเภท "ให้ยืม/รับคืน" (ไม่นับเป็นรายรับรายจ่าย)</div><div class="card c2"><div class="ct">+ จดรายการใหม่</div>
  <div class="fr">${F('วันที่',`<input type="date" id="xd" value="${today()}">`)}${F('ประเภท',`<select id="xt" onchange="xType()">${Object.keys(TL).map(k=>`<option value="${k}" ${k==='expense'?'selected':''}>${TL[k]}</option>`).join('')}</select>`)}${F('หมวด',`<select id="xc">${catOpts('expense').map(c=>`<option>${esc(c)}</option>`).join('')}</select>`)}</div>
  <div class="fr" style="margin-top:6px">${F('จำนวน (บาท)','<input type="number" inputmode="decimal" id="xa" placeholder="0">')}${F('โน้ต (เป็นค่าอะไร)','<input id="xn" placeholder="เช่น โบนัส / ค่าเที่ยวญี่ปุ่น">',2)}<button class="btn bp" onclick="exAdd()">บันทึก</button></div>
- <div class="fr" style="margin-top:1rem">${F('ดูปี',sel(yl,S.ly,'S.ly=+this.value;render()'))}${F('ประเภท',sel([['all','ทั้งหมด']].concat(Object.keys(TL).map(k=>[k,TL[k]])),S.lt,'S.lt=this.value;render()'))}${F('ค้นหาโน้ต',`<input value="${esc(S.lq)}" onchange="S.lq=this.value;render()">`)}</div>
+ <div class="ct" style="margin-top:1.4rem">รายการที่จดไว้แล้ว</div><div class="fr">${F('ดูปี',sel(yl,S.ly,'S.ly=+this.value;render()'))}${F('ประเภท',sel([['all','ทั้งหมด']].concat(Object.keys(TL).map(k=>[k,TL[k]])),S.lt,'S.lt=this.value;render()'))}${F('ค้นหาโน้ต',`<input value="${esc(S.lq)}" onchange="S.lq=this.value;render()">`)}</div>
  ${list.map(e=>`<div class="it"><div class="fr"><span class="badge b-${e.type}">${TL[e.type]||e.type}</span><div class="fg" style="min-width:140px"><input type="date" value="${esc(e.d)}" onchange="lSet(${e.id},'d',this.value)"></div><div class="fg">${sel(catOpts(e.type).includes(e.cat)?catOpts(e.type):catOpts(e.type).concat([e.cat]),e.cat,`lSet(${e.id},'cat',this.value)`)}</div><div class="fg"><input type="number" step="any" value="${esc(e.amt)}" onchange="lSet(${e.id},'amt',this.value)"></div></div><div class="fr" style="margin-top:6px"><div class="fg" style="flex:4"><input value="${esc(e.note)}" placeholder="โน้ต" onchange="lSet(${e.id},'note',this.value)"></div><button class="bx" onclick="lDel(${e.id})">ลบ</button></div></div>`).join('')||'<div class="note" style="margin-top:.6rem">ไม่มีรายการ</div>'}</div>`;
  $('p-plan').innerHTML=h}
 
