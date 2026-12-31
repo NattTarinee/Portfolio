@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2a78d6">
+<link rel="manifest" href="manifest.webmanifest">
+<title>พอร์ตโฟลิโอ</title>
+<style>
+:root{--bg:#f6f6f3;--s:#fff;--b:#e4e3db;--bs:#c8c7bf;--t:#0b0b0b;--t2:#52514e;--t3:#7d7c77;--ac:#2a78d6;--g:#1baf7a;--o:#eb6834;--y:#d4a000;--r:#c83030;--rb:#fdf0f0;--gb:#f0faf5;--yb:#fdf8ec;--rad:12px}
+@media(prefers-color-scheme:dark){:root{--bg:#141413;--s:#1e1e1c;--b:#2c2c2a;--bs:#3d3d3a;--t:#f0f0ee;--t2:#b0afa8;--t3:#8a8984;--rb:#2a1a1a;--gb:#0e2018;--yb:#231d0a}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--t);font-size:16px;line-height:1.5}
+.app{max-width:760px;margin:0 auto;padding:1rem .9rem 5rem}
+.hdr{margin-bottom:.8rem;display:flex;align-items:flex-start;justify-content:space-between;gap:.6rem}
+.hdr h1{font-size:20px;font-weight:600}
+.sub{font-size:13px;color:var(--t3);margin-top:2px}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin-bottom:1rem;scrollbar-width:none;position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:5}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:9px 14px;font-size:15px;font-weight:500;color:var(--t2);background:var(--s);border:1px solid var(--b);border-radius:999px;cursor:pointer;white-space:nowrap;font-family:inherit}
+.tab.on{background:var(--t);color:var(--s);border-color:var(--t)}
+.pane{display:none}.pane.on{display:block}
+.card{background:var(--s);border:1px solid var(--b);border-radius:var(--rad);padding:1.1rem;margin-bottom:.9rem}
+.ct{font-size:13px;font-weight:600;color:var(--t2);margin-bottom:.7rem}
+.kg{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem;margin-bottom:.9rem}
+.kpi{background:var(--s);border:1px solid var(--b);border-radius:var(--rad);padding:.85rem}
+.kl{font-size:12px;color:var(--t3);margin-bottom:2px}
+.kv{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.2}
+.ks{font-size:12px;color:var(--t3);margin-top:2px}
+.pos{color:var(--g)}.neg{color:var(--r)}.yw{color:var(--y)}
+.sc{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;padding:6px 6px;font-size:12px;font-weight:600;color:var(--t3);border-bottom:1px solid var(--b);white-space:nowrap}
+.tbl td{padding:8px 6px;border-bottom:1px solid var(--b)}
+.tbl tr:last-child td{border-bottom:none}
+.nm{text-align:right!important;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl tr.tot td{font-weight:600;border-top:2px solid var(--bs)}
+.badge{display:inline-block;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:500;white-space:nowrap}
+.b-income{background:var(--gb);color:var(--g)}.b-expense{background:var(--rb);color:var(--r)}.b-saving{background:#eaf2fc;color:var(--ac)}.b-loan{background:var(--yb);color:var(--y)}
+.pb{height:8px;background:var(--b);border-radius:4px;overflow:hidden;margin:5px 0 2px}
+.pf{height:100%;border-radius:4px;background:var(--ac)}
+input,select,textarea{padding:9px 10px;border:1px solid var(--bs);border-radius:9px;background:var(--s);color:var(--t);font-size:16px;font-family:inherit;width:100%;min-width:0}
+input:focus,select:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px rgba(42,120,214,.13)}
+input[type=checkbox]{width:auto}
+input[type=range]{padding:0}
+.btn{padding:10px 15px;border:1px solid var(--bs);border-radius:10px;background:var(--s);color:var(--t);font-size:15px;font-family:inherit;cursor:pointer;font-weight:500;white-space:nowrap}
+.bp{background:var(--t);color:var(--s);border-color:var(--t)}
+.bd{border-color:var(--r);color:var(--r);background:transparent}
+.bx{padding:6px 10px;border:1px solid var(--b);border-radius:8px;background:transparent;color:var(--t3);cursor:pointer;font-size:13px;font-family:inherit}
+.fr{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}
+.fg{display:flex;flex-direction:column;gap:3px;flex:1;min-width:96px}
+.fg label{font-size:12px;font-weight:600;color:var(--t3)}
+.note{font-size:13px;color:var(--t3);margin-top:.5rem}
+.warn{background:var(--yb);border:1px solid var(--y);border-radius:var(--rad);padding:.7rem .9rem;margin-bottom:.9rem;font-size:14px}
+.row{display:flex;justify-content:space-between;gap:1rem;padding:7px 0;border-bottom:1px solid var(--b);font-size:15px}
+.row:last-child{border-bottom:none}
+.lg{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--t2);margin-top:6px}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+canvas{width:100%;height:230px;display:block}
+.it{border-top:1px solid var(--b);padding:.8rem 0}
+.it:first-of-type{border-top:none}
+details summary{cursor:pointer;font-size:13px;color:var(--t2);margin-top:8px}
+.hint{background:var(--bg);border:1px dashed var(--bs);border-radius:9px;padding:.6rem .8rem;font-size:13.5px;color:var(--t2);margin-bottom:.8rem}
+.bar{height:10px;background:var(--b);border-radius:5px;overflow:hidden}
+.bar>div{height:100%;border-radius:5px}
+h2{font-size:17px;margin:.2rem 0 .6rem}
+.sec{border-radius:10px;padding:.7rem .9rem;margin-bottom:.9rem;font-size:14px}
+.sec b{display:block;font-size:17px;margin-bottom:2px}
+.s1{background:#eaf2fc;border-left:6px solid var(--ac)}.s1 b{color:var(--ac)}
+.s2{background:var(--yb);border-left:6px solid var(--o)}.s2 b{color:var(--o)}
+.card.c1{border-top:4px solid var(--ac)}.card.c2{border-top:4px solid var(--o)}
+:root{--cg:#1baf7a;--co:#eb6834;--cb:#2a78d6}
+.big{font-size:32px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:.8rem;padding-top:.8rem;border-top:1px solid var(--b);font-variant-numeric:tabular-nums}
+.mut{color:var(--t3);font-size:13px;font-weight:400}.tag{background:var(--bg);border-radius:6px;padding:2px 8px;font-size:12px;font-weight:500;margin-left:4px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-bottom:.4rem}.hd h2{margin:0}
+.slim{padding:.8rem 1.1rem}.slim summary{margin:0;font-size:15px;color:var(--t)}
+.sm{padding:8px 13px;font-size:14px}.sm3 td{font-size:16px}
+.yb{display:flex;gap:2px;overflow-x:auto;position:relative}
+.yc{flex:1;min-width:46px;border:0;background:transparent;border-radius:9px;padding:6px 3px;font:inherit;font-size:13px;color:var(--t2);cursor:pointer}
+.yc.on{background:var(--bg);color:var(--t);font-weight:700}.yc.fu i{opacity:.45}
+.bz{display:flex;align-items:flex-end;justify-content:center;gap:2px;height:130px;border-bottom:1px solid var(--bs);margin-bottom:4px}.bz i{width:10px;border-radius:3px 3px 0 0;display:block}
+.yd{margin-top:.9rem;padding-top:.8rem;border-top:1px solid var(--b)}
+.rr{display:grid;grid-template-columns:44px 1fr 66px;gap:8px;align-items:center;padding:5px 0}.rt{position:relative;height:18px;font-size:13px}.rt i{position:absolute;top:2px;height:14px;border-radius:3px;min-width:2px}
+.li{border-top:1px solid var(--b)}.li.off{opacity:.5}.li.on{background:var(--bg);margin:0 -.6rem;padding:0 .6rem;border-radius:9px}
+.lr{display:flex;width:100%;align-items:center;gap:8px;border:0;background:transparent;color:var(--t);font:inherit;text-align:left;padding:10px 0;cursor:pointer}.lr>span{flex:1;min-width:0;overflow-wrap:anywhere}
+.lr small,.qn small,.qr small{display:block;font-size:12.5px;color:var(--t3);font-weight:400}.lr em,.qn em{font-style:normal;color:var(--t3)}
+.ed{padding:.2rem 0 .8rem}.ed .fr+.fr{margin-top:6px}
+.add{border:0;background:transparent;color:var(--ac);font:inherit;font-size:15px;font-weight:600;padding:10px 0 0;cursor:pointer}
+.qr{display:flex;align-items:center;gap:10px;padding:7px 0}.qr>span,.qn{flex:1;min-width:0;text-align:left}.qr input{width:132px;flex:none;text-align:right;font-variant-numeric:tabular-nums}
+.qn{border:0;background:transparent;color:var(--t);font:inherit;padding:4px 0;cursor:pointer}
+.mb{display:flex;gap:6px;margin-bottom:.7rem}.mb .btn{padding:9px 14px}
+.gt{font-size:13px;font-weight:600;color:var(--t2);padding:.8rem 0 .3rem}
+.cb{display:flex;gap:7px;align-items:center;font-size:14px;margin-top:8px}.pl{margin:0!important;font-size:16px!important;font-weight:600;color:var(--ac)!important}
+.hs{display:inline-flex;width:calc(100% - 20px);justify-content:space-between;align-items:center;font-size:16px;vertical-align:middle}
+.st{display:flex;align-items:center;gap:8px;padding:7px 0}.st>span{flex:1}.st b{min-width:62px;text-align:center}.st .btn{width:44px;height:42px;font-size:18px;padding:0}
+.tk{display:flex;align-items:center}.tk .lr{min-width:0}.ck{border:0;background:transparent;padding:9px 11px 9px 0;cursor:pointer}.ck i{display:flex;width:26px;height:26px;border:2px solid var(--bs);border-radius:8px;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:16px;color:#fff}.ck.y i{background:#12805a;border-color:#12805a}.dn .lr>span,.dn .lr>b{color:var(--t3)}
+.td{display:flex;width:100%;align-items:center;text-align:left;font:inherit;color:var(--t);cursor:pointer}.td span{flex:1}.td small{display:block;color:var(--t3);font-size:13px}.td em{font-style:normal;color:var(--t3)}
+.bdg{display:inline-block;min-width:20px;padding:0 6px;margin-left:5px;border-radius:10px;background:#c83030;color:#fff;font-size:12px;line-height:20px;text-align:center}
+.qk{display:flex;flex-wrap:wrap;gap:6px;margin-top:.8rem}
+body.locked .app,body.cover .app{display:none}#lock{display:none}body.locked #lock{display:block}
+.lk{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;padding:1.5rem;text-align:center}.lk h1{font-size:22px}
+.dots{display:flex;gap:16px;margin:.6rem 0 0}.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--bs)}.dots i.on{background:var(--ac);border-color:var(--ac)}
+.pm{min-height:1.5em;font-size:14px;color:var(--r)}.pad{display:grid;grid-template-columns:repeat(3,76px);gap:12px}.pad button{height:76px;border-radius:50%;border:1px solid var(--b);background:var(--s);color:var(--t);font:inherit;font-size:26px;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}.pad button:active{background:var(--b)}
+.lnk{border:0;background:transparent;color:var(--t2);font:inherit;font-size:15px;padding:12px;margin-top:.4rem;cursor:pointer;text-decoration:underline}
+.suf{width:100%;max-width:320px;display:grid;gap:.8rem;text-align:left;margin-top:.8rem}.suf .btn{width:100%}.su .note{max-width:320px}
+</style>
+</head>
+<body class="locked">
+<div id="lock"></div>
+<div class="app">
+  <div class="hdr"><div><h1 id="pname">พอร์ตโฟลิโอ</h1><div class="sub" id="sub"></div></div></div>
+  <div id="bk"></div>
+  <div class="tabs" id="tabs"></div>
+  <div class="pane" id="p-home"></div>
+  <div class="pane" id="p-plan"></div>
+  <div class="pane" id="p-act"></div>
+  <div class="pane" id="p-qtr"></div>
+  <div class="pane" id="p-ret"></div>
+  <div class="pane" id="p-set"></div>
+  <input type="file" id="imp" accept=".json" style="display:none" onchange="doImport(this)">
+</div>
+<script>
+'use strict';
+const KEY='nat_v4';
+const TL={income:'รายรับ',expense:'รายจ่าย',saving:'เงินออม/ลงทุน',loan:'ให้ยืม/รับคืน'};
+const DEFCATS={income:['เงินเดือน','โบนัส','คืนภาษี','ปันผล/ดอกเบี้ย','อื่นๆ'],expense:['บ้าน/คอนโด','บัตรเครดิต','ค่ากิน','ประกัน','Subscription','เที่ยว/ตามใจ','ก้อนพิเศษ','อื่นๆ'],saving:['เงินฉุกเฉิน','ลงทุน DCA','กองทุนเที่ยว','อื่นๆ'],loan:['ให้ยืม','รับคืน']};
+const MN=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const INVT=['Core Growth','Satellite','Alternative'];
+const PAL=['#2a78d6','#1baf7a','#d4a000','#eb6834','#8a5fd0'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>(Math.round(+n||0)).toLocaleString('en-US');
+const sum=(a,f)=>a.reduce((s,x)=>s+(+(f?f(x):x)||0),0);
+function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+const clone=o=>JSON.parse(JSON.stringify(o));
+const CY=new Date().getFullYear();
+
+function def(){return{v:4,ts:0,
+ accts:[['บัญชีเงินเดือน'],['เงินฉุกเฉิน'],['เงินใช้จ่าย']].map(x=>({n:x[0],role:'',val:0,tgt:0,ret:0})),
+ inv:[{n:'แอปลงทุน 1',type:'',val:0}],
+ debt:[],
+ recv:[],yr:{},hide:{},alloc:null,
+ ledger:[],plan:[],snaps:[],goals:[],cats:clone(DEFCATS),
+ tgt:{'Core Growth':35,'Satellite':25,'Alternative':10,'Cash':30},
+ cfg:{name:'',birth:'1990-01-01',nowYear:CY,baseYear:CY+1,years:8,raise:4,infl:2,ret:5,retExp:20000,death:90,alloc:0,pvdBal:0,pvdYr:0,penAmt:0,penAge:55,lastExport:''}}}
+function migrate(o,d){
+ if(o.cash)d.accts=o.cash.map(x=>({n:x.name,role:'',val:+x.val||0,tgt:0,ret:0}));
+ if(o.inv)d.inv=o.inv.map(x=>({n:x.name,type:x.type||'Satellite',val:+x.val||0}));
+ if(o.debt)d.debt=o.debt.map(x=>({n:x.name,val:+x.val||0,pay:0}));
+ if(o.creditors)d.recv=o.creditors.map(x=>({n:x.name,val:+x.val||0,note:''}));
+ if(o.tgt)d.tgt=o.tgt;if(o.cfg&&o.cfg.birth)d.cfg.birth=o.cfg.birth;return d}
+function norm(o){const d=def();if(!o||o.v<4||!o.v)return migrate(o||{},d);
+ for(const k of Object.keys(d)){if(o[k]!==undefined&&k!=='cfg'&&k!=='cats')d[k]=o[k]}
+ d.cfg=Object.assign(d.cfg,o.cfg||{});d.cats=Object.assign(clone(DEFCATS),o.cats||{});if(!d.cats.income.includes('ปันผลพอร์ต'))d.cats.income=d.cats.income.concat(['ปันผลพอร์ต']);d.recv.forEach((r,i)=>{if(!r.id)r.id=1000+i;if(!r.plan)r.plan='none'});return d}
+function load(){try{let s=localStorage.getItem(KEY);if(s)return norm(JSON.parse(s));s=localStorage.getItem('nat_v3');if(s)return norm(JSON.parse(s))}catch(e){}return def()}
+let data=load();
+function saveRaw(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
+function save(){data.ts=Date.now();saveRaw();schedPush()}
+/* ---------- Google Drive sync (Apps Script) ---------- */
+const SK='nat_sync';
+let sync=(()=>{try{return JSON.parse(localStorage.getItem(SK))||{}}catch(e){return{}}})();
+const SY={st:'off',at:'',dirty:false,busy:false,t:null};
+const syncOn=()=>!!(sync.url&&sync.token);
+function subText(){const m={off:'',ok:' · ☁ ซิงก์แล้ว '+SY.at,busy:' · ☁ กำลังซิงก์…',err:' · ☁ ซิงก์ไม่สำเร็จ (จะลองใหม่)'};return (syncOn()?'ซิงก์กับ Google Drive · ':'ข้อมูลเก็บในเครื่องนี้ (ใช้ออฟไลน์ได้) · ')+today()+(syncOn()?m[SY.st]:'')}
+function setSt(s){SY.st=s;SY.at=new Date().toTimeString().slice(0,5);const e=$('sub');if(e)e.textContent=subText();const f=$('sy-st');if(f)f.textContent=syncOn()?(({ok:'เชื่อมต่อแล้ว · ซิงก์ล่าสุด '+SY.at,busy:'กำลังซิงก์…',err:'ซิงก์ไม่สำเร็จ ตรวจอินเทอร์เน็ตหรือการตั้งค่า',off:'ยังไม่ได้ซิงก์'})[s]):'ยังไม่ได้เชื่อมต่อ'}
+async function api(op,payload){const r=await fetch(sync.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({t:sync.token,op:op,data:payload})});const j=await r.json();if(j.error)throw new Error(j.error);return j}
+function schedPush(){if(!syncOn())return;SY.dirty=true;clearTimeout(SY.t);SY.t=setTimeout(push,800)}
+async function push(){if(!syncOn()||SY.busy)return;SY.busy=true;setSt('busy');
+ try{const ts=data.ts;await api('put',data);if(data.ts===ts)SY.dirty=false;SY.busy=false;setSt('ok');if(SY.dirty)schedPush()}catch(e){SY.busy=false;setSt('err')}}
+function applyRemote(r){data=norm(r);saveRaw();SY.dirty=false;setSt('ok');render()}
+async function pull(first){if(!syncOn()||SY.busy)return;if(SY.dirty&&!first){push();return}
+ SY.busy=true;setSt('busy');
+ try{const j=await api('get');const r=j.data;SY.busy=false;
+  if(!r||!r.v){SY.dirty=true;await push();return}
+  const rt=r.ts||0;
+  if(first&&data.ts>0&&rt&&data.ts!==rt){if(confirm('พบข้อมูลใน Google Drive แล้ว\nตกลง = ใช้ข้อมูลจาก Drive\nยกเลิก = อัปโหลดข้อมูลเครื่องนี้ทับ Drive')){applyRemote(r)}else{SY.dirty=true;await push()}return}
+  if(rt>data.ts)applyRemote(r);else if(data.ts>rt){SY.dirty=true;await push()}else setSt('ok')
+ }catch(e){SY.busy=false;setSt('err')}}
+async function connectSync(){const u=$('sy-u').value.trim(),t=$('sy-t').value.trim();if(!u||!t){alert('กรอก URL และรหัสลับ');return}
+ sync={url:u,token:t};try{localStorage.setItem(SK,JSON.stringify(sync))}catch(e){}
+ try{await api('get')}catch(e){setSt('err');alert('เชื่อมต่อไม่สำเร็จ ตรวจ URL รหัสลับ และการ Deploy ('+e.message+')');return}
+ await pull(true);render()}
+function disconnectSync(){if(!confirm('ยกเลิกการเชื่อมต่อ Drive บนเครื่องนี้? (ข้อมูลใน Drive ไม่หาย)'))return;sync={};try{localStorage.removeItem(SK)}catch(e){}SY.st='off';render()}
+function autoPull(){if(document.hidden||!syncOn())return;const a=document.activeElement;if(a&&['INPUT','SELECT','TEXTAREA'].includes(a.tagName))return;pull(false)}
+
+
+const C=()=>data.cfg;
+const S={ro:{},am:today().slice(0,7),det:false,tab:'home',year:CY,ly:CY,lq:'',lt:'all'};
+
+/* ---------- engine ---------- */
+function y0(l){return +l.y0||+C().baseYear}
+function active(l,y){const s=y0(l);if(l.freq==='once')return y===s;if(y<s)return false;if(l.end&&y>+l.end)return false;return true}
+function gOf(l){if(l.g!==''&&l.g!=null&&!isNaN(+l.g))return +l.g;return l.type==='income'?+C().raise:l.type==='expense'?+C().infl:0}
+function lineMonths(l,y){const o=new Array(12).fill(0);if(!active(l,y))return o;
+ const a=(+l.amt||0)*(l.freq==='once'?1:Math.pow(1+gOf(l)/100,y-y0(l)));
+ if(l.freq==='m'){for(let i=0;i<12;i++)o[i]=a}else{o[Math.min(11,Math.max(0,(+l.mon||1)-1))]=a}return o}
+const mg=(a,b)=>{const r=Object.assign({},a);Object.keys(b).forEach(k=>r[k]=(r[k]||0)+b[k]);return r};
+const pad2=n=>String(n).padStart(2,'0');
+function planIds(){const o={};data.plan.forEach(l=>o[l.id]=1);return o}
+function ovMap(){const o={};data.ledger.forEach(e=>{if(e.src==='plan')o[e.pid+'|'+e.ym]=e});return o}
+function isManual(e,ids){return !(e.src==='plan'&&ids[e.pid])}
+function P(y,mm,noOv){const r={inc:0,fix:0,var:0,sav:0,savRet:0,cat:{}},ov=noOv?null:ovMap();
+ data.plan.forEach(l=>{const m=lineMonths(l,y);for(let i=0;i<mm;i++){let v=m[i],cat=l.cat;
+  const e=ov&&ov[l.id+'|'+y+'-'+pad2(i+1)];if(e){v=+e.amt||0;cat=e.cat}
+  if(!v)continue;
+  if(l.type==='income')r.inc+=v;
+  else if(l.type==='expense'){if(l.kind==='var')r.var+=v;else r.fix+=v;r.cat[cat]=(r.cat[cat]||0)+v}
+  else if(l.type==='saving'){r.sav+=v;if(l.ret)r.savRet+=v}}});return r}
+function L(y,until){const r={inc:0,exp:0,sav:0,loanOut:0,loanBack:0,cat:{}},ids=planIds();
+ data.ledger.forEach(e=>{const d=String(e.d);if(d.slice(0,4)!==String(y)||(until&&d>until)||!isManual(e,ids))return;const a=+e.amt||0;
+  if(e.type==='income')r.inc+=a;else if(e.type==='expense'){r.exp+=a;r.cat[e.cat]=(r.cat[e.cat]||0)+a}
+  else if(e.type==='saving')r.sav+=a;else if(e.type==='loan'){if(e.cat==='รับคืน')r.loanBack+=a;else r.loanOut+=a}});return r}
+function Y(y){const p=P(y,12),l=L(y);return{inc:p.inc+l.inc,exp:p.fix+p.var+l.exp,sav:p.sav+l.sav,fix:p.fix,var:p.var,exc:l.exp,cat:mg(p.cat,l.cat),p,l}}
+function YTD(y){const mm=y<CY?12:y>CY?0:new Date().getMonth()+1;const p=P(y,mm),l=L(y,today());return{inc:p.inc+l.inc,exp:p.fix+p.var+l.exp,sav:p.sav+l.sav}}
+function flowsBetween(d1,d2){let inc=0,exp=0,inv=0,lo=0,lb=0;const ov=ovMap(),ids=planIds();
+ const s=new Date(d1.slice(0,7)+'-01');s.setMonth(s.getMonth()+1);
+ for(let dt=new Date(s);dt.getFullYear()<2100;dt.setMonth(dt.getMonth()+1)){
+  const y=dt.getFullYear(),mi=dt.getMonth(),ds=y+'-'+pad2(mi+1)+'-01';if(ds>d2)break;
+  data.plan.forEach(l=>{let v=lineMonths(l,y)[mi];const e=ov[l.id+'|'+y+'-'+pad2(mi+1)];if(!e||!e.ok)return;v=+e.amt||0;if(!v)return;
+   if(l.type==='income')inc+=v;else if(l.type==='expense')exp+=v;else if(l.type==='saving'&&l.cat==='ลงทุน DCA')inv+=v})}
+ data.ledger.forEach(e=>{if(e.d>d1&&e.d<=d2&&isManual(e,ids)){const a=+e.amt||0;
+  if(e.type==='income')inc+=a;else if(e.type==='expense')exp+=a;else if(e.type==='saving'&&e.cat==='ลงทุน DCA')inv+=a;
+  else if(e.type==='loan'){if(e.cat==='รับคืน')lb+=a;else lo+=a}}});
+ return{inc,exp,inv,lo,lb,net:inc-exp-inv-lo+lb}}
+/* ดึงแผนลงรายเดือนล่วงหน้าถึงเดือนถัดไป (และเดือนที่เปิดดู) ข้อมูลนี้สร้างซ้ำได้ จึงไม่ขยับเวลาแก้ไข ไม่ให้เครื่องที่ข้อมูลเก่าไปทับ Drive */
+const nextYm=ym=>{let y=+ym.slice(0,4),m=+ym.slice(5,7)+1;if(m>12){m=1;y++}return y+'-'+pad2(m)};
+function ensureActuals(){let ch=false;const pl={};data.plan.forEach(l=>pl[l.id]=l);const cur=today().slice(0,7),lim=nextYm(cur),pv=(l,ym)=>lineMonths(l,+ym.slice(0,4))[+ym.slice(5,7)-1];
+ const n0=data.ledger.length;data.ledger=data.ledger.filter(e=>!(e.src==='plan'&&!e.ok&&!e.ed&&(!pl[e.pid]||!(pv(pl[e.pid],e.ym)>0))));if(data.ledger.length!==n0)ch=true;
+ data.ledger.forEach(e=>{if(e.src!=='plan'||e.ok||e.ed)return;const l=pl[e.pid];if(!l)return;const v=pv(l,e.ym);if(+e.amt!==v||e.cat!==l.cat||e.note!==l.name||e.type!==l.type){e.amt=v;e.cat=l.cat;e.note=l.name;e.type=l.type;e.kind=l.kind||'';ch=true}});
+ const ov=ovMap(),ms=[];for(let q=(+cur.slice(0,4)-1)+'-01';q<=lim;q=nextYm(q))ms.push(q);if(S.tab==='act'&&S.am>lim)ms.push(S.am);
+ ms.forEach(ym=>data.plan.forEach(l=>{if(ov[l.id+'|'+ym])return;const v=pv(l,ym);if(v>0){data.ledger.push({id:Date.now()+Math.random(),d:ym+'-01',type:l.type,kind:l.kind||'',cat:l.cat,amt:v,note:l.name,src:'plan',pid:l.id,ym,ok:false,ed:false});ch=true}}));
+ if(ch)saveRaw();return ch}
+function todoLeft(){const c=today().slice(0,7);return data.ledger.filter(e=>e.src==='plan'&&!e.ok&&e.ym<=c)}
+function addM(ds,k){const p=ds.split('-').map(Number),t=new Date(p[0],p[1]-1+k,1),dm=new Date(t.getFullYear(),t.getMonth()+1,0).getDate();return t.getFullYear()+'-'+pad2(t.getMonth()+1)+'-'+pad2(Math.min(p[2]||1,dm))}
+function dayDiff(a,b){return Math.round((new Date(a)-new Date(b))/864e5)}
+function recvPaid(r){return sum(data.ledger.filter(e=>e.type==='loan'&&e.cat==='รับคืน'&&e.rid===r.id&&(!r.from||e.d>=r.from)),e=>e.amt)}
+function recvStatus(r){const base=+r.base||0,paid=recvPaid(r),t=today();
+ if(r.plan==='none'||!base)return null;
+ if(paid>=base)return{text:'คืนครบตามแผนแล้ว',cls:'pos',lvl:0};
+ if(r.plan==='lump'){if(!r.due)return null;const d=dayDiff(r.due,t),left=base-paid;
+  if(d<0)return{text:`เลยกำหนด ${-d} วัน (กำหนด ${r.due}) ยังค้าง ${fmt(left)}`,cls:'neg',lvl:2};
+  return{text:`คืนทีเดียว ${fmt(left)} ภายใน ${r.due} (อีก ${d} วัน)`,cls:d<=7?'yw':'',lvl:d<=7?1:0}}
+ const n=+r.ninst||0,inst=+r.inst||0;if(!n||!inst||!r.start)return null;
+ const dues=[];for(let k=0;k<n;k++)dues.push(addM(r.start,k));
+ const c=dues.filter(x=>x<=t).length,exp=Math.min(base,inst*c),od=exp-paid,j=Math.min(n-1,Math.floor(paid/inst));
+ if(od>0)return{text:`ค้างชำระ ${fmt(od)} · งวดที่ ${j+1}/${n} เลยกำหนด (${dues[j]}) · ต่องวด ${fmt(inst)}`,cls:'neg',lvl:2};
+ const nx=dues[Math.min(n-1,c)],d=dayDiff(nx,t);
+ return{text:`ตามกำหนด · งวดถัดไป ${Math.min(n,c+1)}/${n} วันที่ ${nx} (อีก ${d} วัน) · ${fmt(Math.min(inst,base-paid))}`,cls:d<=7?'yw':'pos',lvl:d<=7?1:0}}
+function recvAlerts(){return data.recv.map(r=>({r,s:recvStatus(r)})).filter(x=>x.s&&x.s.lvl>0).map(x=>`<div class="warn" style="${x.s.lvl===2?'border-color:var(--r);background:var(--rb)':''}"><b>${esc(x.r.n)}</b> · ${esc(x.s.text)}<div class="note" style="margin-top:2px"><a href="#" onclick="showTab('qtr');return false">ไปดู/แก้ที่ อัปเดตยอด</a></div></div>`).join('')}
+function rv(e,sg){if(!e.rid||e.type!=='loan')return;const r=data.recv.find(x=>x.id===e.rid);if(r)r.val=Math.max(0,(+r.val||0)+sg*(e.cat==='รับคืน'?-1:1)*(+e.amt||0))}
+function yeAlert(){if(!totals().inv)return '';const t=today(),m=t.slice(5),y=m>='12-31'?CY:m<='01-10'?CY-1:0;if(!y||data.yr[y]!==undefined||data.snaps.some(s=>s.d>=y+'-12-31'&&s.d<=(y+1)+'-01-10'))return '';return `<div class="warn">สิ้นปี ${y} แล้ว อัปเดตมูลค่าพอร์ตและกดบันทึก เพื่อใช้คำนวณผลตอบแทน <a href="#" onclick="showTab('qtr');return false">ไปอัปเดต</a></div>`}
+function alAlert(){if(!totals().inv)return '';const n=allocDue();return n&&S.tab!=='qtr'?`<div class="warn">ถึงรอบใส่สัดส่วนพอร์ต ${n} แล้ว <a href="#" onclick="S.ro.al=true;showTab('qtr');return false">ไปใส่</a></div>`:''}
+const totals=()=>({cash:sum(data.accts,x=>x.val),inv:sum(data.inv,x=>x.val),debt:sum(data.debt,x=>x.val),recv:sum(data.recv,x=>x.val)});
+
+/* ---------- retirement ---------- */
+function retCalc(o){o=o||{};const c=C(),by=new Date(c.birth).getFullYear(),r=(+c.ret+(o.dr||0))/100,i=c.infl/100,rs=+c.raise/100;
+ let Pf=sum(data.inv,x=>x.val)+sum(data.accts.filter(a=>a.ret),a=>a.val),Pv=+c.pvdBal||0;const rows=[];
+ for(let y=+c.baseYear;y<=by+(+c.death);y++){
+  const yr=Y(y),surplus=Math.max(0,yr.inc-yr.exp-yr.sav);
+  const S2=yr.p.savRet+(+c.alloc||0)/100*surplus+(o.extra||0)*12;
+  Pf=Pf*(1+r)+S2;Pv=Pv*(1+r)+(+c.pvdYr||0)*Math.pow(1+rs,y-c.baseYear);
+  const age=y-by,n=c.death-age,E0=c.retExp*12*Math.pow(1+i,y-c.nowYear);let fire=0;
+  for(let k=0;k<n;k++){const pen=(age+k>=c.penAge)?(+c.penAmt||0)*12:0;fire+=Math.max(0,E0*Math.pow(1+i,k)-pen)/Math.pow(1+r,k)}
+  rows.push({y,age,P:Pf+Pv,Pf,Pv,fire,S:S2})}
+ return{rows,first:rows.find(x=>x.P>=x.fire)}}
+
+/* ---------- helpers ---------- */
+const TABS=[['home','ภาพรวม'],['plan','แผน'],['act','รับ-จ่ายจริง'],['qtr','อัปเดตยอด'],['ret','เกษียณ'],['set','ตั้งค่า']];
+function showTab(t){S.tab=t;render();window.scrollTo(0,0)}
+function render(){setName();
+ ensureActuals();
+ $('tabs').innerHTML=TABS.map(t=>`<button class="tab ${S.tab===t[0]?'on':''}" onclick="showTab('${t[0]}')">${t[1]}${t[0]==='act'&&todoLeft().length?`<span class="bdg">${todoLeft().length}</span>`:''}</button>`).join('');
+ TABS.forEach(t=>$('p-'+t[0]).classList.toggle('on',S.tab===t[0]));
+ $('sub').textContent=subText();
+ const le=data.cfg.lastExport,days=le?Math.floor((Date.now()-new Date(le).getTime())/864e5):null;
+ $('bk').innerHTML=stAlert()+recvAlerts()+yeAlert()+alAlert()+((!syncOn()&&(days===null||days>30))?`<div class="warn">${days===null?'ยังไม่เคย':'ผ่านมา '+days+' วันแล้วตั้งแต่'} Export สำรองข้อมูล (แท็บตั้งค่า)</div>`:'');
+ ({home:rHome,plan:rPlan,act:rAct,qtr:rQtr,ret:rRet,set:rSet})[S.tab]()}
+const sel=(opts,cur,on,cls)=>`<select ${cls?`class="${cls}"`:''} onchange="${on}">${opts.map(o=>{const v=Array.isArray(o)?o[0]:o,l=Array.isArray(o)?o[1]:o;return `<option value="${esc(v)}" ${String(v)===String(cur)?'selected':''}>${esc(l)}</option>`}).join('')}</select>`;
+const F=(lab,inner,fl)=>`<div class="fg"${fl?` style="flex:${fl}"`:''}><label>${lab}</label>${inner}</div>`;
+const tinp=(arr,i,k)=>`<input value="${esc(data[arr][i][k])}" onchange="setv('${arr}',${i},'${k}',this.value,0)">`;
+const ninp=(arr,i,k,mode,ph)=>`<input type="number" inputmode="decimal" step="any" placeholder="${esc(ph||'')}" value="${esc(data[arr][i][k])}" onchange="setv('${arr}',${i},'${k}',this.value,${mode||1})">`;
+function setv(arr,i,k,v,mode){data[arr][i][k]=mode===0?v:(v===''?(mode===2?'':0):parseFloat(v));save();render()}
+function cfgSet(k,v,num){C()[k]=num?(parseFloat(v)||0):v;save();render()}
+function addRow(arr,o){data[arr].push(o);save();render()}
+function delRow(arr,i){if(confirm('ลบรายการนี้?')){data[arr].splice(i,1);save();render()}}
+const catOpts=t=>data.cats[t]||[];
+const diff=(a,p,good)=>{const d=a-p,g=good==='low'?-d:d;return `<span class="${g>0?'pos':g<0?'neg':''}">${d>0?'+':''}${fmt(d)}</span>`};
+function chk(c){return c?'checked':''}
+
+/* ---------- HOME ---------- */
+const DIVP='ปันผลพอร์ต',DIVC=[DIVP,'ปันผล/ดอกเบี้ย'],DCA='ลงทุน DCA';
+const WAIT='รอซื้อ';
+const sg=n=>(n>0?'+':'')+fmt(n),pc1=n=>(n>0?'+':'')+(n*100).toFixed(1)+'%';
+function divOf(y,cats){return sum(data.ledger.filter(e=>e.type==='income'&&cats.includes(e.cat)&&String(e.d).slice(0,4)===String(y)),e=>e.amt)}
+function YS(y){const r=Y(y);return{y,inc:r.inc,exp:r.exp,sav:r.sav,div:divOf(y,DIVC),left:r.inc-r.exp-r.sav,cat:r.cat}}
+/* มูลค่าพอร์ต ณ สิ้นปี: ค่าที่กรอกเอง > ยอดที่บันทึกใกล้ 31 ธ.ค. ที่สุด > ยอดปัจจุบัน (ปีที่ยังไม่จบ) */
+function yearEnd(y){const m=data.yr[y];if(m!==undefined&&m!=='')return{v:+m,src:'กรอกเอง'};
+ if(y===CY)return{v:totals().inv,src:'ยอดตอนนี้',now:true};
+ const t=y+'-12-31',c=data.snaps.filter(s=>s.d>=y+'-01-01'&&s.d<=(y+1)+'-01-10').sort((a,b)=>Math.abs(dayDiff(a.d,t))-Math.abs(dayDiff(b.d,t)))[0];
+ return c?{v:+c.inv,src:'ยอด '+c.d}:null}
+/* ผลตอบแทนถ่วงน้ำหนักตามเวลาที่เติมเงิน (Modified Dietz) รวมปันผล */
+function yRet(y){const a=yearEnd(y-1),b=yearEnd(y);const s=y+'-01-01',e=y===CY&&!(data.yr[y]!==undefined&&data.yr[y]!=='')?today():y+'-12-31',n=Math.max(1,dayDiff(e,s)+1);
+ let c=0,w=0;data.ledger.forEach(x=>{if(x.type!=='saving'||x.cat!==DCA||(x.src==='plan'&&!x.ok)||x.d<s||x.d>e)return;const v=+x.amt||0;c+=v;w+=v*Math.max(0,dayDiff(e,x.d))/n});
+ const div=divOf(y,[DIVP]);if(!a||!b)return{y,a,b,c,div,r:null};
+ const g=b.v-a.v-c+div,base=a.v+w;return{y,a,b,c,div,g,r:base>0?g/base:null}}
+function setYr(y,v){if(v==='')delete data.yr[y];else data.yr[y]=parseFloat(v)||0;save();render()}
+function checks(){const o=[],add=(k,t,b,f)=>{if(!data.hide[k])o.push({k,t,b,f})};
+ const ts=sum(Object.keys(data.tgt),k=>data.tgt[k]);if(Math.round(ts)!==100)add('tgt'+ts,`สัดส่วนพอร์ตเป้าหมายรวมได้ ${ts}% ควรเป็น 100%`,'ไปแก้',()=>showTab('set'));
+ const mom=/แม่|mom/i,ma=data.accts.filter(a=>a.ret&&mom.test(a.n)),mp=data.plan.filter(l=>l.type==='saving'&&l.ret&&mom.test(l.name));
+ if(ma.length+mp.length)add('mom','เงินที่เตรียมไว้ให้แม่ถูกนับเป็นเงินเกษียณของตัวเอง ทำให้อายุเกษียณดูเร็วเกินจริง','ไม่นับ',()=>{ma.forEach(a=>a.ret=0);mp.forEach(l=>l.ret=0)});
+ const fd=data.plan.filter(l=>l.type==='expense'&&l.cat==='ค่ากิน'&&l.kind!=='var'),sb=data.plan.filter(l=>l.type==='expense'&&/subscription/i.test(l.name)&&l.kind==='var');
+ if(fd.length+sb.length)add('kind','ค่ากินควรเป็น Variable และ Subscription ควรเป็น Fix','สลับให้',()=>{fd.forEach(l=>l.kind='var');sb.forEach(l=>l.kind='fix')});
+ data.ledger.filter(e=>e.type==='saving'&&/ปันผล/.test(e.note||'')&&!data.ledger.some(x=>x.type==='income'&&x.cat===DIVP&&x.d===e.d&&+x.amt===+e.amt)).forEach(e=>add('d'+e.id,`ปันผล ${fmt(e.amt)} (${e.d}) จดเป็นเงินออมแล้ว แต่ยังไม่ได้จดเป็นรายรับ`,'เพิ่มรายรับ',()=>data.ledger.push({id:Date.now()+Math.random(),d:e.d,type:'income',cat:DIVP,amt:+e.amt,note:e.note})));
+ return o}
+function doFix(k){const c=checks().find(x=>x.k===k);if(c){c.f();if(c.b!=='ไปแก้'){save();render()}}}
+function hideFix(k){data.hide[k]=1;save();render()}
+function homeYears(){const a=yearList().map(Number),f=Math.min(a[0],CY);const r=[];for(let y=f;y<=CY+5;y++)r.push(y);return r}
+function legend(l){return `<div class="lg">${l.map(x=>`<span><i style="background:${x[0]}"></i>${x[1]}</span>`).join('')}</div>`}
+function rHome(){
+ const T=totals(),nw=T.cash+T.inv+T.recv-T.debt,ys=homeYears();if(!ys.includes(+S.year))S.year=CY;
+ const all=ys.map(YS),y=+S.year,c=all.find(x=>x.y===y),mx=Math.max(1,...all.map(x=>Math.max(x.inc,x.exp,x.sav))),ck=checks();
+ let h=`<div class="card"><div class="kl">ความมั่งคั่งสุทธิวันนี้</div><div class="big ${nw<0?'neg':''}">${fmt(nw)}</div>
+ <div class="tri"><div><div class="kl">พอร์ตลงทุน</div><b>${fmt(T.inv)}</b></div><div><div class="kl">เงินสด</div><b>${fmt(T.cash)}</b></div><div><div class="kl">หนี้</div><b>${fmt(T.debt)}</b></div></div></div>`;
+ const tl=todoLeft();if(tl.length)h+=`<button class="card slim td" onclick="S.am='${tl.map(e=>e.ym).sort()[0]}';showTab('act')"><span>☐ เหลือ <b>${tl.length} รายการ</b> ที่ยังไม่ได้ติ๊ก<small>${tl.slice(0,3).map(e=>esc(e.note||e.cat)).join(', ')}${tl.length>3?' …':''}</small></span><em>›</em></button>`;
+ if(ck.length)h+=`<details class="card slim" ${S.ro.ck?'open':''} ontoggle="S.ro.ck=this.open"><summary><b class="yw">●</b> มี ${ck.length} จุดที่ควรตรวจ</summary>${ck.map(x=>`<div class="it"><div style="font-size:15px">${esc(x.t)}</div><div class="fr" style="margin-top:6px"><button class="btn sm bp" onclick="doFix('${x.k}')">${x.b}</button><button class="btn sm" onclick="hideFix('${x.k}')">ตั้งใจแบบนี้</button></div></div>`).join('')}</details>`;
+ h+=`<div class="card"><h2>รับ จ่าย ออม รายปี</h2>
+ <div class="yb" role="group" aria-label="เลือกปี">${all.map(x=>`<button class="yc ${x.y===y?'on':''} ${x.y>CY?'fu':''}" onclick="S.year=${x.y};render()" aria-label="ปี ${x.y} รับ ${fmt(x.inc)} จ่าย ${fmt(x.exp)} ออม ${fmt(x.sav)}"><span class="bz">${[['inc','--cg'],['exp','--co'],['sav','--cb']].map(k=>`<i style="height:${Math.max(0,x[k[0]])/mx*100}%;background:var(${k[1]})"></i>`).join('')}</span><span>${x.y}</span></button>`).join('')}</div>
+ ${legend([['var(--cg)','รายรับ'],['var(--co)','รายจ่าย'],['var(--cb)','เงินออม']])}
+ <div class="yd"><div class="ct" style="margin:0 0 .2rem">ปี ${y} <span class="tag">${y>CY?'คาดตามแผน':y===CY?'คาดถึงสิ้นปี':'จริง'}</span></div>
+ ${[['รายรับทั้งปี',c.inc],['รายจ่ายทั้งปี',c.exp],['เงินออมทั้งปี',c.sav]].map(r=>`<div class="row"><span>${r[0]}</span><b class="nm">${fmt(r[1])}</b></div>`).join('')}
+ <div class="row"><span>ปันผลและดอกเบี้ย <span class="mut">(รวมในรายรับแล้ว)</span></span><b class="nm">${y>CY?'–':fmt(c.div)}</b></div>
+ <div class="row"><span>เหลือหลังออม</span><b class="nm ${c.left<0?'neg':'pos'}">${sg(c.left)}</b></div></div>
+ <div class="note">แตะแท่งเพื่อเลือกปี · แท่งจางคือปีที่ยังมาไม่ถึง และยังไม่รวมโบนัส</div></div>`;
+ const ry=[];for(let q=ys[0];q<=CY;q++)ry.push(yRet(q));const rm=Math.max(.05,...ry.map(r=>Math.abs(r.r||0))),neg=ry.some(r=>r.r<0),miss=ry.find(r=>!r.a);
+ h+=`<div class="card"><h2>ผลตอบแทนพอร์ตรายปี</h2>${ry.slice().reverse().map(r=>`<div class="rr"><span>${r.y}</span><span class="rt">${r.r===null?'<span class="mut">ยังคำนวณไม่ได้</span>':`<i style="width:${Math.abs(r.r)/rm*(neg?50:100)}%;${neg?(r.r<0?'right:50%':'left:50%'):'left:0'};background:var(${r.r<0?'--r':'--cb'})"></i>`}</span><b class="nm">${r.r===null?'–':pc1(r.r)}</b></div>${r.r===null?'':`<div class="note" style="margin:0 0 .5rem">${fmt(r.a.v)} → ${fmt(r.b.v)}${r.b.now?' (ถึงวันนี้)':''} · เติมเงิน ${fmt(r.c)} · ปันผล ${fmt(r.div)} · กำไรรวม ${sg(r.g)}</div>`}`).join('')}
+ ${miss?`<div class="hint" style="margin-top:.6rem">ใส่มูลค่าพอร์ต ณ 31 ธ.ค. ${miss.y-1} เพื่อเริ่มคำนวณปี ${miss.y}<div class="fr" style="margin-top:6px"><input id="ye0" type="number" inputmode="decimal" placeholder="บาท" style="flex:1"><button class="btn bp" onclick="$('ye0').value!==''&&setYr(${miss.y-1},$('ye0').value)">บันทึก</button></div></div>`:''}
+ <details ${S.ro.ye?'open':''} ontoggle="S.ro.ye=this.open"><summary>ดูหรือแก้มูลค่าพอร์ตสิ้นปี</summary>${ry.map(r=>r.y-1).concat([CY]).map(q=>{const e=yearEnd(q),m=data.yr[q];return `<div class="qr"><span>31 ธ.ค. ${q}<small>${e?e.src:'ยังไม่มีข้อมูล'}</small></span><input type="number" inputmode="decimal" value="${m===undefined?'':m}" placeholder="${e?fmt(e.v):'บาท'}" onchange="setYr(${q},this.value)"></div>`}).join('')}<div class="note">เว้นว่าง = ใช้ยอดที่บันทึกใกล้ 31 ธ.ค. ที่สุดให้เอง · สูตรหักเงินที่เติมระหว่างปีออก และรวมปันผลหมวด "${DIVP}"</div></details></div>`;
+ h+=`<button class="btn" style="width:100%" onclick="S.more=!S.more;render()">${S.more?'ซ่อนรายละเอียด ▴':'ดูเพิ่ม: หมวดรายจ่าย สัดส่วนพอร์ต ความมั่งคั่ง ▾'}</button>`;
+ if(S.more){const cats=Object.keys(c.cat).map(k=>[k,c.cat[k]]).sort((a,b)=>b[1]-a[1]);
+ h+=`<div class="card" style="margin-top:.9rem"><h2>รายจ่ายตามหมวด ปี ${y}</h2>${cats.map(k=>`<div style="margin-bottom:9px"><div style="display:flex;justify-content:space-between;font-size:15px"><span>${esc(k[0])}</span><span class="nm">${fmt(k[1])} · ${Math.round(k[1]/(c.exp||1)*100)}%</span></div><div class="bar"><div style="width:${k[1]/(c.exp||1)*100}%;background:var(--co)"></div></div></div>`).join('')||'<div class="note">ยังไม่มีข้อมูล</div>'}</div>
+ <div class="card"><h2>สัดส่วนพอร์ต</h2>${allocTbl()}</div>
+ <div class="card"><h2>ความมั่งคั่งสุทธิที่บันทึกไว้</h2>${data.snaps.length>1?'<canvas id="c-nw"></canvas>':''}${data.snaps.slice(-6).reverse().map(s=>`<div class="row"><span>${s.d}</span><b class="nm">${fmt(s.nw)}</b></div>`).join('')||'<div class="note">ยังไม่มีประวัติ</div>'}</div>`}
+ $('p-home').innerHTML=h;const yb=document.querySelector('.yc.on');if(yb&&yb.parentNode.scrollWidth>yb.parentNode.clientWidth)yb.parentNode.scrollLeft=yb.offsetLeft-yb.parentNode.clientWidth/2;
+ if($('c-nw'))chart($('c-nw'),data.snaps.map(x=>x.d.slice(2)),[{c:'#2a78d6',d:data.snaps.map(x=>x.nw)}])}
+/* สัดส่วนพอร์ต: กรอกเป็นบาทต่อกลุ่ม ปีละ 2 ครั้ง (มิ.ย./ธ.ค.) */
+const AG=[['Core Growth','Core Growth','Core Growth'],['Satellite','Satellite','Satellite'],['Alternative','Alternative','Alternative'],[WAIT,'เงินรอซื้อ','Cash']];
+function allocG(){return data.alloc&&data.alloc.g?data.alloc:{d:'',g:Object.fromEntries(AG.map(a=>[a[0],sum(data.inv.filter(x=>x.type===a[0]),x=>x.val)]))}}
+function allocDue(){const t=today(),m=t.slice(5);let s='',n='';if(m>='06-25'&&m<='07-10'){s=CY+'-06-25';n='มิ.ย.'}else if(m>='12-25'){s=CY+'-12-25';n='ธ.ค.'}else if(m<='01-10'){s=(CY-1)+'-12-25';n='ธ.ค.'}return s&&!(data.alloc&&data.alloc.d>=s)?n:''}
+function setAl(k,v){const g=Object.assign({},allocG().g);g[k]=parseFloat(v)||0;data.alloc={d:today(),g};save();if($('alsum'))$('alsum').innerHTML=alSum()}
+function alSum(){const t=sum(Object.values(allocG().g)),p=totals().inv,d=t-p;return `<div class="row"><span>รวม 4 กลุ่ม</span><b class="nm">${fmt(t)}</b></div>${Math.abs(d)<=Math.max(500,p*.01)?'<div class="note pos">✓ ตรงกับยอดพอร์ตลงทุน</div>':`<div class="note yw">ต่างจากยอดพอร์ต ${fmt(p)} อยู่ ${sg(d)}</div>`}`}
+function allocForm(){const a=allocG(),due=allocDue();return `<details class="card slim" ${S.ro.al===undefined?(due?'open':''):S.ro.al?'open':''} ontoggle="S.ro.al=this.open"><summary><b>สัดส่วนพอร์ต</b> <span class="mut">${due?`<span class="yw">ถึงรอบ ${due} แล้ว</span>`:a.d?'ล่าสุด '+a.d:'ยังไม่เคยใส่'}</span></summary><div class="note">ใส่มูลค่าตลาดเป็นบาท ปีละ 2 ครั้ง สิ้น มิ.ย. และ ธ.ค.</div>${AG.map(r=>`<div class="qr"><span>${r[1]}</span><input type="number" inputmode="decimal" step="any" aria-label="${r[1]}" value="${esc(a.g[r[0]]||0)}" onfocus="this.select()" onchange="setAl('${r[0]}',this.value)"></div>`).join('')}<div id="alsum">${alSum()}</div></details>`}
+function allocTbl(){const a=allocG(),tot=sum(Object.values(a.g)),ok=Math.round(sum(Object.keys(data.tgt),k=>data.tgt[k]))===100;
+ return `<table class="tbl"><thead><tr><th>กลุ่ม</th><th class="nm">จริง</th><th class="nm">เป้า</th><th class="nm">${ok?'ห่างจากเป้า':''}</th></tr></thead><tbody>${AG.map(r=>{const v=+a.g[r[0]]||0,g=+data.tgt[r[2]]||0;return `<tr><td>${r[1]}</td><td class="nm">${tot?Math.round(v/tot*100):0}%</td><td class="nm">${g}%</td><td class="nm">${ok?sg(v-tot*g/100):''}</td></tr>`}).join('')}</tbody></table><div class="note">${ok?'+ คือเกินเป้า, − คือยังขาด · ':'<span class="yw">เป้ารวมไม่ครบ 100% แก้ได้ที่แท็บตั้งค่า</span> · '}${a.d?'ข้อมูล '+a.d+' · ':''}คิดเฉพาะในพอร์ต ไม่รวมเงินสดในมือ</div>`}
+function yearList(){let a=+C().baseYear,b=a+(+C().years)-1;data.ledger.forEach(e=>{const y=+String(e.d).slice(0,4);if(y&&y<a)a=y});const r=[];for(let y=a;y<=Math.max(b,CY);y++)r.push(y);return r}
+
+/* ---------- PLAN ---------- */
+function kindOf(l){return l.type==='expense'?(l.kind==='var'?'var':'fix'):l.type}
+function setKind(i,v){const l=data.plan[i];const ot=l.type;if(v==='fix'||v==='var'){l.type='expense';l.kind=v}else{l.type=v;l.kind=''}if(l.type!==ot)l.cat=catOpts(l.type)[0]||'';if(l.type!=='saving')l.ret=0;save();render()}
+function newLine(k){const type=(k==='fix'||k==='var')?'expense':k,id=Date.now()+Math.random();data.plan.push({id,name:'',type,kind:type==='expense'?k:'',cat:catOpts(type)[0]||'',amt:0,freq:'m',mon:1,y0:S.py,end:'',g:'',ret:0});S.pe=id;save();render()}
+const catSel=(t,cur,on)=>{const c=catOpts(t);return sel(c.includes(cur)?c:c.concat([cur]),cur,on)};
+function planEdit(l,i){return `<div class="ed"><div class="fr">${F('ชื่อ',tinp('plan',i,'name'),2)}${F('จำนวน (บาท)',ninp('plan',i,'amt'))}</div>
+ <div class="fr">${F('ความถี่',sel([['m','ทุกเดือน'],['y','ปีละครั้ง'],['once','ครั้งเดียว']],l.freq,`setv('plan',${i},'freq',this.value,0)`))}${l.freq==='m'?'':F('เดือน',sel(MN.map((m,k)=>[k+1,m]),l.mon,`setv('plan',${i},'mon',this.value)`))}${F('หมวด',catSel(l.type,l.cat,`setv('plan',${i},'cat',this.value,0)`))}</div>
+ <details ${S.ro['p'+l.id]?'open':''} ontoggle="S.ro['p${l.id}']=this.open"><summary>ตั้งค่าเพิ่ม</summary><div class="fr" style="margin-top:6px">${F('ประเภท',sel([['income','รายรับ'],['fix','จ่าย Fix'],['var','จ่าย Variable'],['saving','ออม']],kindOf(l),`setKind(${i},this.value)`))}${F(l.freq==='once'?'ปี':'ตั้งแต่ปี',ninp('plan',i,'y0'))}${l.freq==='once'?'':F('ถึงปี (ว่าง=ตลอด)',ninp('plan',i,'end',2))+F('เพิ่มปีละ %',ninp('plan',i,'g',2,gOf(l)))}</div>${l.type==='saving'?`<label class="cb"><input type="checkbox" ${chk(l.ret)} onchange="setv('plan',${i},'ret',this.checked?1:0,1)">นับเป็นเงินเกษียณ</label>`:''}</details>
+ <div class="fr" style="margin-top:.7rem"><button class="btn sm bp" onclick="S.pe=0;render()">เสร็จ</button><button class="btn sm bd" onclick="delRow('plan',${i})">ลบ</button></div></div>`}
+function rPlan(){const c=C();if(!S.py)S.py=Math.max(CY,+c.baseYear);const y=+S.py,p=P(y,12,true),mo={income:0,fix:0,var:0,saving:0},yr={income:0,fix:0,var:0,saving:0};
+ const items=data.plan.map((l,i)=>{const m=lineMonths(l,y),k=kindOf(l),t=sum(m);yr[k]+=t;if(l.freq==='m')mo[k]+=m[0];return{l,i,k,t,m}});
+ const em=mo.fix+mo.var,ey=yr.fix+yr.var,lm=mo.income-em-mo.saving,ly=yr.income-ey-yr.saving,ys=[];for(let q=+c.baseYear;q<=Math.max(CY,+c.baseYear)+7;q++)ys.push(q);
+ let h=`<div class="card"><div class="hd"><h2>แผนปี ${y}</h2><div style="width:104px">${sel(ys,y,'S.py=+this.value;render()')}</div></div>
+ <table class="tbl sm3"><thead><tr><th></th><th class="nm">ต่อเดือน</th><th class="nm">ทั้งปี</th></tr></thead><tbody>
+ <tr><td>รายรับ</td><td class="nm">${fmt(mo.income)}</td><td class="nm">${fmt(yr.income)}</td></tr><tr><td><b>รายจ่าย</b></td><td class="nm"><b>${fmt(em)}</b></td><td class="nm"><b>${fmt(ey)}</b></td></tr><tr><td>เงินออม</td><td class="nm">${fmt(mo.saving)}</td><td class="nm">${fmt(yr.saving)}</td></tr>
+ <tr class="tot"><td>เหลือ</td><td class="nm ${lm<0?'neg':'pos'}">${fmt(lm)}</td><td class="nm ${ly<0?'neg':'pos'}">${fmt(ly)}</td></tr></tbody></table><div class="note">"ต่อเดือน" ไม่รวมก้อนที่จ่ายปีละครั้ง แต่ "ทั้งปี" รวมแล้ว</div></div>`;
+ [['fix','รายจ่ายประจำ (Fix)'],['var','รายจ่ายปรับได้ (Variable)'],['saving','เงินออม'],['income','รายรับ']].forEach(g=>{const a=items.filter(x=>x.k===g[0]);
+  h+=`<div class="card"><div class="hd"><h2>${g[1]}</h2><span class="mut">${fmt(yr[g[0]])} /ปี</span></div>${a.map(x=>{const l=x.l,on=S.pe===l.id,off=!active(l,y);return `<div class="li ${on?'on':''} ${off?'off':''}"><button class="lr" onclick="S.pe=${on?0:l.id};render()"><span>${esc(l.name||'(ยังไม่มีชื่อ)')}<small>${off?(y<y0(l)?'เริ่มปี '+y0(l):'ไม่มีในปีนี้'):l.freq==='m'?'ทุกเดือน':(l.freq==='y'?'ปีละครั้ง ':'ครั้งเดียว ')+MN[(+l.mon||1)-1]}</small></span><b class="nm">${fmt(off?l.amt:l.freq==='m'?x.m[0]:x.t)}</b><em>${on?'▴':'›'}</em></button>${on?planEdit(l,x.i):''}</div>`}).join('')||'<div class="note">ยังไม่มีรายการ</div>'}<button class="add" onclick="newLine('${g[0]}')">+ เพิ่ม</button></div>`});
+ const m12=MN.map((_,k)=>{const a=P(y,k+1,true),b=P(y,k,true);return{i:a.inc-b.inc,e:a.fix+a.var-b.fix-b.var,s:a.sav-b.sav}});
+ h+=`<details class="card slim" ${S.ro.pm?'open':''} ontoggle="S.ro.pm=this.open"><summary>แผนแยกทีละเดือน ปี ${y}</summary><table class="tbl"><thead><tr><th></th><th class="nm">รับ</th><th class="nm">จ่าย</th><th class="nm">ออม</th><th class="nm">เหลือ</th></tr></thead><tbody>${m12.map((v,k)=>`<tr><td>${MN[k]}</td><td class="nm">${fmt(v.i)}</td><td class="nm">${fmt(v.e)}</td><td class="nm">${fmt(v.s)}</td><td class="nm ${v.i-v.e-v.s<0?'neg':''}">${fmt(v.i-v.e-v.s)}</td></tr>`).join('')}</tbody></table></details>
+ <details class="card slim" ${S.ro.pg?'open':''} ontoggle="S.ro.pg=this.open"><summary>ตั้งค่าการเติบโต</summary><div class="fr" style="margin-top:.7rem">${F('รายรับเพิ่มปีละ %',`<input type="number" step="any" value="${c.raise}" onchange="cfgSet('raise',this.value,1)">`)}${F('รายจ่ายเพิ่มปีละ %',`<input type="number" step="any" value="${c.infl}" onchange="cfgSet('infl',this.value,1)">`)}</div></details>`;
+ $('p-plan').innerHTML=h}
+
+/* ---------- ACTUAL ---------- */
+function xType(){const t=$('xt').value;$('xrw').style.display=t==='loan'?'':'none';$('xc').innerHTML=catOpts(t).map(c=>`<option>${esc(c)}</option>`).join('');xCat()}
+function xCat(){$('xdv').style.display=$('xt').value==='income'&&$('xc').value===DIVP?'':'none'}
+const QK={div:['ได้ปันผล','income',DIVP,''],lend:['ให้ยืม','loan','ให้ยืม',''],back:['ได้เงินคืน','loan','รับคืน',''],food:['ค่ากินเหลือ','income','อื่นๆ','ค่ากินเหลือ'],bonus:['โบนัส','income','โบนัส','โบนัส']};
+function quick(k){const q=QK[k];S.xopen=true;render();$('xt').value=q[1];xType();if(![...$('xc').options].some(o=>o.value===q[2]))$('xc').add(new Option(q[2],q[2]));$('xc').value=q[2];xCat();$('xn').value=q[3];$('xa').focus()}
+function noDiv(ym){data.hide['dv'+ym]=1;save();render()}
+function divAsk(ym){if(ym<'2027-01'||ym>today().slice(0,7)||data.hide['dv'+ym]||data.ledger.some(e=>e.type==='income'&&e.cat===DIVP&&e.d.slice(0,7)===ym))return '';
+ return `<div class="card"><b>เดือนนี้ได้ปันผลไหม</b><div class="fr" style="margin-top:.6rem"><button class="btn sm bp" onclick="quick('div')">จดปันผล</button><button class="btn sm" onclick="noDiv('${ym}')">ไม่มี</button></div></div>`}
+function exAdd(){const d=$('xd').value||today(),t=$('xt').value,c=$('xc').value,a=parseFloat($('xa').value),n=$('xn').value.trim();
+ if(!(a>0||(a<0&&t==='saving'))){alert('กรอกจำนวนเงิน');return}
+ const ne={id:Date.now()+Math.random(),d,type:t,cat:c,amt:a,note:n};if(t==='loan'&&$('xr').value){ne.rid=+$('xr').value;rv(ne,1)}data.ledger.push(ne);
+ if(t==='income'&&c===DIVP&&$('xre').checked)data.ledger.push({id:Date.now()+Math.random(),d,type:'saving',cat:DCA,amt:a,note:(n||'ปันผล')+' (ลงทุนต่อ)'});
+ S.am=d.slice(0,7);S.xopen=false;save();render()}
+function lSet(id,k,v){const e=data.ledger.find(x=>x.id===id);if(!e)return;if(k==='d'&&!v)return;rv(e,-1);e[k]=k==='amt'?(parseFloat(v)||0):v;if(k==='amt'&&e.src==='plan')e.ed=true;if(k==='d')S.am=v.slice(0,7);rv(e,1);save();render()}
+function lOk(id){const e=data.ledger.find(x=>x.id===id);if(e){e.ok=!e.ok;save();render()}}
+function lOkAll(ym){data.ledger.forEach(e=>{if(e.src==='plan'&&e.ym===ym)e.ok=true});save();render()}
+function lDel(id){const e=data.ledger.find(x=>x.id===id);if(!e)return;
+ if(e.src==='plan'){if(!confirm('เดือนนี้ไม่มีรายการนี้จริง? (ตั้งเป็น 0 และตรวจสอบแล้ว)'))return;e.amt=0;e.ed=true;e.ok=true}
+ else{if(!confirm('ลบรายการนี้?'))return;rv(e,-1);data.ledger=data.ledger.filter(x=>x.id!==id)}save();render()}
+function monthSum(ym){const y=+ym.slice(0,4),mi=+ym.slice(5,7)-1,a=P(y,mi+1),b=P(y,mi),ids=planIds();
+ const r={inc:a.inc-b.inc,exp:(a.fix+a.var)-(b.fix+b.var),sav:a.sav-b.sav,loan:0};
+ data.ledger.forEach(e=>{if(String(e.d).slice(0,7)!==ym||!isManual(e,ids))return;const v=+e.amt||0;
+  if(e.type==='income')r.inc+=v;else if(e.type==='expense')r.exp+=v;else if(e.type==='saving')r.sav+=v;else r.loan+=(e.cat==='รับคืน'?v:-v)});return r}
+function shiftM(n){let y=+S.am.slice(0,4),m=+S.am.slice(5,7)-1+n;y+=Math.floor(m/12);m=(m%12+12)%12;S.am=y+'-'+pad2(m+1);S.le=0;render()}
+function todoCard(ym,ents){const a=ents.filter(e=>e.src==='plan'),n=a.length,d=a.filter(e=>e.ok).length,left=sum(a.filter(e=>!e.ok&&e.type!=='income'),e=>e.amt),late=todoLeft().filter(e=>e.ym<ym).sort((p,q)=>p.ym<q.ym?-1:1);
+ return `${n?`<div class="card"><div class="hd"><h2>${d===n?'✓ ทำครบแล้ว':`ทำแล้ว ${d} จาก ${n} รายการ`}</h2>${d<n?`<button class="btn sm" onclick="confirm('ติ๊กว่าทำแล้วทุกรายการของเดือนนี้?')&&lOkAll('${ym}')">ติ๊กทั้งหมด</button>`:''}</div><div class="bar"><div style="width:${d/n*100}%;background:var(--cg)"></div></div>${d<n?`<div class="note">เหลือต้องจ่ายและออมอีก ${fmt(left)} บาท</div>`:''}</div>`:''}${late.length?`<div class="warn">มีรายการค้างจากเดือนก่อน ${late.length} รายการ <a href="#" onclick="S.am='${late[0].ym}';render();return false">ไปดู ${MN[+late[0].ym.slice(5)-1]}</a></div>`:''}`}
+function rAct(){const ym=S.am,y=+ym.slice(0,4),mi=+ym.slice(5,7),cur=today().slice(0,7),ms=monthSum(ym),yr=[],cu={inc:0,exp:0,sav:0};
+ for(let m=1;m<=12;m++){const s=monthSum(y+'-'+pad2(m));yr.push(s);if(m<=mi){cu.inc+=s.inc;cu.exp+=s.exp;cu.sav+=s.sav}}
+ const lf=s=>s.inc-s.exp-s.sav,ents=data.ledger.filter(e=>String(e.d).slice(0,7)===ym),pend=ents.filter(e=>e.src==='plan'&&!e.ok).length,yl=[];for(let q=Math.min(+yearList()[0],CY)-3;q<=CY+1;q++)yl.push(q);if(!yl.includes(y))yl.push(y);
+ const R=(t,a,b,cl)=>`<tr class="${cl||''}"><td>${t}</td><td class="nm">${a}</td><td class="nm">${b}</td></tr>`,co=n=>`<span class="${n<0?'neg':'pos'}">${sg(n)}</span>`;
+ let h=`<div class="card"><div class="mb"><button class="btn" aria-label="เดือนก่อน" onclick="shiftM(-1)">‹</button>${sel(MN.map((m,k)=>[pad2(k+1),m]),ym.slice(5,7),`S.am=S.am.slice(0,5)+this.value;S.le=0;render()`)}${sel(yl,y,`S.am=this.value+S.am.slice(4);S.le=0;render()`)}<button class="btn" aria-label="เดือนถัดไป" onclick="shiftM(1)">›</button></div>
+ <table class="tbl sm3"><thead><tr><th></th><th class="nm">${MN[mi-1]}</th><th class="nm">สะสม ม.ค.–${MN[mi-1]}</th></tr></thead><tbody>${R('รายรับ',fmt(ms.inc),fmt(cu.inc))}${R('รายจ่าย',fmt(ms.exp),fmt(cu.exp))}${R('สุทธิ (รับ−จ่าย)',co(ms.inc-ms.exp),co(cu.inc-cu.exp),'tot')}${R('เงินออม',fmt(ms.sav),fmt(cu.sav))}${R('เหลือหลังออม',co(lf(ms)),co(lf(cu)),'tot')}</tbody></table>
+ ${ms.loan?`<div class="note">ให้ยืม/รับคืนเดือนนี้ ${sg(ms.loan)} (ไม่รวมในตาราง)</div>`:''}</div>
+ <div class="card"><details ${S.xopen?'open':''} ontoggle="S.xopen=this.open"><summary class="pl">+ เพิ่มรายการนอกแผน</summary><div class="qk">${Object.keys(QK).map(k=>`<button class="btn sm" onclick="quick('${k}')">${QK[k][0]}</button>`).join('')}</div>
+ <div class="fr" style="margin-top:.8rem">${F('ประเภท',`<select id="xt" onchange="xType()">${Object.keys(TL).map(k=>`<option value="${k}" ${k==='expense'?'selected':''}>${TL[k]}</option>`).join('')}</select>`)}${F('จำนวน (บาท)','<input type="number" step="any" id="xa" placeholder="0">')}</div>
+ <div class="fr" style="margin-top:6px">${F('หมวด',`<select id="xc" onchange="xCat()">${catOpts('expense').map(c=>`<option>${esc(c)}</option>`).join('')}</select>`)}${F('วันที่',`<input type="date" id="xd" value="${ym===cur?today():ym+'-01'}">`)}</div>
+ <div id="xrw" style="margin-top:6px;display:none">${F('ลูกหนี้ (ยอดค้างจะปรับให้เอง)',`<select id="xr"><option value="">ไม่ระบุ</option>${data.recv.map(r=>`<option value="${r.id}">${esc(r.n)}</option>`).join('')}</select>`)}</div>
+ <div id="xdv" style="display:none"><label class="cb"><input type="checkbox" id="xre" checked>ปันผลยังอยู่ในพอร์ตหรือเอาไปซื้อต่อ</label><div class="note" style="margin-top:4px">ติ๊กไว้: แอปจดรายรับและเงินออมให้ครบ 2 รายการ<br>เอาติ๊กออก: เมื่อโอนกลับเข้าธนาคาร หรือเอาไปใช้</div></div>
+ <div class="fr" style="margin-top:6px">${F('โน้ต','<input id="xn" placeholder="เป็นค่าอะไร">',2)}<button class="btn bp" onclick="exAdd()">บันทึก</button></div></details></div>
+ ${todoCard(ym,ents)}${divAsk(ym)}<div class="card">`;
+ const row=e=>{const on=S.le===e.id,pl=e.src==='plan';return `<div class="li ${on?'on':''} ${pl&&e.ok?'dn':''}"><div class="tk">${pl?`<button class="ck ${e.ok?'y':''}" role="checkbox" aria-checked="${!!e.ok}" aria-label="ทำแล้ว: ${esc(e.note||e.cat)}" onclick="lOk(${e.id})"><i>${e.ok?'✓':''}</i></button>`:''}<button class="lr" onclick="S.le=${on?0:e.id};render()"><span>${esc(e.note||e.cat)}<small>${TL[e.type]} · ${esc(e.cat)}${pl?(e.ok&&!+e.amt?' · เดือนนี้ไม่มี':e.ed?' · แก้จากแผน':''):' · '+(+e.d.slice(8))+' '+MN[mi-1]}</small></span><b class="nm">${fmt(e.amt)}</b><em>${on?'▴':'›'}</em></button></div>${on?`<div class="ed"><div class="fr">${F('จำนวน (บาท)',`<input type="number" step="any" value="${esc(e.amt)}" onchange="lSet(${e.id},'amt',this.value)">`)}${F('หมวด',catSel(e.type,e.cat,`lSet(${e.id},'cat',this.value)`))}</div><div class="fr">${F('โน้ต',`<input value="${esc(e.note)}" onchange="lSet(${e.id},'note',this.value)">`)}${pl?'':F('วันที่',`<input type="date" value="${esc(e.d)}" onchange="lSet(${e.id},'d',this.value)">`)}</div><div class="fr" style="margin-top:.7rem"><button class="btn sm bp" onclick="S.le=0;render()">เสร็จ</button><button class="btn sm bd" onclick="S.le=0;lDel(${e.id})">${pl?'เดือนนี้ไม่มี':'ลบ'}</button></div></div>`:''}</div>`};
+ const od={income:0,expense:1,saving:2,loan:3},so=(p,q)=>od[p.type]-od[q.type]||(p.d<q.d?1:p.d>q.d?-1:q.amt-p.amt);
+ [['ต้องทำ',e=>e.src==='plan'&&!e.ok],['ทำแล้ว',e=>e.src==='plan'&&e.ok],['จดเพิ่มเอง',e=>e.src!=='plan']].forEach(g=>{const a=ents.filter(g[1]).sort(so);if(a.length)h+=`<div class="gt">${g[0]} (${a.length})</div>${a.map(row).join('')}`});
+ h+=`${ents.length?'':`<div class="note">${ym>cur?'ไม่มีรายการตามแผนในเดือนนี้':'ยังไม่มีรายการ'}</div>`}</div>
+ <details class="card slim" ${S.ro.ay?'open':''} ontoggle="S.ro.ay=this.open"><summary>ดูทั้ง 12 เดือนของปี ${y}</summary><table class="tbl"><thead><tr><th></th><th class="nm">รับ</th><th class="nm">จ่าย</th><th class="nm">ออม</th><th class="nm">เหลือ</th></tr></thead><tbody>${yr.map((s,k)=>`<tr onclick="S.am='${y}-${pad2(k+1)}';S.le=0;render();window.scrollTo(0,0)" style="cursor:pointer;${k+1===mi?'background:var(--bg);font-weight:600':''}"><td>${MN[k]}</td><td class="nm">${fmt(s.inc)}</td><td class="nm">${fmt(s.exp)}</td><td class="nm">${fmt(s.sav)}</td><td class="nm ${lf(s)<0?'neg':''}">${fmt(lf(s))}</td></tr>`).join('')}</tbody></table></details>`;
+ $('p-act').innerHTML=h}
+
+/* ---------- UPDATE BALANCES ---------- */
+function takeSnap(){const T=totals(),d=today(),o={d,cash:T.cash,inv:T.inv,debt:T.debt,recv:T.recv,nw:T.cash+T.inv+T.recv-T.debt},i=data.snaps.findIndex(x=>x.d===d);
+ if(i>=0)data.snaps[i]=o;else data.snaps.push(o);data.snaps.sort((a,b)=>a.d<b.d?-1:1);save();render();alert('บันทึกยอดวันนี้แล้ว')}
+function delSnap(){if(data.snaps.length&&confirm('ลบยอดที่บันทึกล่าสุด?')){data.snaps.pop();save();render()}}
+function qv(arr,i,v){data[arr][i].val=parseFloat(v)||0;save();qTot()}
+function qSum(){const T=totals(),nw=T.cash+T.inv+T.recv-T.debt,pv=data.snaps.filter(s=>s.d<today()).slice(-1)[0],sd=data.snaps.some(s=>s.d===today()&&Math.abs(s.nw-nw)<1&&Math.abs(s.inv-T.inv)<1&&Math.abs(s.cash-T.cash)<1),D=(a,b,low)=>{const d=a-b;return Math.abs(d)<1?'<span class="mut">เท่าเดิม</span>':`<span class="${(low?-d:d)>0?'pos':'neg'}">${sg(d)}</span>`};
+ return `<div class="kl">ความมั่งคั่งสุทธิ</div><div class="big ${nw<0?'neg':''}">${fmt(nw)}</div><table class="tbl sm3" style="margin-top:.5rem"><thead><tr><th></th><th class="nm">ตอนนี้</th><th class="nm">${pv?'เทียบ '+(+pv.d.slice(8))+' '+MN[+pv.d.slice(5,7)-1]:''}</th></tr></thead><tbody>${[['พอร์ตลงทุน',T.inv,'inv'],['เงินสด',T.cash,'cash'],['เงินที่ให้ยืม',T.recv,'recv'],['หนี้สิน',T.debt,'debt']].map(r=>`<tr><td>${r[0]}</td><td class="nm">${fmt(r[1])}</td><td class="nm">${pv?D(r[1],+pv[r[2]]||0,r[2]==='debt'):''}</td></tr>`).join('')}<tr class="tot"><td>สุทธิ</td><td class="nm">${fmt(nw)}</td><td class="nm">${pv?D(nw,pv.nw):''}</td></tr></tbody></table>
+ <button class="btn ${sd?'':'bp'}" style="width:100%;margin-top:.7rem" onclick="takeSnap()">${sd?'✓ บันทึกยอดวันนี้แล้ว':'บันทึกยอดวันนี้'}</button>`}
+function qTot(){const T=totals();[['accts',T.cash],['inv',T.inv],['debt',T.debt],['recv',T.recv]].forEach(x=>{const e=$('qt-'+x[0]);if(e)e.textContent=fmt(x[1])});if($('qsum'))$('qsum').innerHTML=qSum();if($('alsum'))$('alsum').innerHTML=alSum()}
+function qAdd(arr,o){data[arr].push(o);S.qe=arr+(data[arr].length-1);save();render()}
+function recvEdit(x,i){const st=recvStatus(x);return `<div class="fr">${F('โน้ต',tinp('recv',i,'note'))}</div>${st?`<div class="note ${st.cls}">${esc(st.text)} · รับคืนแล้ว ${fmt(recvPaid(x))}</div>`:''}
+ <div class="fr">${F('วิธีคืน',sel([['none','ไม่ระบุ'],['lump','คืนทีเดียว'],['inst','แบ่งเป็นงวด']],x.plan,`setv('recv',${i},'plan',this.value,0)`))}${x.plan==='none'?'':F('ยอดที่ต้องคืน',ninp('recv',i,'base'))}</div>
+ ${x.plan==='lump'?`<div class="fr">${F('คืนภายในวันที่',`<input type="date" value="${esc(x.due||'')}" onchange="setv('recv',${i},'due',this.value,0)">`)}</div>`:''}
+ ${x.plan==='inst'?`<div class="fr">${F('จำนวนงวด',ninp('recv',i,'ninst'))}${F('ต่องวด',ninp('recv',i,'inst'))}${F('งวดแรก',`<input type="date" value="${esc(x.start||'')}" onchange="setv('recv',${i},'start',this.value,0)">`)}</div>`:''}
+ ${x.plan==='none'?'':`<div class="fr">${F('เริ่มนับยอดคืนตั้งแต่',`<input type="date" value="${esc(x.from||'')}" onchange="setv('recv',${i},'from',this.value,0)">`)}</div>`}`}
+function rQtr(){const T=totals(),last=data.snaps[data.snaps.length-1];
+ const sec=(arr,title,tot,neu,ed,sub)=>`<details class="card slim" ${S.ro['q'+arr]?'open':''} ontoggle="S.ro['q${arr}']=this.open"><summary><span class="hs"><b>${title} <span class="mut">${data[arr].length} รายการ</span></b><b class="nm" id="qt-${arr}">${fmt(tot)}</b></span></summary>${data[arr].map((x,i)=>{const k=arr+i,on=S.qe===k,s=sub(x);return `<div class="li ${on?'on':''}"><div class="qr"><button class="qn" onclick="S.qe='${on?'':k}';render()">${esc(x.n||'(ยังไม่มีชื่อ)')} <em>${on?'▴':'›'}</em>${s?`<small>${s}</small>`:''}</button><input type="number" inputmode="decimal" step="any" aria-label="${esc(x.n)}" value="${esc(x.val)}" onfocus="this.select()" onchange="qv('${arr}',${i},this.value)"></div>${on?`<div class="ed"><div class="fr">${F('ชื่อ',tinp(arr,i,'n'))}${ed(x,i)}</div>${arr==='recv'?recvEdit(x,i):''}<div class="fr" style="margin-top:.7rem"><button class="btn sm bp" onclick="S.qe='';render()">เสร็จ</button><button class="btn sm bd" onclick="S.qe='';delRow('${arr}',${i})">ลบ</button></div></div>`:''}</div>`}).join('')}<button class="add" onclick="qAdd('${arr}',${neu})">+ เพิ่ม</button></details>`;
+ let h=`<div class="card" id="qsum">${qSum()}</div><div class="note" style="margin:0 0 .7rem">แตะหัวข้อเพื่อเปิดแก้ยอด แล้วกลับขึ้นมากดบันทึก</div>`;
+ h+=sec('inv','พอร์ตลงทุน',T.inv,"{n:'',type:'',val:0}",()=>'',x=>x.type||'')+allocForm();
+ h+=sec('accts','บัญชีเงินสด',T.cash,"{n:'',role:'',val:0,tgt:0,ret:0}",(x,i)=>F('เป้าหมาย',ninp('accts',i,'tgt'))+`<label class="cb"><input type="checkbox" ${chk(x.ret)} onchange="setv('accts',${i},'ret',this.checked?1:0,1)">นับเป็นเงินเกษียณ</label>`,x=>x.tgt?`เป้า ${fmt(x.tgt)} · ${Math.round(x.val/x.tgt*100)}%`:'');
+ h+=sec('debt','หนี้สิน',T.debt,"{n:'',val:0,pay:0}",(x,i)=>F('ผ่อน/เดือน',ninp('debt',i,'pay')),x=>x.pay?`ผ่อน ${fmt(x.pay)}/เดือน`:'');
+ h+=sec('recv','เงินที่ให้ยืม',T.recv,"{id:Date.now(),n:'',val:0,note:'',plan:'none',base:0}",()=>'',x=>{const s=recvStatus(x);return s?esc(s.text):''});
+ if(last){const f=flowsBetween(last.d,today()),dc=T.cash-last.cash,df=dc-f.net;
+  h+=`<details class="card slim" ${S.ro.rc?'open':''} ontoggle="S.ro.rc=this.open"><summary>เทียบเงินสดกับครั้งก่อน (${last.d})</summary><div class="row"><span>เปลี่ยนจริง</span><span class="nm">${sg(dc)}</span></div><div class="row"><span>ควรเปลี่ยนตามที่จด</span><span class="nm">${sg(f.net)}</span></div><div class="row"><b>ส่วนต่าง</b><b class="nm ${df<0?'neg':'pos'}">${sg(df)}</b></div>${todoLeft().length?`<div class="note yw">ยังไม่ติ๊ก ${todoLeft().length} รายการ จึงยังไม่นับรวม</div>`:''}<div class="note">${Math.abs(df)<1000?'ใกล้เคียงกัน ถือว่าจดครบ':df<0?'เงินหายมากกว่าที่คาด อาจมีรายจ่ายที่ยังไม่ได้จด':'เงินมากกว่าที่คาด อาจมีรายรับที่ยังไม่ได้จด หรือรายจ่ายที่ไม่ได้จ่ายจริง'}</div></details><div class="note">บันทึกล่าสุด ${last.d} · <a href="#" onclick="delSnap();return false">ลบครั้งล่าสุด</a></div>`}
+ $('p-qtr').innerHTML=h}
+
+/* ---------- RETIREMENT ---------- */
+function needExtra(age,dr){const ok=x=>{const r=retCalc({extra:x,dr}).rows.find(q=>q.age===age);return r&&r.P>=r.fire};if(ok(0))return 0;let a=0,b=1000;while(!ok(b)&&b<5e6)b*=2;if(!ok(b))return null;for(let k=0;k<30;k++){const m=(a+b)/2;ok(m)?b=m:a=m}return Math.ceil(b/100)*100}
+function step(k,d,lo,hi){S[k]=Math.min(hi,Math.max(lo,(+S[k]||0)+d));render()}
+function rRet(){const c=C(),by=new Date(c.birth).getFullYear(),na=CY-by,ex=+S.extra||0,dr=+S.dr||0,rc=retCalc(),rw=retCalc({extra:ex,dr}),f=rw.first,ta=+S.ta||55,tr=rw.rows.find(r=>r.age===ta),mod=ex||dr;
+ const P0=sum(data.inv,x=>x.val)+sum(data.accts.filter(a=>a.ret),a=>a.val)+(+c.pvdBal||0),td=(v,y)=>v/Math.pow(1+c.infl/100,y-c.nowYear),mil=v=>(v/1e6).toFixed(1)+' ล้าน',ps=P(Math.max(CY,+c.baseYear),12).savRet/12;
+ const N=(k,v,s)=>`<input type="number" inputmode="decimal" step="any" value="${v}" onchange="cfgSet('${k}',this.value,1)">`;
+ const ST=(lab,k,v,d,lo,hi)=>`<div class="st"><span>${lab}</span><button class="btn sm" aria-label="ลด" onclick="step('${k}',${-d},${lo},${hi})">−</button><b class="nm">${v}</b><button class="btn sm" aria-label="เพิ่ม" onclick="step('${k}',${d},${lo},${hi})">+</button></div>`;
+ let h=`<div class="card"><div class="kl">${mod?'ถ้าปรับตามด้านล่าง ':'ตามแผนตอนนี้ '}เกษียณได้เร็วสุด</div><div class="big">${f?'อายุ '+f.age:'ยังไม่ถึงเป้า'}</div>${f?`<div class="note" style="margin-top:0">ปี ${f.y} · อีก ${f.age-na} ปี${mod&&rc.first&&rc.first.age!==f.age?` · ${f.age<rc.first.age?'เร็วขึ้น '+(rc.first.age-f.age):'ช้าลง '+(f.age-rc.first.age)} ปีจากแผน`:''}</div>`:''}
+ <div style="margin-top:.7rem"><div class="row"><span>มีแล้วตอนนี้</span><b class="nm">${fmt(P0)}</b></div><div class="row"><span>เติมต่อเดือนตามแผน <span class="mut">ไม่รวม PVD</span></span><b class="nm">${fmt(ps+ex)}</b></div>${f?`<div class="row"><span>ต้องมีตอนเกษียณ<br><span class="mut">เทียบเป็นค่าเงินวันนี้ ${mil(td(f.fire,f.y))}</span></span><b class="nm">${mil(f.fire)}</b></div>`:''}</div></div>
+ <div class="card"><div class="hd"><h2>ถ้าอยากเกษียณอายุ</h2><div style="width:92px">${sel([40,45,50,55,60,65].filter(a=>a>na+1),ta,'S.ta=+this.value;render()')}</div></div>${tr?(()=>{const g=tr.P-tr.fire,n=needExtra(ta,dr);return `<div class="row"><span>จะมี</span><b class="nm">${mil(tr.P)}</b></div><div class="row"><span>ต้องมี</span><b class="nm">${mil(tr.fire)}</b></div><div class="row"><span>${g>=0?'เกินเป้า':'ยังขาด'}</span><b class="nm ${g>=0?'pos':'neg'}">${mil(Math.abs(g))}</b></div><div class="row"><span>ต้องออมเพิ่มจากแผน</span><b class="nm">${n===null?'ไม่ถึงเป้า':n?fmt(n)+' /เดือน':'ไม่ต้องเพิ่ม'}</b></div>`})():''}</div>
+ <div class="card"><h2>ลองปรับดู</h2>${ST('ออมเพิ่มต่อเดือน','extra',fmt(ex),1000,0,100000)}${ST('ผลตอบแทนต่อปี','dr',(+c.ret+dr)+'%',.5,-5,10)}${mod?`<button class="add" onclick="S.extra=0;S.dr=0;render()">กลับไปใช้แผนเดิม</button>`:''}<canvas id="cv" style="margin-top:.8rem"></canvas><div class="lg"><span><i style="background:var(--cb)"></i>เงินที่จะมี</span><span><i style="background:var(--co)"></i>เงินที่ต้องมี</span></div><div class="note">เส้นน้ำเงินตัดขึ้นเหนือเส้นส้มเมื่อไร คือเริ่มเกษียณได้</div></div>
+ <details class="card slim" ${S.ro.rs?'open':''} ontoggle="S.ro.rs=this.open"><summary>แก้สมมติฐาน <span class="mut">ใช้ ${fmt(c.retExp)}/เดือน · ผลตอบแทน ${c.ret}% · ถึงอายุ ${c.death}</span></summary>
+ <div class="fr" style="margin-top:.8rem">${F('ใช้จ่ายหลังเกษียณ/เดือน (ค่าเงินวันนี้)',N('retExp',c.retExp))}${F('ผลตอบแทน %/ปี',N('ret',c.ret))}</div><div class="fr" style="margin-top:6px">${F('อยู่ถึงอายุ',N('death',c.death))}${F('เอาเงินเหลือไปลงทุน %',N('alloc',c.alloc))}</div>
+ <div class="gt">กองทุนสำรองเลี้ยงชีพ (PVD)</div><div class="fr">${F('ยอดสะสมตอนนี้',N('pvdBal',c.pvdBal))}${F('สมทบรวมต่อปี',N('pvdYr',c.pvdYr))}</div>
+ <div class="gt">บำนาญประกันสังคม (ประมาณ)</div><div class="fr">${F('ต่อเดือน',N('penAmt',c.penAmt))}${F('เริ่มรับอายุ',N('penAge',c.penAge))}</div><div class="note">ถือว่าหยุดทำงานและไม่มีหนี้แล้วตอนเกษียณ</div></details>`;
+ $('p-ret').innerHTML=h;const rr=rw.rows.filter(r=>r.age<=Math.max(65,f?f.age+2:65));if(rr.length)chart($('cv'),rr.map(r=>String(r.age)),[{c:'#2a78d6',d:rr.map(r=>r.P)},{c:'#eb6834',d:rr.map(r=>r.fire)}])}
+
+/* ---------- SETTINGS ---------- */
+function setCats(t,v){data.cats[t]=v.split(',').map(s=>s.trim()).filter(Boolean);save();render()}
+function setTgt(k,v){data.tgt[k]=parseFloat(v)||0;save();render()}
+function doExport(){const d=today();data.cfg.lastExport=d;save();
+ const b=new Blob([JSON.stringify(Object.assign({title:pName(),date:d},data),null,1)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='portfolio_'+d+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);render()}
+function doImport(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!confirm('นำเข้าข้อมูลจากไฟล์นี้? ข้อมูลในเครื่องจะถูกแทนที่'))return;data=norm(o);save();render()}catch(e){alert('ไฟล์ไม่ถูกต้อง')}inp.value=''};r.readAsText(f)}
+function rSet(){const c=C();
+ let h=`<div class="card"><div class="ct">ซิงก์กับ Google Drive</div>
+ ${F('URL ของ Apps Script (Web app)',`<input id="sy-u" value="${esc(sync.url||'')}" placeholder="https://script.google.com/macros/s/.../exec">`)}<div style="height:8px"></div>${F('รหัสลับ',`<input id="sy-t" type="password" value="${esc(sync.token||'')}">`)}
+ <div class="fr" style="margin-top:10px"><button class="btn bp" onclick="connectSync()">เชื่อมต่อ / ทดสอบ</button><button class="btn" onclick="pull(false)">ดึงข้อมูลล่าสุด</button><button class="btn bd" onclick="disconnectSync()">ยกเลิก</button></div>
+ <div class="note" id="sy-st">${syncOn()?'เชื่อมต่อแล้ว':'ยังไม่ได้เชื่อมต่อ'}</div><div class="note">แก้ข้อมูลแล้วอัปโหลดอัตโนมัติ และดึงข้อมูลล่าสุดทุกครั้งที่เปิด</div>${gsGuide()}</div>
+ ${pinCard()}
+ <div class="card"><div class="ct">สำรองข้อมูล</div><div class="fr"><button class="btn bp" onclick="doExport()">Export</button><button class="btn" onclick="document.getElementById('imp').click()">Import</button></div><div class="note">Export ล่าสุด: ${c.lastExport||'ยังไม่เคย'} · ควร Export เก็บไว้ในอีเมลเป็นระยะ</div></div>
+ <div class="card"><div class="ct">สัดส่วนพอร์ตเป้าหมาย %</div><div class="fr">${Object.keys(data.tgt).map(k=>F(esc(k),`<input type="number" value="${data.tgt[k]}" onchange="setTgt('${esc(k)}',this.value)">`)).join('')}</div><div class="note">รวม ${sum(Object.keys(data.tgt),k=>data.tgt[k])}% (ควรเท่ากับ 100)</div></div>
+ <div class="card"><div class="ct">ข้อมูลส่วนตัว</div><div class="fr">${F('ชื่อพอร์ต',`<input maxlength="40" value="${esc(c.name||'')}" placeholder="พอร์ตโฟลิโอ" onchange="data.cfg.name=this.value.trim();save();render()">`)}${F('วันเกิด',`<input type="date" value="${c.birth}" onchange="cfgSet('birth',this.value,0)">`)}${F('ปีปัจจุบันของ "เงินวันนี้"',`<input type="number" value="${c.nowYear}" onchange="cfgSet('nowYear',this.value,1)">`)}${F('คาดการณ์กี่ปี',`<input type="number" value="${c.years}" onchange="cfgSet('years',Math.min(30,Math.max(1,parseInt(this.value)||1)),1)">`)}</div></div>
+ <div class="card"><div class="ct">หมวดหมู่ (คั่นด้วยจุลภาค)</div>${['income','expense','saving','loan'].map(t=>F(TL[t],`<input value="${esc(data.cats[t].join(', '))}" onchange="setCats('${t}',this.value)">`)+'<div style="height:8px"></div>').join('')}<div class="note">หมวด "ลงทุน DCA" ในเงินออม "ปันผลพอร์ต" ในรายรับ และ "รับคืน" ในให้ยืม/รับคืน ใช้คำนวณ อย่าเปลี่ยนชื่อ</div></div>
+ <div class="card"><button class="btn bd" onclick="clearLocal()">ล้างข้อมูลในเครื่องนี้</button></div>`;
+ $('p-set').innerHTML=h}
+
+function cvSetup(cv){const c=cv.getContext&&cv.getContext('2d');if(!c)return null;const dpr=window.devicePixelRatio||1,w=cv.clientWidth||600,h=cv.clientHeight||240;cv.width=w*dpr;cv.height=h*dpr;c.scale(dpr,dpr);const cs=getComputedStyle(document.body);return{c,w,h,tc:cs.getPropertyValue('--t3').trim()||'#888',gc:cs.getPropertyValue('--b').trim()||'#ddd'}}
+const kfmt=v=>{const a=Math.abs(v),sg=v<0?'-':'';return sg+(a>=1e6?(a/1e6).toFixed(1)+'M':Math.round(a/1e3)+'k')};
+function chart(cv,xs,series){const o=cvSetup(cv);if(!o)return;const{c,w,h,tc,gc}=o;
+ const L=50,R=12,T=10,B=24;let mx=0,mn=0;series.forEach(s=>s.d.forEach(v=>{if(v>mx)mx=v;if(v<mn)mn=v}));mx=mx*1.05||1;mn=mn*1.05;
+ const X=i=>xs.length<2?(L+w-R)/2:L+(w-L-R)*i/(xs.length-1),Y=v=>T+(h-T-B)*(1-(v-mn)/(mx-mn));
+ c.font='11px sans-serif';c.fillStyle=tc;c.strokeStyle=gc;c.lineWidth=1;
+ for(let i=0;i<=4;i++){const v=mn+(mx-mn)*i/4,y=Y(v);c.beginPath();c.moveTo(L,y);c.lineTo(w-R,y);c.stroke();c.textAlign='right';c.fillText(kfmt(v),L-5,y+4)}
+ c.textAlign='center';const st=Math.max(1,Math.ceil(xs.length/6));xs.forEach((x,i)=>{if(i%st===0||i===xs.length-1&&xs.length>1&&(xs.length-1)%st>=st/2){c.textAlign=i===xs.length-1&&i>0?'right':'center';c.fillText(x,X(i),h-7)}});
+ series.forEach(s=>{c.strokeStyle=s.c;c.fillStyle=s.c;c.lineWidth=2;c.beginPath();s.d.forEach((v,i)=>i?c.lineTo(X(i),Y(v)):c.moveTo(X(i),Y(v)));c.stroke();if(xs.length<=24)s.d.forEach((v,i)=>{c.beginPath();c.arc(X(i),Y(v),3,0,7);c.fill()})})}
+function bars(cv,labels,series){const o=cvSetup(cv);if(!o)return;const{c,w,h,tc,gc}=o;const L=50,R=8,T=10,B=24;let mx=0;series.forEach(s=>s.d.forEach(v=>{if(v>mx)mx=v}));mx=mx*1.1||1;
+ const Y=v=>T+(h-T-B)*(1-v/mx),gw=(w-L-R)/labels.length,bw=gw*.8/series.length;c.font='11px sans-serif';c.fillStyle=tc;c.strokeStyle=gc;
+ for(let i=0;i<=4;i++){const v=mx*i/4,y=Y(v);c.beginPath();c.moveTo(L,y);c.lineTo(w-R,y);c.stroke();c.textAlign='right';c.fillText(kfmt(v),L-5,y+4)}
+ labels.forEach((lb,i)=>{c.textAlign='center';c.fillStyle=tc;c.fillText(lb,L+gw*i+gw/2,h-7);series.forEach((s,j)=>{c.fillStyle=s.c;const v=s.d[i]||0;c.fillRect(L+gw*i+gw*.1+bw*j,Y(v),bw-1,Y(0)-Y(v))})})}
+function donut(cv,items){const o=cvSetup(cv);if(!o)return;const{c,w,h,gc}=o;const cx=w/2,cy=h/2,r=Math.min(w,h)/2-8,tt=sum(items,x=>x.v);let a=-Math.PI/2;
+ if(!tt){c.strokeStyle=gc;c.lineWidth=26;c.beginPath();c.arc(cx,cy,r-13,0,7);c.stroke();return}
+ items.forEach(x=>{const d=x.v/tt*Math.PI*2;c.strokeStyle=x.c;c.lineWidth=26;c.beginPath();c.arc(cx,cy,r-13,a,a+d);c.stroke();a+=d})}
+
+/* ---------- PIN lock (เฉพาะเครื่องนี้ ไม่ซิงก์ ไม่ติดไปกับ Export) ---------- */
+const PK='nat_pin',PN={m:'',a:'',n:0,until:0,hid:0,busy:false};
+function pinGet(){try{return JSON.parse(localStorage.getItem(PK)||'null')}catch(e){return null}}
+function pinPut(o){try{localStorage.setItem(PK,JSON.stringify(o));return true}catch(e){return false}}
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+async function pinHash(p,s){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']);return hex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new TextEncoder().encode(s),iterations:200000},k,256))}
+const PT={unlock:'ใส่รหัส PIN',new:'ตั้งรหัส PIN 4 หลัก',again:'ใส่รหัสเดิมอีกครั้งเพื่อยืนยัน',old:'ใส่รหัส PIN ปัจจุบัน',off:'ใส่รหัส PIN เพื่อปิดการล็อก'};
+let pinIn='';
+function pinShow(m,msg){PN.m=m;pinIn='';document.body.classList.add('locked');
+ $('lock').innerHTML=`<div class="lk"><h1>${esc(pName())}</h1><div id="pt">${PT[m]}</div><div class="dots" id="pd" role="status" aria-label="ใส่แล้ว 0 จาก 4 หลัก">${'<i></i>'.repeat(4)}</div><div class="pm" id="pm" role="alert">${msg||''}</div><div class="pad">${['1','2','3','4','5','6','7','8','9','','0','⌫'].map(k=>k?`<button onclick="pinKey('${k}')" aria-label="${k==='⌫'?'ลบ':k}">${k}</button>`:'<span></span>').join('')}</div>${m==='unlock'?'<button class="lnk" onclick="pinForgot()">ลืมรหัส</button>':m==='new'&&!pinGet()?'<button class="lnk" onclick="pinSkip()">ไม่ใช้รหัสในเครื่องนี้</button>':m==='unlock'?'':'<button class="lnk" onclick="pinDone()">ยกเลิก</button>'}</div>`}
+function pinDots(){const d=$('pd');if(!d)return;[...d.children].forEach((e,i)=>e.classList.toggle('on',i<pinIn.length));d.setAttribute('aria-label',`ใส่แล้ว ${pinIn.length} จาก 4 หลัก`)}
+function pinDone(){pinIn='';PN.a='';PN.m='';$('lock').innerHTML='';document.body.classList.remove('locked');render();if(suNeed())suShow()}
+function pinSkip(){pinPut({off:1});pinDone()}
+function pinWait(){const p=pinGet(),t=Math.ceil(((p&&p.until||0)-Date.now())/1000);return t>0?t:0}
+async function pinKey(k){if(PN.busy||!PN.m)return;const ck=['unlock','old','off'].includes(PN.m);
+ if(ck&&pinWait()){$('pm').textContent=`ใส่ผิดหลายครั้ง รออีก ${pinWait()} วินาที`;return}
+ if(k==='⌫')pinIn=pinIn.slice(0,-1);else if(pinIn.length<4)pinIn+=k;$('pm').textContent='';pinDots();if(pinIn.length<4)return;
+ PN.busy=true;const v=pinIn;try{
+ if(PN.m==='new'){PN.a=v;pinShow('again')}
+ else if(PN.m==='again'){if(v!==PN.a){PN.a='';pinShow('new','รหัสไม่ตรงกัน ตั้งใหม่อีกครั้ง')}else{const s=hex(crypto.getRandomValues(new Uint8Array(16)));const ok=pinPut({s,h:await pinHash(v,s)});pinDone();if(!ok)alert('บันทึกรหัสไม่ได้ เบราว์เซอร์ไม่ให้เก็บข้อมูล')}}
+ else{const p=pinGet(),ok=p&&p.h===await pinHash(v,p.s);
+  if(ok){delete p.n;delete p.until;pinPut(p);if(PN.m==='old')pinShow('new');else if(PN.m==='off'){pinPut({off:1});pinDone()}else pinDone()}
+  else{p.n=(p.n||0)+1;if(p.n>=5)p.until=Date.now()+Math.min(900,30*Math.pow(2,p.n-5))*1000;pinPut(p);pinShow(PN.m,p.until>Date.now()?`ใส่ผิดหลายครั้ง รอ ${pinWait()} วินาที`:`รหัสไม่ถูกต้อง (ผิด ${p.n} ครั้ง)`)}}
+ }catch(e){pinShow(PN.m,'ตรวจรหัสไม่สำเร็จ ลองอีกครั้ง')}finally{PN.busy=false}}
+function pinForgot(){const safe=syncOn()&&!SY.dirty;
+ if(!confirm((safe?'ข้อมูลในเครื่องนี้จะถูกล้าง แต่ข้อมูลใน Google Drive ยังอยู่ครบ\n\nหลังจากนั้นต้องใส่ URL และรหัสลับของ Apps Script ใหม่ แล้วเลือก "ตกลง" เพื่อใช้ข้อมูลจาก Drive':'ข้อมูลในเครื่องนี้ยังไม่ได้ซิงก์ขึ้น Drive ถ้าล้างแล้วจะหายถาวร ถ้าไม่มีไฟล์ Export สำรอง')+'\n\nล้างข้อมูลในเครื่องนี้?'))return;
+ if(!safe&&!confirm('ยืนยันอีกครั้ง: ล้างข้อมูลที่ยังไม่ได้ซิงก์?'))return;
+ ['nat_v4','nat_v3','nat_sync',PK].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.reload()}
+function pinCard(){const p=pinGet(),on=p&&p.h;return `<div class="card"><div class="ct">รหัส PIN ของเครื่องนี้</div><div class="fr">${on?`<button class="btn" onclick="pinShow('old')">เปลี่ยนรหัส</button><button class="btn bd" onclick="pinShow('off')">ปิดรหัส</button>`:`<button class="btn bp" onclick="pinShow('new')">ตั้งรหัส PIN</button>`}</div><div class="note">${on?'ถามทุกครั้งที่เปิดแอป และเมื่อออกไปนานเกิน 2 นาที':'ยังไม่ได้ใช้รหัส'} · แต่ละเครื่องตั้งแยกกัน</div></div>`}
+function pinStart(){const p=pinGet();if(p&&p.off)pinDone();else pinShow(p&&p.h?'unlock':'new')}
+document.addEventListener('keydown',e=>{if(!PN.m)return;if(/^[0-9]$/.test(e.key))pinKey(e.key);else if(e.key==='Backspace')pinKey('⌫')});
+document.addEventListener('visibilitychange',()=>{const p=pinGet();if(!p||!p.h||PN.m)return;if(document.hidden){PN.hid=Date.now();document.body.classList.add('cover')}else{document.body.classList.remove('cover');if(PN.hid&&Date.now()-PN.hid>120000)pinShow('unlock')}});
+/* ---------- ชื่อพอร์ต + ตั้งค่าครั้งแรก ---------- */
+const pName=()=>(data.cfg.name||'').trim()||'พอร์ตโฟลิโอ';
+function setName(){const n=pName(),h=$('pname');if(h&&h.textContent!==n)h.textContent=n;document.title=n}
+let suSkip=false;
+const suNeed=()=>!suSkip&&!syncOn()&&!data.ts&&!data.cfg.name&&!data.ledger.length&&!data.snaps.length&&!data.plan.length&&!sum(data.accts,x=>x.val)&&!sum(data.inv,x=>x.val);
+function suShow(){document.body.classList.add('locked');$('lock').innerHTML=`<div class="lk su"><h1>เริ่มพอร์ตของคุณ</h1><div class="mut">แก้ภายหลังได้ที่แท็บตั้งค่า</div>
+ <div class="suf">${F('ชื่อพอร์ต','<input id="su-n" maxlength="40" placeholder="เช่น พอร์ตของฉัน">')}${F('วันเกิด (ใช้คำนวณอายุเกษียณ)',`<input id="su-b" type="date" max="${today()}">`)}<div class="pm" id="su-e" role="alert"></div><button class="btn bp" onclick="suGo()">เริ่มใช้งาน</button></div>
+ <button class="lnk" onclick="suHave()">มีข้อมูลอยู่แล้ว (Import หรือเชื่อม Drive)</button><div class="note">ข้อมูลเก็บในเครื่องนี้เท่านั้น เจ้าของเว็บและคนอื่นมองไม่เห็น</div></div>`}
+function suEnd(tab){$('lock').innerHTML='';document.body.classList.remove('locked');render();showTab(tab)}
+function suGo(){const n=$('su-n').value.trim(),b=$('su-b').value;if(!n){$('su-e').textContent='ใส่ชื่อพอร์ตก่อน';return}if(!b||b>today()||b<'1920'){$('su-e').textContent='ใส่วันเกิดให้ถูกต้อง (ปี ค.ศ.)';return}data.cfg.name=n;data.cfg.birth=b;save();suEnd('home')}
+function suHave(){suSkip=true;suEnd('set')}
+function clearLocal(){const safe=!syncOn()?false:!SY.dirty;
+ if(!confirm(safe?'ล้างข้อมูลในเครื่องนี้และตัดการเชื่อมต่อ Drive?\n\nข้อมูลใน Drive ยังอยู่ครบ':'ล้างข้อมูลทั้งหมดในเครื่องนี้? ข้อมูลที่ยังไม่ได้ซิงก์หรือ Export จะหายถาวร'))return;
+ clearTimeout(SY.t);['nat_v4','nat_v3','nat_sync'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.reload()}
+const GS=t=>`// ซิงก์แอปพอร์ตกับไฟล์ใน Google Drive ของคุณเอง ห้ามให้รหัสลับหรือ URL กับคนอื่น
+const TOKEN = '${t}';
+const FILE_NAME = 'portfolio_sync.json';
+function getFile_() {
+  const it = DriveApp.getFilesByName(FILE_NAME);
+  return it.hasNext() ? it.next() : DriveApp.createFile(FILE_NAME, '{}', 'application/json');
+}
+function out_(o) {
+  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+}
+function doPost(e) {
+  let b;
+  try { b = JSON.parse(e.postData.contents); } catch (x) { return out_({ error: 'bad request' }); }
+  if (b.t !== TOKEN) return out_({ error: 'unauthorized' });
+  if (b.op === 'get') {
+    let d = {};
+    try { d = JSON.parse(getFile_().getBlob().getDataAsString()); } catch (x) {}
+    return out_({ data: d });
+  }
+  if (b.op === 'put' && b.data && b.data.v) {
+    getFile_().setContent(JSON.stringify(b.data));
+    return out_({ ok: true });
+  }
+  return out_({ error: 'bad op' });
+}
+function doGet() { return out_({ ok: true }); }
+`;
+async function gsCopy(){const t=hex(crypto.getRandomValues(new Uint8Array(16)));const c=GS(t);let ok=false;try{await navigator.clipboard.writeText(c);ok=true}catch(e){}
+ $('sy-t').value=t;$('gs-o').innerHTML=(ok?'<div class="note pos">คัดลอกแล้ว และใส่รหัสลับในช่องด้านบนให้แล้ว อย่าเพิ่งปิดหน้านี้</div>':'<div class="note">คัดลอกโค้ดนี้ไปวาง (รหัสลับใส่ในช่องด้านบนให้แล้ว)</div><textarea readonly rows="6" style="width:100%" onclick="this.select()"></textarea>');const x=$('gs-o').querySelector('textarea');if(x)x.value=c}
+function gsGuide(){return syncOn()?'<div class="note">เครื่องอื่นของคุณ: ใส่ URL และรหัสลับชุดเดียวกัน · อย่าให้ชุดนี้กับคนอื่น เขาจะเห็นและแก้ข้อมูลของคุณได้</div>':`<details class="slim" style="margin-top:.6rem"><summary>วิธีสร้างครั้งแรก (ใช้ Google ของตัวเอง ทำบนคอมจะง่ายกว่า)</summary><ol style="margin:.5rem 0 .6rem 1.2rem;line-height:1.7"><li>กดปุ่มคัดลอกโค้ดด้านล่าง</li><li>เปิด script.google.com แล้วสร้างโปรเจกต์ใหม่ ลบโค้ดเดิม วางโค้ดนี้ และบันทึก</li><li>กด Deploy &gt; New deployment เลือก Web app</li><li>Execute as: Me · Who has access: Anyone แล้วกด Deploy และอนุญาตสิทธิ์</li><li>คัดลอก URL ที่ลงท้าย /exec มาใส่ด้านบน แล้วกดเชื่อมต่อ</li></ol><button class="btn" onclick="gsCopy()">คัดลอกโค้ด</button><div id="gs-o"></div><div class="note">เก็บ URL และรหัสลับไว้ใช้กับเครื่องอื่นของคุณ ถ้าใช้เครื่องเดียวไม่ต้องทำส่วนนี้</div></details>`}
+function stAlert(){const T=totals();return !data.plan.length&&!data.snaps.length&&!T.inv&&!T.cash?`<div class="warn"><b>เริ่มจาก 2 อย่างนี้</b><br>1. <a href="#" onclick="showTab('qtr');return false">ใส่ยอดเงินและพอร์ตตอนนี้</a><br>2. <a href="#" onclick="showTab('plan');return false">ใส่แผนรายรับ-จ่ายต่อเดือน</a></div>`:''}
+pinStart();
+if(syncOn())pull(false);setInterval(autoPull,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)autoPull()});window.addEventListener('online',()=>{if(!syncOn())return;SY.dirty?push():autoPull()});
+if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+</script>
+</body>
+</html>
